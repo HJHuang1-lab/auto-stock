@@ -231,6 +231,8 @@ def get_realtime_quote(symbol: str) -> dict:
 
 WEIGHTS_FILE = "optimization_weights.json"
 RECOMMENDATIONS_LOG_FILE = "recommendations_log.json"
+MIN_PICK_RATING = 7.0
+RECOMMENDATION_DETAILS_LOG_FILE = "recommendation_details_log.json"
 DYNAMIC_CATEGORIES_FILE = "dynamic_categories.json"
 
 def load_active_categories():
@@ -261,14 +263,36 @@ def load_recommendation_weights():
             "volume_momentum": 0.10
         }
 
+def volume_score(volume_units, trend):
+    """量能動能評分：成交量 > 20,000 張且趨勢看漲給 10 分，否則依張數換算（5–10 分）。"""
+    if volume_units > 20000 and trend == "bullish":
+        return 10
+    return min(10, max(5, int(volume_units / 5000) + 5))
+
+
+def parse_volume_to_units(vol_display):
+    """將成交量顯示字串解析成張數單位（張），與 weekly_evaluator 相同規則。"""
+    try:
+        vol_display = str(vol_display).strip()
+        if "萬" in vol_display:
+            return float(vol_display.replace("萬張", "").replace("萬", "").replace(",", "")) * 10000
+        return float(vol_display.replace("張", "").replace(",", ""))
+    except Exception:
+        return 15000.0
+
+
+def volume_score_from_display(volume_display, trend):
+    return volume_score(parse_volume_to_units(volume_display), trend)
+
+
 def compute_weighted_rating(radar_data, volume_units, trend):
     """
     依據最新優化後的權重，動態加權算出股票的推薦指數。
     """
     w = load_recommendation_weights()
-    
+
     # 計算量能動能評分
-    vol_score = 10 if (volume_units > 20000 and trend == "bullish") else min(10, max(5, int(volume_units / 5000) + 5))
+    vol_score = volume_score(volume_units, trend)
     
     tech = radar_data.get("technical", 7)
     fin = radar_data.get("financial", 7)
@@ -286,41 +310,81 @@ def compute_weighted_rating(radar_data, volume_units, trend):
 
 def log_daily_recommendations(cache_data=None, categories=None):
     """
-    將當天各板塊的 Top 3 推薦股票代號持久化寫入 recommendations_log.json
+    將當天各板塊達標推薦（rating >= MIN_PICK_RATING，至多 Top 3）持久化寫入 recommendations_log.json，
+    並將候選明細寫入 recommendation_details_log.json（入選＋未入選前 5 名候選，含五維分數）。
+    未達門檻者不補位，板塊可能少於 3 支甚至為空。
     """
     if cache_data is None:
         cache_data = load_cached_data()
     if categories is None:
         categories = load_active_categories()
-        
+
     import datetime
     today = datetime.datetime.now().strftime("%Y-%m-%d")
-    
+
     daily_recoms = {}
+    daily_details = {}
     for cat, stocks in categories.items():
-        sorted_stocks = []
+        ranked = []
         for st in stocks:
             symbol = st["symbol"]
-            if symbol in cache_data:
-                rating = float(cache_data[symbol].get("recommendation_rating", 0))
-                sorted_stocks.append((symbol, rating))
-        sorted_stocks.sort(key=lambda x: x[1], reverse=True)
-        top3_symbols = [x[0] for x in sorted_stocks[:3]]
-        daily_recoms[cat] = top3_symbols
-        
+            if symbol not in cache_data:
+                continue
+            item = cache_data[symbol]
+            rating = float(item.get("recommendation_rating", 0))
+            radar = item.get("radar", {})
+            trend = item.get("trend", "neutral")
+            vol_display = item.get("volume", "15000張")
+            scores = {
+                "technical": radar.get("technical", 7),
+                "financial": radar.get("financial", 7),
+                "institutional": radar.get("institutional", 7),
+                "news_sentiment": radar.get("news_sentiment", 7),
+                "volume_momentum": volume_score_from_display(vol_display, trend),
+            }
+            ranked.append({
+                "symbol": symbol,
+                "rating": rating,
+                "scores": scores,
+                "volume": vol_display,
+                "trend": trend,
+                "picked": False,
+            })
+        ranked.sort(key=lambda x: x["rating"], reverse=True)
+        picks = [r for r in ranked if r["rating"] >= MIN_PICK_RATING][:3]
+        for r in picks:
+            r["picked"] = True
+        kept = picks + [r for r in ranked if not r["picked"]][:5]
+        kept.sort(key=lambda x: x["rating"], reverse=True)
+        daily_recoms[cat] = [r["symbol"] for r in picks]
+        daily_details[cat] = kept
+
     try:
         try:
             with open(RECOMMENDATIONS_LOG_FILE, "r", encoding="utf-8") as f:
                 logs = json.load(f)
         except Exception:
             logs = {}
-            
+
         logs[today] = daily_recoms
         with open(RECOMMENDATIONS_LOG_FILE, "w", encoding="utf-8") as f:
             json.dump(logs, f, ensure_ascii=False, indent=4)
         print(f"📝 [日誌] 已成功將今日推薦 {today} 存入 recommendations_log.json")
     except Exception as e:
         print(f"❌ [日誌] 寫入每日推薦日誌失敗: {e}")
+
+    try:
+        try:
+            with open(RECOMMENDATION_DETAILS_LOG_FILE, "r", encoding="utf-8") as f:
+                detail_logs = json.load(f)
+        except Exception:
+            detail_logs = {}
+        detail_logs[today] = daily_details
+        with open(RECOMMENDATION_DETAILS_LOG_FILE, "w", encoding="utf-8") as f:
+            json.dump(detail_logs, f, ensure_ascii=False, indent=4)
+        print(f"📝 [日誌] 已將今日推薦明細（含門檻壓制）存入 {RECOMMENDATION_DETAILS_LOG_FILE}")
+    except Exception as e:
+        print(f"❌ [日誌] 寫入推薦明細日誌失敗: {e}")
 
 def get_initial_mock_data():
     """

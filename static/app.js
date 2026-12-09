@@ -11,6 +11,7 @@ let appState = {
 
 // 靜態 JSON 資料路徑（GitHub Actions 每日自動更新，部署至 Firebase）
 const DATA_BASE = `${window.location.origin}/data`;
+const MIN_PICK_RATING = 7.0;
 
 // --- 初始化加載 ---
 document.addEventListener("DOMContentLoaded", async () => {
@@ -291,14 +292,18 @@ function renderTopRecommendations() {
             };
         })
         .filter(st => st.recommendation_rating !== undefined)
+        .filter(st => st.recommendation_rating >= MIN_PICK_RATING)
         // 排序：評分由高到低
         .sort((a, b) => b.recommendation_rating - a.recommendation_rating);
 
-    // 取前 3 名
+    // 取前 3 名（未達門檻者不補位）
     const top3 = detailedStocks.slice(0, 3);
 
     if (top3.length === 0) {
-        container.innerHTML = `<div class="empty-state" style="grid-column: span 3;">無分析推薦數據</div>`;
+        const msg = detailedStocks.length === 0
+            ? "無分析推薦數據"
+            : `本板塊無評分達 ${MIN_PICK_RATING} 分以上之推薦（門檻過濾，寧缺勿濫）`;
+        container.innerHTML = `<div class="empty-state" style="grid-column: span 3;">${msg}</div>`;
         return;
     }
 
@@ -332,6 +337,14 @@ function renderTopRecommendations() {
         div.addEventListener("click", () => selectStock(st.symbol));
         container.appendChild(div);
     });
+
+    if (top3.length > 0 && top3.length < 3) {
+        const note = document.createElement("div");
+        note.className = "threshold-note";
+        note.style.cssText = "grid-column: span 3; text-align: center; font-size: 12.5px; color: var(--text-muted); padding: 6px 0;";
+        note.textContent = `本板塊僅 ${top3.length} 支達信心門檻 ${MIN_PICK_RATING} 分`;
+        container.appendChild(note);
+    }
 }
 
 function selectDefaultStock() {
@@ -801,7 +814,7 @@ function setupEventListeners() {
             const latest = latestHist && latestHist.length > 0 ? latestHist[latestHist.length - 1] : null;
             
             if (latest) {
-                appendTerminalLog(`✅ [週驗收] 最新一週命中率: ${latest.hit_rate?.toFixed(1)}% (命中 ${latest.total_hits}/${latest.total_recommended} 支)`, "success");
+                appendTerminalLog(`✅ [週驗收] 最新一週實際命中率: ${(latest.raw_hit_rate ?? latest.hit_rate)?.toFixed(1)}% (命中 ${latest.raw_total_hits ?? latest.total_hits}/${latest.total_recommended} 支)`, "success");
                 const w = latest.new_weights || latest.old_weights || {};
                 if (w.technical !== undefined) {
                     appendTerminalLog(`🎯 [AI 自我進化] 目前最優權重: 技術 ${(w.technical*100).toFixed(0)}%, 營利 ${(w.financial*100).toFixed(0)}%, 籌碼 ${(w.institutional*100).toFixed(0)}%, 輿情 ${(w.news_sentiment*100).toFixed(0)}%, 量能 ${(w.volume_momentum*100).toFixed(0)}%`, "success");
@@ -982,32 +995,76 @@ function getStockNameBySymbol(symbol) {
     return symbol;
 }
 
+function realHitsOf(item) {
+    // 真實命中數：頂層 raw_total_hits → 各板塊 raw_hits 加總 → hit_rate（新格式下 hit_rate 本身就是真實值）
+    if (item.raw_total_hits !== undefined) return item.raw_total_hits;
+    if (item.results) {
+        let s = 0, has = false;
+        Object.values(item.results).forEach(rc => {
+            if (rc.raw_hits) { s += rc.raw_hits.length; has = true; }
+        });
+        if (has) return s;
+    }
+    return item.total_hits;
+}
+
+function realRateOf(item) {
+    // 真實命中率：頂層 raw_hit_rate → 各板塊 raw_hits 加總 / total_recommended → hit_rate
+    if (item.raw_hit_rate !== undefined) return item.raw_hit_rate;
+    if (item.results && item.total_recommended) {
+        let s = 0, has = false;
+        Object.values(item.results).forEach(rc => {
+            if (rc.raw_hits) { s += rc.raw_hits.length; has = true; }
+        });
+        if (has) return (s / item.total_recommended) * 100;
+    }
+    return item.hit_rate;
+}
+
+function evolvedHitsOf(item) {
+    // 進化模擬命中數：新格式取 evolved_total_hits；舊紀錄的 hit_rate / total_hits 本來就是模擬值
+    if (item.evolved_total_hits !== undefined) return item.evolved_total_hits;
+    return item.total_hits;
+}
+
+function evolvedRateOf(item) {
+    if (item.evolved_hit_rate !== undefined && item.evolved_hit_rate !== null) return item.evolved_hit_rate;
+    return item.hit_rate;
+}
+
 function normalizeWeeklyRecord(item) {
     // 確保新舊格式皆能解析出完整命中清單與五維度分數明細
-    const w = item.new_weights || item.old_weights || {
+    // 權重取 old_weights（推薦當時實際採用的權重）；new_weights 為下週起採用
+    const w = item.old_weights || item.new_weights || {
         technical: 0.35, financial: 0.25, institutional: 0.20, news_sentiment: 0.10, volume_momentum: 0.10
     };
+    const newWeights = item.new_weights || item.old_weights || w;
     const sectorOrder = Object.keys(EVOLUTION_CAT_META);
     const sectors = [];
+    const evolvedSectors = [];
     const hitList = [];
+    const evolvedHitList = [];
+    let usedFallback = false;
 
     sectorOrder.forEach(catKey => {
         const rawCat = (item.results && item.results[catKey]) ? item.results[catKey] : null;
         if (!rawCat) return;
         const meta = EVOLUTION_CAT_META[catKey] || { name: catKey, short: catKey, icon: "fa-chart-simple" };
+        // 真實推薦：優先用 raw_recommended（舊紀錄的週五原推薦），否則用 recommended
+        const realRecommended = rawCat.raw_recommended || rawCat.recommended || [];
         const actualTop5 = (rawCat.actual_top5 || []).map((x, idx) => ({
             rank: x.rank || (idx + 1),
             symbol: x.symbol,
             name: x.name || getStockNameBySymbol(x.symbol),
             weekly_return: x.weekly_return || "---",
-            is_hit: x.is_hit !== undefined ? x.is_hit : (rawCat.recommended || []).includes(x.symbol)
+            is_hit: realRecommended.includes(x.symbol)
         }));
         const top5Map = {};
         actualTop5.forEach(x => { top5Map[x.symbol] = x; });
 
-        let recDetails = rawCat.recommended_details;
-        if (!recDetails || recDetails.length === 0) {
-            recDetails = (rawCat.recommended || []).map((sym, idx) => {
+        // 以一組推薦代號重建明細（分數由即時快取反推，舊格式才走這條路）
+        function deriveDetails(symbols) {
+            return symbols.map((sym, idx) => {
                 const stCache = (appState.stocksData || {})[sym] || {};
                 const r = stCache.radar || { technical: 7, financial: 7, institutional: 7, news_sentiment: 7 };
                 const scores = {
@@ -1039,6 +1096,16 @@ function normalizeWeeklyRecord(item) {
             });
         }
 
+        let recDetails = rawCat.recommended_details;
+        const storedSyms = (recDetails || []).map(d => d.symbol);
+        const matchesReal = realRecommended.length === storedSyms.length &&
+            realRecommended.every(s => storedSyms.includes(s));
+        if (!recDetails || recDetails.length === 0 || !matchesReal) {
+            // 以真實推薦重建明細（舊紀錄的 stored 明細可能是進化重排結果，不可直接用）
+            recDetails = deriveDetails(realRecommended);
+            usedFallback = true;
+        }
+
         recDetails.forEach(d => {
             if (d.is_hit) {
                 hitList.push({
@@ -1060,9 +1127,61 @@ function normalizeWeeklyRecord(item) {
             hit_count: recDetails.filter(d => d.is_hit).length,
             total_count: recDetails.length
         });
+
+        // 進化模擬明細：新格式取 evolved_recommended_details；舊格式取 stored 明細（當時就是進化重排結果）
+        let evDetails = rawCat.evolved_recommended_details;
+        if (!evDetails || evDetails.length === 0) {
+            if (matchesReal && recDetails) {
+                evDetails = recDetails;
+            } else if (rawCat.recommended_details && rawCat.recommended_details.length > 0) {
+                evDetails = rawCat.recommended_details;
+            } else {
+                evDetails = deriveDetails(rawCat.evolved_recommended || []);
+            }
+        }
+        // 進化明細的實際 Top 5 對照（以真實 Top 5 為準）
+        const evTop5 = (rawCat.actual_top5 || []).map((x, idx) => ({
+            rank: x.rank || (idx + 1),
+            symbol: x.symbol,
+            name: x.name || getStockNameBySymbol(x.symbol),
+            weekly_return: x.weekly_return || "---",
+            is_hit: (rawCat.evolved_recommended || []).includes(x.symbol)
+        }));
+        evDetails.forEach(d => {
+            if (d.is_hit) {
+                evolvedHitList.push({
+                    ...d,
+                    category: catKey,
+                    category_name: meta.name,
+                    category_short: meta.short
+                });
+            }
+        });
+        evolvedSectors.push({
+            category: catKey,
+            name: meta.name,
+            short: meta.short,
+            icon: meta.icon,
+            recommended_details: evDetails,
+            actual_top5: evTop5,
+            hit_count: evDetails.filter(d => d.is_hit).length,
+            total_count: evDetails.length
+        });
     });
 
-    return { weights: w, sectors, hitList };
+    return {
+        weights: w,
+        newWeights,
+        sectors,
+        evolvedSectors,
+        hitList,
+        evolvedHitList,
+        realRate: realRateOf(item),
+        realHits: realHitsOf(item),
+        evolvedRate: evolvedRateOf(item),
+        evolvedHits: evolvedHitsOf(item),
+        usedFallback
+    };
 }
 
 function renderVerificationHistory() {
@@ -1070,7 +1189,7 @@ function renderVerificationHistory() {
     tbody.innerHTML = "";
     
     if (!appState.verificationHistory || appState.verificationHistory.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 40px; font-size: 14px;">尚無收盤驗收歷史紀錄。將於每週五 15:07 收盤後自動產出與演化優化！</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px; font-size: 14px;">尚無收盤驗收歷史紀錄。將於每週五 15:07 收盤後自動產出與演化優化！</td></tr>`;
         return;
     }
     
@@ -1080,20 +1199,25 @@ function renderVerificationHistory() {
     sortedHistory.forEach((item) => {
         const tr = document.createElement("tr");
         tr.className = "history-row-clickable";
-        tr.title = `點擊查看 ${item.date} 命中的 ${item.total_hits} 隻股票清單與選股評分依據`;
-        
+        // 真實值與模擬值分流（見 normalizeWeeklyRecord 上方的 realRateOf / evolvedRateOf）
+        const realRate = realRateOf(item);
+        const realHits = realHitsOf(item);
+        const simRate = evolvedRateOf(item);
+        const simHits = evolvedHitsOf(item);
+        tr.title = `點擊查看 ${item.date} 命中的 ${realHits} 隻股票清單與選股評分依據`;
+
         // 評估命中率等級 (配合用戶 >= 70% 命中率硬性規定)
         let badgeClass = "danger";
         let targetMetText = "未達標";
-        if (item.hit_rate >= 70) {
+        if (realRate >= 70) {
             badgeClass = "success";
             targetMetText = "已達標";
-        } else if (item.hit_rate >= 50) {
+        } else if (realRate >= 50) {
             badgeClass = "warning";
             targetMetText = "整理中";
         }
         
-        // 拼接權重演化鏈
+        // 拼接權重演化鏈（顯示 new_weights：下週起採用的權重）
         const w = item.new_weights || item.old_weights;
         const wStr = `
             <span class="weight-evolution-tag"><span class="dim-label">技術</span> <span class="weight-val">${(w.technical*100).toFixed(0)}%</span></span>
@@ -1111,11 +1235,14 @@ function renderVerificationHistory() {
             <td style="padding: 16px 8px; text-align: center;">
                 <button type="button" class="hit-count-trigger" aria-label="查看 ${item.date} 命中股票清單">
                     <i class="fa-solid fa-bullseye"></i>
-                    <span>${item.total_hits} / ${item.total_recommended} 支</span>
+                    <span>${realHits} / ${item.total_recommended} 支</span>
                 </button>
             </td>
             <td style="padding: 16px 8px; text-align: center; white-space: nowrap;">
-                <span class="hit-rate-badge ${badgeClass}">${item.hit_rate.toFixed(1)}% (${targetMetText})</span>
+                <span class="hit-rate-badge ${badgeClass}">${realRate.toFixed(1)}% (${targetMetText})</span>
+            </td>
+            <td style="padding: 16px 8px; text-align: center; white-space: nowrap;" title="以新權重對本週資料重排的模擬值，非真實命中率">
+                <span style="font-size: 12.5px; color: var(--text-muted);">模擬 ${simRate.toFixed(1)}%（${simHits} 支）</span>
             </td>
             <td style="padding: 16px 8px; line-height: 2;">${wStr}</td>
             <td style="padding: 16px 8px; text-align: right;">
@@ -1141,7 +1268,13 @@ function openWeeklyHitModal(item) {
 
     const parsed = normalizeWeeklyRecord(item);
     const w = parsed.weights;
+    const newWeights = parsed.newWeights;
     const hitList = parsed.hitList;
+    const realRate = parsed.realRate;
+    const realHits = parsed.realHits;
+    const simRate = parsed.evolvedRate;
+    const simHits = parsed.evolvedHits;
+    const simPicks = (item.evolved_total_picks !== undefined) ? item.evolved_total_picks : item.total_recommended;
 
     // 計算不重複個股數（部分指標股同時跨足半導體與記憶體等雙板塊）
     const uniqueSymbols = new Set(hitList.map(h => h.symbol));
@@ -1149,10 +1282,17 @@ function openWeeklyHitModal(item) {
         ? `（涵蓋 ${uniqueSymbols.size} 檔不重複個股，其中 ${hitList.length - uniqueSymbols.size} 檔跨雙板塊同時命中）`
         : `（共 ${uniqueSymbols.size} 檔個股命中當週板塊漲幅前 5 名）`;
 
-    titleEl.innerHTML = `<i class="fa-solid fa-bullseye neon-glow-text"></i> ${item.date} 週驗收命中確認報告 — 命中 ${item.total_hits} / ${item.total_recommended} 支`;
+    titleEl.innerHTML = `<i class="fa-solid fa-bullseye neon-glow-text"></i> ${item.date} 週驗收命中確認報告 — 命中 ${realHits} / ${item.total_recommended} 支`;
 
-    const badgeClass = item.hit_rate >= 70 ? "text-success" : (item.hit_rate >= 50 ? "text-warning" : "text-up");
+    const badgeClass = realRate >= 70 ? "text-success" : (realRate >= 50 ? "text-warning" : "text-up");
     const formulaText = `S = ${(w.technical*100).toFixed(0)}%×技術 + ${(w.financial*100).toFixed(0)}%×營利 + ${(w.institutional*100).toFixed(0)}%×籌碼 + ${(w.news_sentiment*100).toFixed(0)}%×輿情 + ${(w.volume_momentum*100).toFixed(0)}%×量能`;
+    const newFormulaText = `S = ${(newWeights.technical*100).toFixed(0)}%×技術 + ${(newWeights.financial*100).toFixed(0)}%×營利 + ${(newWeights.institutional*100).toFixed(0)}%×籌碼 + ${(newWeights.news_sentiment*100).toFixed(0)}%×輿情 + ${(newWeights.volume_momentum*100).toFixed(0)}%×量能`;
+    const evolvedLines = parsed.evolvedSectors
+        .filter(sec => sec.recommended_details && sec.recommended_details.length > 0)
+        .map(sec => {
+            const picks = sec.recommended_details.map(d => `${d.symbol}${d.is_hit ? " ✅" : ""}`).join("、");
+            return `${sec.name}：${picks}（命中 ${sec.hit_count}/${sec.total_count}）`;
+        }).join("<br>");
 
     bodyEl.innerHTML = `
         <!-- 1. 頂部 KPI 摘要卡 -->
@@ -1163,17 +1303,28 @@ function openWeeklyHitModal(item) {
             </div>
             <div class="weekly-kpi-card">
                 <span class="kpi-label">板塊推薦總命中數</span>
-                <span class="kpi-value text-neon">${item.total_hits} / ${item.total_recommended} 支</span>
+                <span class="kpi-value text-neon">${realHits} / ${item.total_recommended} 支</span>
             </div>
             <div class="weekly-kpi-card">
                 <span class="kpi-label">當週總推薦命中率</span>
-                <span class="kpi-value ${badgeClass}">${item.hit_rate.toFixed(1)}% ${item.hit_rate >= 70 ? '✅' : ''}</span>
+                <span class="kpi-value ${badgeClass}">${realRate.toFixed(1)}% ${realRate >= 70 ? '✅' : ''}</span>
             </div>
             <div class="weekly-kpi-card">
                 <span class="kpi-label">選股池規模與門檻</span>
                 <span class="kpi-value" style="font-size: 14.5px; margin-top: 3px;">${item.total_recommended >= 24 ? 'Top 400 選 ' + item.total_recommended : '140 選 ' + item.total_recommended} ➔ 漲幅 Top 5</span>
             </div>
+            <div class="weekly-kpi-card">
+                <span class="kpi-label">進化後模擬（同週回測）</span>
+                <span class="kpi-value" style="font-size: 14.5px; margin-top: 3px;">${simRate.toFixed(1)}%（${simHits}/${simPicks} 支，非真實）</span>
+            </div>
         </div>
+
+        <details class="weekly-sim-block" style="margin: 4px 0 12px 0; padding: 12px 16px; border: 1px dashed var(--border-color); border-radius: 10px;">
+            <summary style="cursor: pointer; font-size: 13.5px; color: var(--text-secondary);">進化後模擬（同週回測）推薦與命中清單：${simRate.toFixed(1)}%（${simHits}/${simPicks} 支，非真實命中率）</summary>
+            <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 8px; line-height: 1.9;">${evolvedLines || "無模擬推薦"}</div>
+            ${item.fit_note ? `<div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.7;">${item.fit_note}</div>` : ""}
+            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.7;">擬合週數：${item.fit_weeks_used ?? "---"}；門檻壓制：${item.threshold_suppressed ?? "---"} 支（其中 ${item.threshold_suppressed_hits ?? 0} 支進當週 Top 5）；隨機基準：${item.random_baseline_rate !== undefined ? item.random_baseline_rate + "%" : "---"}</div>
+        </details>
 
         <!-- 2. 當週選股加權公式橫幅 -->
         <div class="weekly-formula-banner">
@@ -1181,7 +1332,9 @@ function openWeeklyHitModal(item) {
                 <strong style="color: var(--text-primary);"><i class="fa-solid fa-calculator text-warning"></i> 本週 AI 選股加權評分式：</strong>
                 <span class="formula-expr">${formulaText}</span>
             </div>
-            <span style="font-size: 12px; color: var(--text-secondary);">每板塊 20 股取最高分 Top 3 推薦</span>
+            <span style="font-size: 12px; color: var(--text-secondary);">每板塊取評分達 ${MIN_PICK_RATING} 分之前 3 名</span>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">新權重（下週起採用）：${newFormulaText}</div>
+            ${parsed.usedFallback ? `<div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">舊格式紀錄：部分分數為即時快取反推，僅供參考</div>` : ""}
         </div>
 
         <!-- 3. 本週命中股票總覽膠囊區 -->
@@ -1198,9 +1351,9 @@ function openWeeklyHitModal(item) {
 
         <!-- 5. 板塊篩選切換與 7 大板塊對照卡 -->
         <div class="weekly-filter-bar">
-            <h4 style="font-size: 15px; color: var(--text-primary);"><i class="fa-solid fa-layer-group text-neon"></i> 七大產業板塊：AI 精選 Top 3 對照 實際週漲幅 Top 5</h4>
+            <h4 style="font-size: 15px; color: var(--text-primary);"><i class="fa-solid fa-layer-group text-neon"></i> ${parsed.sectors.length}大產業板塊：AI 精選 Top 3 對照 實際週漲幅 Top 5</h4>
             <div class="filter-btn-group">
-                <button type="button" class="weekly-filter-btn active" data-filter="all">全部板塊明細 (21支)</button>
+                <button type="button" class="weekly-filter-btn active" data-filter="all">全部板塊明細 (${item.total_recommended}支)</button>
                 <button type="button" class="weekly-filter-btn" data-filter="hits-only">僅顯示命中推薦 (${hitList.length}支)</button>
             </div>
         </div>
@@ -1447,16 +1600,24 @@ async function simulateEvolutionTerminalProgress(result, isSuccess = true) {
     if (isSuccess && result) {
         appendTerminalLog(`✅ 成功撈取並計算全市場當週股票週漲幅排名！`, "success");
         await sleep(1000);
-        appendTerminalLog(`📊 [週驗收] 本週推薦命中率結算: ${result.hit_rate.toFixed(1)}% (命中 ${result.total_hits}/${result.total_recommended} 支實際週漲幅前 5 名飆股)`);
+        appendTerminalLog(`📊 [週驗收] 本週實際推薦命中率結算: ${(result.raw_hit_rate ?? result.hit_rate).toFixed(1)}% (命中 ${result.raw_total_hits ?? result.total_hits}/${result.total_recommended} 支實際週漲幅前 5 名飆股)`);
         await sleep(1200);
-        appendTerminalLog(`🧠 [AI 自我進化] 啟動權重超參數 Grid Search 搜尋最佳推薦決策模型...`);
+        appendTerminalLog(`🧠 [AI 自我進化] 啟動權重離樣本擬合（trailing 快照重排驗證，不使用本週答案）...`);
         await sleep(1500);
-        
+
         const w = result.new_weights;
-        appendTerminalLog(`🎯 [AI 自我進化] 超參數空間尋優成功！最優權重解配比產出:`, "success");
+        const weightsChanged = JSON.stringify(result.new_weights) !== JSON.stringify(result.old_weights);
+        appendTerminalLog(`🎯 [AI 自我進化] 離樣本擬合完成！${weightsChanged ? "候選權重優於現行權重，採納新配比：" : "候選權重未優於現行權重，保留現行配比："}`, "success");
         appendTerminalLog(`   ➔ 技術: ${(w.technical*100).toFixed(0)}%, 營利: ${(w.financial*100).toFixed(0)}%, 籌碼: ${(w.institutional*100).toFixed(0)}%, 輿情: ${(w.news_sentiment*100).toFixed(0)}%, 量能: ${(w.volume_momentum*100).toFixed(0)}%`, "success");
+        if (result.evolved_hit_rate !== undefined && result.evolved_hit_rate !== null) {
+            appendTerminalLog(`📈 [進化模擬] 同週回測模擬命中 ${result.evolved_total_hits}/${result.evolved_total_picks}（${result.evolved_hit_rate.toFixed(1)}%，同週模擬，非真實）`);
+        }
         await sleep(1000);
-        appendTerminalLog(`💾 最優決策模型權重已更新 (optimization_weights.json)！`);
+        if (weightsChanged) {
+            appendTerminalLog(`💾 最優決策模型權重已更新 (optimization_weights.json)！`);
+        } else {
+            appendTerminalLog(`💾 權重未變動，現行決策模型繼續生效。`);
+        }
         await sleep(800);
         appendTerminalLog(`⚡ 整體股票資料庫評分已完成動態加權重算，全新進化決策立即生效！`, "success");
         await sleep(1000);

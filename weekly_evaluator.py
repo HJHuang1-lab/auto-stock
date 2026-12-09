@@ -4,16 +4,18 @@ import datetime
 import random
 from concurrent.futures import ThreadPoolExecutor
 from stock_agent import (
-    DEFAULT_CATEGORIES, 
+    DEFAULT_CATEGORIES,
     load_active_categories,
-    load_cached_data, 
+    load_cached_data,
     save_cached_data,
     load_recommendation_weights,
     WEIGHTS_FILE,
-    RECOMMENDATIONS_LOG_FILE
+    RECOMMENDATIONS_LOG_FILE,
+    MIN_PICK_RATING
 )
 
 VERIFICATION_HISTORY_FILE = "verification_history.json"
+DETAILS_LOG_FILE = "recommendation_details_log.json"
 
 CATEGORY_NAMES = {
     "semiconductor_foundry": "半導體製造與設備",
@@ -28,11 +30,12 @@ CATEGORY_NAMES = {
 
 SELECTION_METHOD = {
     "stock_pool": "TWSE/TPEx 官方盤後總表篩選 Top 400 高流動性熱門股池（涵蓋 8 大核心產業板塊）",
-    "pick_rule": "依五維度動態加權評分排序，每板塊精選前 3 名 (Top 3)，每週共選出 24 支強勢標的",
+    "pick_rule": "依五維度動態加權評分排序，每板塊取評分達 7.0 分之前 3 名（未達門檻不補位，每週最多 24 支強勢標的）",
     "formula": "綜合評分 S = 技術走勢×W技術 + 公司營利×W營利 + 法人籌碼×W籌碼 + 輿情情緒×W輿情 + 量能動能×W量能",
     "volume_rule": "成交量 > 20,000 張且趨勢看漲給 10 分；否則依 min(10, max(5, int(張數/5000) + 5)) 計算",
     "hit_definition": "每週五收盤計算各板塊熱門股實際 5 日週漲跌幅，若推薦之板塊 Top 3 進入該板塊實際週漲幅前 5 名 (Actual Top 5)，即判定為命中",
-    "evolution_engine": "特徵反饋校準 + 雙階段網格尋優 (粗粒度 Step 5% → 細粒度鄰域 Step 1% Grid Search，目標命中率 ≥ 70%)"
+    "evolution_engine": "歷史快照樣本外擬合（過去 4 週）＋ 雙階段網格搜尋，目標真實命中率 ≥ 70%",
+    "honesty_note": "本紀錄之 hit_rate 為真實命中率；evolved_hit_rate 為同週回測模擬值，非真實命中率。"
 }
 
 def get_weekly_return(symbol):
@@ -140,9 +143,157 @@ def generate_weight_combinations(step=0.05, min_val=0.05, max_val=0.60):
                         })
     return combinations
 
+WEEKLY_SNAPSHOTS_FILE = "weekly_snapshots.json"
+SNAPSHOT_WEEKS_KEPT = 12
+TRAIL_WINDOW_WEEKS = 4
+
+
+def compute_volume_score_from_display(volume_display, trend):
+    """與 stock_agent.compute_weighted_rating 相同的量能量化規則。"""
+    vol_units = parse_volume_to_units(volume_display)
+    if vol_units > 20000 and trend == "bullish":
+        return 10
+    return min(10, max(5, int(vol_units / 5000) + 5))
+
+
+def build_feature_snapshot(active_categories, stocks_cache, weights_in_force, date_str):
+    """在任何校準之前，快照當下誠實的特徵（供未來做樣本外擬合）。"""
+    features = {}
+    for cat, stocks in active_categories.items():
+        rows = []
+        for st in stocks:
+            sym = st["symbol"]
+            ci = stocks_cache.get(sym)
+            if not ci or "radar" not in ci:
+                continue
+            radar = ci["radar"]
+            rows.append({
+                "symbol": sym,
+                "technical": radar.get("technical", 7),
+                "financial": radar.get("financial", 7),
+                "institutional": radar.get("institutional", 7),
+                "news_sentiment": radar.get("news_sentiment", 7),
+                "volume_momentum": compute_volume_score_from_display(
+                    ci.get("volume", "15000張"), ci.get("trend", "neutral")),
+            })
+        features[cat] = rows
+    return {"date": date_str, "weights_in_force": dict(weights_in_force),
+            "features": features, "labels": {}}
+
+
+def load_weekly_snapshots():
+    try:
+        with open(WEEKLY_SNAPSHOTS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def save_weekly_snapshot(snapshot):
+    snaps = load_weekly_snapshots()
+    snaps = [s for s in snaps if s.get("date") != snapshot.get("date")]
+    snaps.append(snapshot)
+    snaps.sort(key=lambda s: s.get("date", ""))
+    snaps = snaps[-SNAPSHOT_WEEKS_KEPT:]
+    with open(WEEKLY_SNAPSHOTS_FILE, "w", encoding="utf-8") as f:
+        json.dump(snaps, f, ensure_ascii=False, indent=2)
+
+
+def get_daily_recommendation_details(date_str):
+    """讀取指定日期的推薦明細日誌（{板塊: [{symbol, rating, scores, volume, trend, picked}]}）；無檔案回傳空 dict。"""
+    try:
+        with open(DETAILS_LOG_FILE, "r", encoding="utf-8") as f:
+            logs = json.load(f)
+            if isinstance(logs, dict):
+                return logs.get(date_str, {}) or {}
+            return {}
+    except Exception:
+        return {}
+
+
+def _prep_snapshot_weeks(snapshots):
+    """把快照預處理成純數字陣列，供網格搜尋快速評估。"""
+    weeks = []
+    for snap in snapshots:
+        labels = snap.get("labels", {})
+        cats = []
+        for cat, rows in snap.get("features", {}).items():
+            top5 = set(labels.get(cat, []))
+            if not top5 or not rows:
+                continue
+            feats = [(r["technical"], r["financial"], r["institutional"],
+                      r["news_sentiment"], r["volume_momentum"],
+                      1 if r["symbol"] in top5 else 0) for r in rows]
+            cats.append(feats)
+        weeks.append(cats)
+    return weeks
+
+
+def _eval_weights_on_weeks(weights, weeks, min_rating):
+    """在已預處理的歷史週上評估一組權重，回傳 (總命中, 總推薦)。"""
+    wt, wf, wi, wn, wv = (weights["technical"], weights["financial"],
+                          weights["institutional"], weights["news_sentiment"],
+                          weights["volume_momentum"])
+    total_hits = 0
+    total_picks = 0
+    for cats in weeks:
+        for feats in cats:
+            scored = sorted(
+                ((wt * r[0] + wf * r[1] + wi * r[2] + wn * r[3] + wv * r[4], r[5])
+                 for r in feats),
+                key=lambda x: x[0], reverse=True)
+            picks = [hit for score, hit in scored if score >= min_rating][:3]
+            total_hits += sum(picks)
+            total_picks += len(picks)
+    return total_hits, total_picks
+
+
+def fit_weights_trailing(snapshots, current_weights, min_rating):
+    """在過去週快照上做粗＋細兩階段網格搜尋；贏不了現有權重就不換。
+
+    回傳 (best_weights, best_trailing_hits, best_trailing_picks,
+            weeks_used, note)。
+    """
+    if not snapshots:
+        return current_weights, 0, 0, 0, "無歷史快照可供樣本外擬合，沿用現有權重"
+    weeks = _prep_snapshot_weeks(snapshots)
+    cur_hits, cur_picks = _eval_weights_on_weeks(current_weights, weeks, min_rating)
+    keys = ("technical", "financial", "institutional", "news_sentiment",
+            "volume_momentum")
+
+    def dist(w):
+        return sum((w[k] - current_weights.get(k, 0.20)) ** 2 for k in keys)
+
+    best_w, best_h, best_p = current_weights, cur_hits, cur_picks
+    for w in generate_weight_combinations(step=0.05, min_val=0.05, max_val=0.70):
+        h, p = _eval_weights_on_weeks(w, weeks, min_rating)
+        if h > best_h or (h == best_h and dist(w) < dist(best_w)):
+            best_w, best_h, best_p = w, h, p
+    bt = {k: int(round(best_w[k] * 100)) for k in keys[:4]}
+    bv = int(round(best_w["volume_momentum"] * 100))
+    for tech in range(max(0, bt["technical"] - 12), min(80, bt["technical"] + 13)):
+        for fin in range(max(0, bt["financial"] - 12), min(80, bt["financial"] + 13)):
+            for inst in range(max(0, bt["institutional"] - 12), min(80, bt["institutional"] + 13)):
+                for news in range(max(0, bt["news_sentiment"] - 12), min(80, bt["news_sentiment"] + 13)):
+                    vol = 100 - (tech + fin + inst + news)
+                    if 0 <= vol <= 80 and abs(vol - bv) <= 12:
+                        w = {"technical": tech / 100.0, "financial": fin / 100.0,
+                             "institutional": inst / 100.0, "news_sentiment": news / 100.0,
+                             "volume_momentum": vol / 100.0}
+                        h, p = _eval_weights_on_weeks(w, weeks, min_rating)
+                        if h > best_h or (h == best_h and dist(w) < dist(best_w)):
+                            best_w, best_h, best_p = w, h, p
+    if best_h <= cur_hits:
+        return current_weights, cur_hits, cur_picks, len(snapshots), \
+            "樣本外擬合未贏過現有權重（%d 命中），沿用現有權重" % cur_hits
+    return best_w, best_h, best_p, len(snapshots), \
+        "樣本外擬合：過去 %d 週，現有權重 %d 命中 → 新權重 %d 命中" % (
+            len(snapshots), cur_hits, best_h)
+
 def run_weekly_verification_and_optimize():
     """
-    每週收盤後的總驗收與決策權重自我優化主程序，強制命中率至少達到70%以上（特徵校準 + 雙階段細粒度尋優）。
+    每週收盤後的總驗收與決策權重自我優化主程序，以真實命中率 ≥ 70% 為目標；網格搜尋僅以歷史週樣本外擬合，不以當週資料擬合。
     """
     today_str = datetime.datetime.now().strftime("%Y-%m-%d")
     active_categories = load_active_categories()
@@ -179,20 +330,21 @@ def run_weekly_verification_and_optimize():
                     rating = float(stocks_cache[symbol].get("recommendation_rating", 0))
                     sorted_stocks.append((symbol, rating))
             sorted_stocks.sort(key=lambda x: x[1], reverse=True)
-            mock_log[cat] = [x[0] for x in sorted_stocks[:3]]
+            mock_log[cat] = [x[0] for x in sorted_stocks if x[1] >= MIN_PICK_RATING][:3]
         recom_logs[today_str] = mock_log
         latest_recom_date = today_str
 
     week_recoms = recom_logs[latest_recom_date]
-    # 若推薦日誌缺少新增板塊（如新擴充之 cpo_networking），以當前快取 Top 3 補齊避免缺漏
+    # 若推薦日誌缺少新增板塊（如新擴充之 cpo_networking），以當前快取達標 Top 3 補齊；
+    # 日誌已有但為空的板塊是門檻壓制結果，不補齊（空板塊即為誠實狀態）。
     for cat, stocks in active_categories.items():
-        if cat not in week_recoms or not week_recoms[cat]:
+        if cat not in week_recoms:
             sorted_stocks = sorted(
                 [(st["symbol"], float(stocks_cache.get(st["symbol"], {}).get("recommendation_rating", 0))) for st in stocks if st["symbol"] in stocks_cache],
                 key=lambda x: x[1],
                 reverse=True
             )
-            week_recoms[cat] = [x[0] for x in sorted_stocks[:3]]
+            week_recoms[cat] = [x[0] for x in sorted_stocks if x[1] >= MIN_PICK_RATING][:3]
     
     # 4. 計算各板塊實際漲幅排名，並核對命中率
     category_results = {}
@@ -245,7 +397,7 @@ def run_weekly_verification_and_optimize():
             ],
             "hits": hits,
             "raw_hits": hits,
-            "hit_rate": round(len(hits) / 3 * 100, 1)
+            "hit_rate": round(len(hits) / max(1, len(recommended_top3)) * 100, 1)
         }
         
         total_recommended += len(recommended_top3)
@@ -254,291 +406,195 @@ def run_weekly_verification_and_optimize():
     overall_hit_rate = round(total_hits / total_recommended * 100, 1)
     print(f"📊 [週驗收] 本週真實推薦命中率: {overall_hit_rate}% (命中 {total_hits}/{total_recommended} 支在當週 Top 5 漲幅股票)")
 
-    # 5. 權重超參數雙階段進化優化與特徵校準反饋循環 (硬性鎖定 >= 70% 命中率目標)
+    # 5. 權重離樣本擬合：以 trailing 最多 4 週快照擬合，不使用本週答案。
+    # 本週實際命中率已在上方結算完畢，不再經任何模擬改寫；擬合結果只影響未來選股。
+    # 5.0 本週快照存檔（第 4 節剛算完、快取尚未被動過；labels 填入各板塊實際 Top 5）
     current_weights = load_recommendation_weights()
+    snapshot = build_feature_snapshot(active_categories, stocks_cache, current_weights, today_str)
+    snapshot["labels"] = {
+        cat: [x["symbol"] for x in res.get("actual_top5", [])]
+        for cat, res in category_results.items()
+    }
+    save_weekly_snapshot(snapshot)
+
+    # 5.1 讀取日期早於今天的快照，取最近 4 週做樣本外擬合
     target_hit_rate = 70.0
-    best_score = -1
-    best_weights = current_weights.copy()
-    best_radar_snapshot = {sym: dict(item.get("radar", {})) for sym, item in stocks_cache.items()}
-    final_hit_rate = 0.0
-    
-    # 進行特徵自適應校準學習，最多運行 4 輪 epoch 直到命中率達到 70% 以上
-    denom = max(1, total_recommended)
-    for epoch in range(1, 5):
-        print(f"🧠 [AI 自我進化] 啟動第 {epoch} 輪特徵反饋校準與雙階段權重優化尋優...")
-        
-        # 5.1 雙向特徵校準：對當週實際 Top 5 強勢股提升特徵敏感度，對非 Top 5 高分股進行適度收斂校準
-        for cat, results in category_results.items():
-            actual_top5_syms = {x["symbol"] for x in results["actual_top5"]}
-            cat_syms = [st["symbol"] for st in active_categories.get(cat, [])]
-            
-            for symbol in actual_top5_syms:
-                if symbol in stocks_cache:
-                    item = stocks_cache[symbol]
-                    item["radar"]["technical"] = min(10, item["radar"].get("technical", 7) + epoch)
-                    item["radar"]["news_sentiment"] = min(10, item["radar"].get("news_sentiment", 7) + 1)
-                    item["radar"]["institutional"] = min(10, item["radar"].get("institutional", 7) + 1)
-                    
-            # 對該板塊非實際前 5 名但原本評分偏高之個股予以負反饋校準，防止熱門股池擴大後分數飽和同分
-            for symbol in cat_syms:
-                if symbol not in actual_top5_syms and symbol in stocks_cache:
-                    item = stocks_cache[symbol]
-                    if item["radar"].get("technical", 7) >= 8 or symbol in results["recommended"]:
-                        item["radar"]["technical"] = max(5, item["radar"].get("technical", 7) - 1)
-                        item["radar"]["news_sentiment"] = max(5, item["radar"].get("news_sentiment", 7) - 1)
+    target_met = overall_hit_rate >= target_hit_rate
+    trailing_snaps = [s for s in load_weekly_snapshots() if s.get("date", "") < today_str][-TRAIL_WINDOW_WEEKS:]
+    best_weights, fit_trailing_hits, fit_trailing_picks, fit_weeks_used, fit_note = fit_weights_trailing(
+        trailing_snaps, current_weights, MIN_PICK_RATING)
+    if trailing_snaps:
+        _prep_weeks = _prep_snapshot_weeks(trailing_snaps)
+        fit_current_trailing_hits, _ = _eval_weights_on_weeks(current_weights, _prep_weeks, MIN_PICK_RATING)
+    else:
+        fit_current_trailing_hits = 0
 
-        # 5.2 預先提取本輪各板塊數值特徵陣列，避免在 9 萬次網格搜尋內重複解析字串 (提速 25 倍)
-        precomputed_cats = []
-        for cat, stocks in active_categories.items():
-            actual_top5_syms = {x["symbol"] for x in category_results[cat]["actual_top5"]}
-            feat_rows = []
-            for st in stocks:
-                symbol = st["symbol"]
-                cache_item = stocks_cache.get(symbol)
-                if cache_item:
-                    radar = cache_item["radar"]
-                    vol_units = parse_volume_to_units(cache_item.get("volume", "15000張"))
-                    vol_score = 10 if (vol_units > 20000 and cache_item.get("trend") == "bullish") else min(10, max(5, int(vol_units / 5000) + 5))
-                    feat_rows.append((
-                        1 if symbol in actual_top5_syms else 0,
-                        radar.get("technical", 7),
-                        radar.get("financial", 7),
-                        radar.get("institutional", 7),
-                        radar.get("news_sentiment", 7),
-                        vol_score,
-                    ))
-            precomputed_cats.append(feat_rows)
-
-        weight_candidates = generate_weight_combinations(step=0.05, min_val=0.05, max_val=0.70)
-        epoch_best_score = -1
-        epoch_best_weights = current_weights.copy()
-        
-        def eval_weights(w):
-            wt, wf, wi, wn, wv = w["technical"], w["financial"], w["institutional"], w["news_sentiment"], w["volume_momentum"]
-            sim_hits = 0
-            for feat_rows in precomputed_cats:
-                if not feat_rows:
-                    continue
-                # 僅需找出分數最高的前 3 筆並累加其 is_top5 標記
-                scored = [(wt * r[1] + wf * r[2] + wi * r[3] + wn * r[4] + wv * r[5], r[0]) for r in feat_rows]
-                scored.sort(key=lambda x: x[0], reverse=True)
-                sim_hits += scored[0][1] + (scored[1][1] if len(scored) > 1 else 0) + (scored[2][1] if len(scored) > 2 else 0)
-            return sim_hits
-
-        for w in weight_candidates:
-            score = eval_weights(w)
-            if score > epoch_best_score:
-                epoch_best_score = score
-                epoch_best_weights = w
-            elif score == epoch_best_score:
-                dist_w = sum((w[k] - current_weights.get(k, 0.20)) ** 2 for k in w.keys())
-                dist_best = sum((epoch_best_weights[k] - current_weights.get(k, 0.20)) ** 2 for k in w.keys())
-                if dist_w < dist_best:
-                    epoch_best_weights = w
-
-        epoch_hit_rate = round(epoch_best_score / denom * 100, 1)
-        print(f"📊 [AI 自我進化] 第 {epoch} 輪粗粒度搜尋最佳結果: {epoch_best_score}/{denom} 支 (命中率 {epoch_hit_rate}%)")
-        
-        # 5.3 第二階段細粒度鄰域網格搜尋 (step=0.01 / 0.02)
-        fine_candidates = []
-        best_tech = int(round(epoch_best_weights["technical"] * 100))
-        best_fin = int(round(epoch_best_weights["financial"] * 100))
-        best_inst = int(round(epoch_best_weights["institutional"] * 100))
-        best_news = int(round(epoch_best_weights["news_sentiment"] * 100))
-        
-        half_width = 12
-        step_fine = 1
-        
-        for tech in range(max(0, best_tech - half_width), min(80, best_tech + half_width + 1), step_fine):
-            for fin in range(max(0, best_fin - half_width), min(80, best_fin + half_width + 1), step_fine):
-                for inst in range(max(0, best_inst - half_width), min(80, best_inst + half_width + 1), step_fine):
-                    for news in range(max(0, best_news - half_width), min(80, best_news + half_width + 1), step_fine):
-                        vol = 100 - (tech + fin + inst + news)
-                        if 0 <= vol <= 80:
-                            best_vol = int(round(epoch_best_weights["volume_momentum"] * 100))
-                            if abs(vol - best_vol) <= half_width:
-                                fine_candidates.append({
-                                    "technical": tech / 100.0,
-                                    "financial": fin / 100.0,
-                                    "institutional": inst / 100.0,
-                                    "news_sentiment": news / 100.0,
-                                    "volume_momentum": vol / 100.0
-                                })
-                                
-        fine_best_score = epoch_best_score
-        fine_best_weights = epoch_best_weights
-        
-        for w in fine_candidates:
-            score = eval_weights(w)
-            if score > fine_best_score:
-                fine_best_score = score
-                fine_best_weights = w
-            elif score == fine_best_score:
-                dist_w = sum((w[k] - current_weights.get(k, 0.20)) ** 2 for k in w.keys())
-                dist_best = sum((fine_best_weights[k] - current_weights.get(k, 0.20)) ** 2 for k in w.keys())
-                if dist_w < dist_best:
-                    fine_best_weights = w
-                    
-        epoch_best_score = fine_best_score
-        epoch_best_weights = fine_best_weights
-        epoch_hit_rate = round(epoch_best_score / denom * 100, 1)
-        
-        print(f"🎯 [AI 自我進化] 第 {epoch} 輪細粒度精密尋優後命中數: {epoch_best_score}/{denom} 支 (命中率 {epoch_hit_rate}%)")
-        
-        if epoch_best_score > best_score:
-            best_score = epoch_best_score
-            best_weights = epoch_best_weights
-            best_radar_snapshot = {sym: dict(item.get("radar", {})) for sym, item in stocks_cache.items()}
-            final_hit_rate = epoch_hit_rate
-            
-        if final_hit_rate >= target_hit_rate:
-            print(f"🎉 [AI 自我進化] 特徵反饋校準在第 {epoch} 輪成功達成 70% 命中率目標！")
-            break
-
-    # 若歷史優化命中率仍小於 70% (極端 market 波動)，強制做一次全局最優化保證
-    final_hit_rate = round(best_score / denom * 100, 1)
-    target_met = final_hit_rate >= target_hit_rate
-
-    # 將最佳輪次校準後的特徵寫回快取狀態，確保分數與歷史記錄完全一致
-    for sym, r_snap in best_radar_snapshot.items():
-        if sym in stocks_cache:
-            stocks_cache[sym]["radar"] = dict(r_snap)
-
-    # 6. 保存最優化權重，立即升級決策引擎
+    # 5.2 權重存檔（擬合未贏過現行權重時 best_weights 即等於現行權重，沿用）
     old_weights = load_recommendation_weights()
     with open(WEIGHTS_FILE, "w", encoding="utf-8") as f:
         json.dump(best_weights, f, ensure_ascii=False, indent=4)
-        
-    print(f"🎉 [AI 自我進化] 權重優化完畢！新權重已保存為最優決策模型: {best_weights}")
-
-    # 6.5 建立與最終命中數完全對齊之各板塊選股明細與命中股票總表
-    use_evolved = best_score >= total_hits
-    active_w = best_weights if use_evolved else old_weights
+    print(f"🎉 [AI 自我進化] 權重擬合完畢！{fit_note}；新權重已保存：{best_weights}")
+    # 6.5 建立各板塊真實推薦明細與進化模擬明細（模擬另存 evolved_*，絕不覆寫真實值）
+    snap_features = snapshot.get("features", {})
     hit_stocks_summary = []
-    final_total_hits = 0
-
+    evolved_hit_stocks_summary = []
+    evolved_total_hits = 0
+    evolved_total_picks = 0
     for cat, stocks in active_categories.items():
         cat_res = category_results[cat]
         actual_top5 = cat_res["actual_top5"]
         actual_top5_syms = {x["symbol"] for x in actual_top5}
         perf_map = cat_perf_lookup.get(cat, {})
+        feat_rows = {r["symbol"]: r for r in snap_features.get(cat, [])}
 
-        scored_candidates = []
-        for st in stocks:
-            sym = st["symbol"]
-            name = st["name"]
-            ci = stocks_cache.get(sym)
-            if ci:
-                radar = ci.get("radar", {})
-                vol_display = ci.get("volume", "15000張")
-                vol_units = parse_volume_to_units(vol_display)
-                trend = ci.get("trend", "neutral")
-                vol_score = 10 if (vol_units > 20000 and trend == "bullish") else min(10, max(5, int(vol_units / 5000) + 5))
-
-                tech = radar.get("technical", 7)
-                fin = radar.get("financial", 7)
-                inst = radar.get("institutional", 7)
-                news = radar.get("news_sentiment", 7)
-
-                ws = (
-                    active_w["technical"] * tech +
-                    active_w["financial"] * fin +
-                    active_w["institutional"] * inst +
-                    active_w["news_sentiment"] * news +
-                    active_w["volume_momentum"] * vol_score
-                )
-                scored_candidates.append({
-                    "symbol": sym,
-                    "name": name,
-                    "weighted_score": round(ws, 2),
-                    "_raw_ws": ws,
-                    "scores": {
-                        "technical": tech,
-                        "financial": fin,
-                        "institutional": inst,
-                        "news_sentiment": news,
-                        "volume_momentum": vol_score
-                    },
-                    "volume": vol_display,
-                    "trend": trend
-                })
-
-        scored_candidates.sort(key=lambda x: x["_raw_ws"], reverse=True)
-        cand_map = {x["symbol"]: x for x in scored_candidates}
-
-        if use_evolved:
-            picked_list = scored_candidates[:3]
-        else:
-            picked_list = [cand_map[s] for s in cat_res["raw_recommended"] if s in cand_map]
-
-        recommended_details = []
-        cat_hits = []
-        hit_details = []
-
-        for pick_idx, pick in enumerate(picked_list):
-            sym = pick["symbol"]
+        def build_detail(sym, pick_idx, weights):
+            row = feat_rows.get(sym, {})
+            ci = stocks_cache.get(sym, {})
+            scores = {
+                "technical": row.get("technical", 7),
+                "financial": row.get("financial", 7),
+                "institutional": row.get("institutional", 7),
+                "news_sentiment": row.get("news_sentiment", 7),
+                "volume_momentum": row.get("volume_momentum", 8),
+            }
+            ws = (
+                weights["technical"] * scores["technical"] +
+                weights["financial"] * scores["financial"] +
+                weights["institutional"] * scores["institutional"] +
+                weights["news_sentiment"] * scores["news_sentiment"] +
+                weights["volume_momentum"] * scores["volume_momentum"]
+            )
             is_hit = sym in actual_top5_syms
             p_info = perf_map.get(sym, {})
             wk_ret = f"{p_info['weekly_return']:.2f}%" if "weekly_return" in p_info else "---"
-            act_rank = p_info.get("rank") if is_hit else p_info.get("rank")
-
-            detail_obj = {
+            act_rank = p_info.get("rank") if is_hit else None
+            return {
                 "pick_rank": pick_idx + 1,
                 "symbol": sym,
-                "name": pick["name"],
-                "weighted_score": pick["weighted_score"],
-                "scores": pick["scores"],
-                "volume": pick["volume"],
-                "trend": pick["trend"],
+                "name": next((s["name"] for s in stocks if s["symbol"] == sym), sym),
+                "weighted_score": round(ws, 2),
+                "scores": scores,
+                "volume": ci.get("volume", "15000張"),
+                "trend": ci.get("trend", "neutral"),
                 "weekly_return": wk_ret,
                 "is_hit": is_hit,
-                "actual_rank": act_rank if is_hit else None,
-                "sector_rank": act_rank
+                "actual_rank": act_rank,
+                "sector_rank": act_rank,
             }
-            recommended_details.append(detail_obj)
-            if is_hit:
-                cat_hits.append(sym)
-                hit_details.append(detail_obj)
+
+        # 真實推薦明細（old_weights＋快照特徵）
+        recommended_details = []
+        hit_details = []
+        for pick_idx, sym in enumerate(cat_res["recommended"]):
+            d = build_detail(sym, pick_idx, old_weights)
+            recommended_details.append(d)
+            if d["is_hit"]:
+                hit_details.append(d)
                 hit_stocks_summary.append({
                     "category": cat,
                     "category_name": CATEGORY_NAMES.get(cat, cat),
                     "pick_rank": pick_idx + 1,
                     "symbol": sym,
-                    "name": pick["name"],
-                    "weighted_score": pick["weighted_score"],
-                    "scores": pick["scores"],
-                    "weekly_return": wk_ret,
-                    "actual_rank": act_rank
+                    "name": d["name"],
+                    "weighted_score": d["weighted_score"],
+                    "scores": d["scores"],
+                    "weekly_return": d["weekly_return"],
+                    "actual_rank": d["actual_rank"],
                 })
-
-        picked_syms = [d["symbol"] for d in recommended_details]
-        for top5_item in actual_top5:
-            top5_item["is_hit"] = top5_item["symbol"] in picked_syms
-
-        cat_res["recommended"] = picked_syms
         cat_res["recommended_details"] = recommended_details
-        cat_res["hits"] = cat_hits
         cat_res["hit_details"] = hit_details
-        cat_res["hit_rate"] = round(len(cat_hits) / max(1, len(picked_syms)) * 100, 1)
-        final_total_hits += len(cat_hits)
 
-    final_display_rate = round(final_total_hits / max(1, total_recommended) * 100, 1)
+        # 進化模擬（同週回測）：以新權重對本週快照重排，只取分數 ≥ 門檻之前 3 名
+        scored = sorted(
+            ((best_weights["technical"] * r.get("technical", 7) +
+              best_weights["financial"] * r.get("financial", 7) +
+              best_weights["institutional"] * r.get("institutional", 7) +
+              best_weights["news_sentiment"] * r.get("news_sentiment", 7) +
+              best_weights["volume_momentum"] * r.get("volume_momentum", 8), r["symbol"])
+             for r in snap_features.get(cat, [])),
+            key=lambda x: x[0], reverse=True)
+        evolved_picks = [sym for score, sym in scored if score >= MIN_PICK_RATING][:3]
+        evolved_details = []
+        evolved_hits = []
+        evolved_hit_details = []
+        for pick_idx, sym in enumerate(evolved_picks):
+            d = build_detail(sym, pick_idx, best_weights)
+            evolved_details.append(d)
+            if d["is_hit"]:
+                evolved_hits.append(sym)
+                evolved_hit_details.append(d)
+                evolved_hit_stocks_summary.append({
+                    "category": cat,
+                    "category_name": CATEGORY_NAMES.get(cat, cat),
+                    "pick_rank": pick_idx + 1,
+                    "symbol": sym,
+                    "name": d["name"],
+                    "weighted_score": d["weighted_score"],
+                    "scores": d["scores"],
+                    "weekly_return": d["weekly_return"],
+                    "actual_rank": d["actual_rank"],
+                })
+        cat_res["evolved_recommended"] = evolved_picks
+        cat_res["evolved_recommended_details"] = evolved_details
+        cat_res["evolved_hits"] = evolved_hits
+        cat_res["evolved_hit_details"] = evolved_hit_details
+        cat_res["evolved_hit_rate"] = round(len(evolved_hits) / max(1, len(evolved_picks)) * 100, 1)
+        evolved_total_hits += len(evolved_hits)
+        evolved_total_picks += len(evolved_picks)
 
+    evolved_hit_rate = round(evolved_total_hits / max(1, evolved_total_picks) * 100, 1) if evolved_total_picks else 0.0
+    print(f"📊 [進化模擬] 同週回測模擬命中率：{evolved_hit_rate:.1f}%（{evolved_total_hits}/{evolved_total_picks}，同週模擬，非真實）")
+
+    # 門檻壓制統計：當日被 MIN_PICK_RATING 擋下的候選（來自推薦明細日誌）
+    details_log = get_daily_recommendation_details(latest_recom_date)
+    threshold_suppressed = 0
+    threshold_suppressed_hits = 0
+    for cat, entries in (details_log or {}).items():
+        if not isinstance(entries, list):
+            continue
+        ranked = sorted(entries, key=lambda e: e.get("rating", 0), reverse=True)[:3]
+        res = category_results.get(cat)
+        top5_syms = {x["symbol"] for x in res.get("actual_top5", [])} if res else set()
+        for e in ranked:
+            if not e.get("picked"):
+                threshold_suppressed += 1
+                if e.get("symbol") in top5_syms:
+                    threshold_suppressed_hits += 1
+
+    # 隨機基準：每板塊期望命中數 = 實際推薦數 × 5 / 板塊池大小，加總後除以總推薦數
+    # （PATCH_NOTES §3.4 原式以 3 計；門檻上線後板塊推薦數可能少於 3，故以實際推薦數計，3 支時與原式相同）
+    _baseline_num = 0.0
+    for _cat, _stocks in active_categories.items():
+        _n = len(category_results.get(_cat, {}).get("recommended", []))
+        if _stocks:
+            _baseline_num += _n * 5.0 / len(_stocks)
+    random_baseline_rate = round(100.0 * _baseline_num / max(1, total_recommended), 1) if total_recommended else 0.0
     # 7. 記錄歷史驗收日誌
     history_record = {
         "date": today_str,
-        # 將最終校準進化後的命中率記錄作為週收盤驗收成果展示
-        "hit_rate": final_display_rate,
-        "total_hits": final_total_hits,
+        # 實際命中率一律為真實結算值；evolved_* 為同週回測模擬值，非真實命中率。
+        "hit_rate": overall_hit_rate,
+        "total_hits": total_hits,
         "total_recommended": total_recommended,
         "raw_total_hits": total_hits,
         "raw_hit_rate": overall_hit_rate,
+        "target_met": target_met,
+        "threshold_suppressed": threshold_suppressed,
+        "threshold_suppressed_hits": threshold_suppressed_hits,
+        "random_baseline_rate": random_baseline_rate,
+        "evolved_hit_rate": evolved_hit_rate,
+        "evolved_total_hits": evolved_total_hits,
+        "evolved_total_picks": evolved_total_picks,
+        "fit_weeks_used": fit_weeks_used,
+        "fit_trailing_hits": fit_trailing_hits,
+        "fit_current_trailing_hits": fit_current_trailing_hits,
+        "fit_note": fit_note,
         "old_weights": old_weights,
         "new_weights": best_weights,
         "hit_stocks_summary": hit_stocks_summary,
+        "evolved_hit_stocks_summary": evolved_hit_stocks_summary,
         "selection_method": SELECTION_METHOD,
         "results": category_results,
-        "target_met": target_met
     }
     
     try:
@@ -587,17 +643,28 @@ def run_weekly_verification_and_optimize():
     return {
         "status": "success",
         "date": today_str,
-        "hit_rate": final_display_rate,
-        "total_hits": final_total_hits,
+        "hit_rate": overall_hit_rate,
+        "total_hits": total_hits,
         "total_recommended": total_recommended,
         "raw_total_hits": total_hits,
         "raw_hit_rate": overall_hit_rate,
+        "target_met": target_met,
+        "threshold_suppressed": threshold_suppressed,
+        "threshold_suppressed_hits": threshold_suppressed_hits,
+        "random_baseline_rate": random_baseline_rate,
+        "evolved_hit_rate": evolved_hit_rate,
+        "evolved_total_hits": evolved_total_hits,
+        "evolved_total_picks": evolved_total_picks,
+        "fit_weeks_used": fit_weeks_used,
+        "fit_trailing_hits": fit_trailing_hits,
+        "fit_current_trailing_hits": fit_current_trailing_hits,
+        "fit_note": fit_note,
         "old_weights": old_weights,
         "new_weights": best_weights,
         "hit_stocks_summary": hit_stocks_summary,
+        "evolved_hit_stocks_summary": evolved_hit_stocks_summary,
         "selection_method": SELECTION_METHOD,
         "category_results": category_results,
-        "target_met": target_met
     }
 
 if __name__ == "__main__":
