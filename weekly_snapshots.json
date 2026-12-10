@@ -1,1 +1,3344 @@
-[]
+[
+  {
+    "date": "2026-12-10",
+    "weights_in_force": {
+      "technical": 0.53,
+      "financial": 0.1,
+      "institutional": 0.05,
+      "news_sentiment": 0.32,
+      "volume_momentum": 0.0
+    },
+    "features": {
+      "semiconductor_foundry": [
+        {
+          "symbol": "2344",
+          "technical": 7,
+          "financial": 9,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2303",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "6770",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2408",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 10,
+          "news_sentiment": 10,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2330",
+          "technical": 7,
+          "financial": 9,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2449",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "6182",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "3711",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "5347",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "3264",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6257",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3374",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6488",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2481",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3532",
+          "technical": 9,
+          "financial": 6,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3016",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3707",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3583",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6515",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3680",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3413",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3131",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3587",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        }
+      ],
+      "ic_design": [
+        {
+          "symbol": "3105",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2337",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "3035",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "4919",
+          "technical": 6,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2454",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 10,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6531",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6415",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3661",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3443",
+          "technical": 6,
+          "financial": 6,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2379",
+          "technical": 6,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6533",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3008",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3034",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4961",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3227",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3529",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2388",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5274",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6202",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3545",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8016",
+          "technical": 6,
+          "financial": 10,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6104",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6237",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        }
+      ],
+      "memory_storage": [
+        {
+          "symbol": "2344",
+          "technical": 7,
+          "financial": 9,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2408",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 10,
+          "news_sentiment": 10,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2337",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "3037",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "8046",
+          "technical": 5,
+          "financial": 7,
+          "institutional": 5,
+          "news_sentiment": 6,
+          "volume_momentum": 9
+        },
+        {
+          "symbol": "3189",
+          "technical": 6,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "2449",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "5351",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3264",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3006",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "8150",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6271",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6239",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3260",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8112",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8299",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2363",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2451",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1609",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5289",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4967",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6515",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3088",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        }
+      ],
+      "ai_server_thermal": [
+        {
+          "symbol": "2355",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2468",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2464",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "4916",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2317",
+          "technical": 6,
+          "financial": 10,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2471",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2327",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "3701",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 9
+        },
+        {
+          "symbol": "4958",
+          "technical": 6,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 9
+        },
+        {
+          "symbol": "2492",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 10,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "2367",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "3231",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "2376",
+          "technical": 5,
+          "financial": 10,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "2368",
+          "technical": 5,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "2413",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "7765",
+          "technical": 10,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2324",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "3044",
+          "technical": 6,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2313",
+          "technical": 10,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "3702",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2465",
+          "technical": 5,
+          "financial": 9,
+          "institutional": 6,
+          "news_sentiment": 6,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2301",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "6672",
+          "technical": 6,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 6,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3026",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2312",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2356",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3706",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2352",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3029",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3036",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "4927",
+          "technical": 6,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2359",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2382",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3324",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "8039",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6834",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6282",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3715",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3305",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2353",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2383",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4938",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6269",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2360",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6614",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2484",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2377",
+          "technical": 6,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6213",
+          "technical": 6,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3005",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2328",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3605",
+          "technical": 10,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2305",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8021",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6112",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2347",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3017",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6669",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2467",
+          "technical": 10,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2453",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3090",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4915",
+          "technical": 6,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3023",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6191",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2395",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4989",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3042",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3665",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3376",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2354",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6166",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5469",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5203",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2357",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3653",
+          "technical": 10,
+          "financial": 6,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6805",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2421",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2399",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3533",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2059",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6230",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        }
+      ],
+      "cpo_networking": [
+        {
+          "symbol": "2409",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "3481",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2374",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 6,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "4979",
+          "technical": 6,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 6,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "3704",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "3051",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "6285",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "6116",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2323",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2345",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "6278",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2412",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2332",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3163",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6456",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3045",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6152",
+          "technical": 7,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2426",
+          "technical": 9,
+          "financial": 6,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "4906",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3380",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2455",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3081",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2489",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3673",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3576",
+          "technical": 7,
+          "financial": 9,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4977",
+          "technical": 10,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4904",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6416",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2466",
+          "technical": 6,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4960",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3450",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3406",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3234",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3149",
+          "technical": 6,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4991",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3019",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2498",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5388",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6442",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3049",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3363",
+          "technical": 6,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6209",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3491",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3714",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2393",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6426",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        }
+      ],
+      "finance_shipping": [
+        {
+          "symbol": "2610",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2891",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2618",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2883",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2887",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2892",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2882",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "2890",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "2884",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "2885",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "2886",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2881",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2801",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2834",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "5880",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2634",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2609",
+          "technical": 6,
+          "financial": 10,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2880",
+          "technical": 6,
+          "financial": 9,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2615",
+          "technical": 6,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2603",
+          "technical": 6,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2812",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2646",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "5876",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2633",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2889",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2845",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2851",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6005",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2855",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2605",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2606",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2637",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2888",
+          "technical": 7,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        }
+      ],
+      "etf": [
+        {
+          "symbol": "00406A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00685L",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00631L",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00632R",
+          "technical": 6,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00981A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00919",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00403A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "0050",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "009816",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00664R",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00992A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "009828",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00991A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00937B",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "009830",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00418A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00918",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00878",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00990A",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00407A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00929",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00405A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00400A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "0056",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "00676R",
+          "technical": 6,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "00679B",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "00712",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "00988A",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "00637L",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "00415A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "00982A",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "0052",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "00881",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "00940",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "00922",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "00713",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "006208",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "00939",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "00900",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "00915",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "00905",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "00692",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "00936",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "00850",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "00944",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        }
+      ],
+      "green_energy_power": [
+        {
+          "symbol": "1802",
+          "technical": 10,
+          "financial": 8,
+          "institutional": 10,
+          "news_sentiment": 10,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "1815",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "1303",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "1301",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "2002",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 10
+        },
+        {
+          "symbol": "6274",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "6919",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "6140",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "8069",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "6147",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 8
+        },
+        {
+          "symbol": "4533",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "5314",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "1314",
+          "technical": 6,
+          "financial": 8,
+          "institutional": 5,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "6148",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "1409",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "8358",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2308",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "9933",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 7
+        },
+        {
+          "symbol": "2049",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "4526",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "1416",
+          "technical": 5,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "1326",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "1101",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "9904",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "9105",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6505",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "8234",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "4576",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "1569",
+          "technical": 5,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 6,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "1605",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "5490",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "4903",
+          "technical": 5,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6190",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "1216",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "3712",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "4763",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "1795",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "4541",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "1102",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2027",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "6443",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "5475",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 6
+        },
+        {
+          "symbol": "2030",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5457",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1504",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6173",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6199",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3167",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "7767",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3624",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1229",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1714",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6465",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3685",
+          "technical": 6,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6163",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2542",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1402",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6245",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8422",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5871",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6925",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "7714",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5340",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8033",
+          "technical": 10,
+          "financial": 6,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6538",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4540",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3293",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "9945",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2371",
+          "technical": 8,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5392",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8099",
+          "technical": 5,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1785",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3691",
+          "technical": 5,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 6,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1709",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1718",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6418",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1711",
+          "technical": 9,
+          "financial": 6,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4939",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6234",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3498",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4105",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5202",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6016",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "9958",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3717",
+          "technical": 6,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2221",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5483",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2501",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6150",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4743",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8415",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6217",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6446",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "7777",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1312",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5309",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8089",
+          "technical": 5,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2515",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 9,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1528",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3219",
+          "technical": 5,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 6,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6187",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1710",
+          "technical": 9,
+          "financial": 8,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6290",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1104",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8042",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1909",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6949",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4566",
+          "technical": 9,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2006",
+          "technical": 10,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8111",
+          "technical": 7,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5521",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8383",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4174",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2504",
+          "technical": 9,
+          "financial": 10,
+          "institutional": 10,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "4510",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2903",
+          "technical": 7,
+          "financial": 10,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6811",
+          "technical": 8,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "5904",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 9,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6244",
+          "technical": 9,
+          "financial": 7,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "9103",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 6,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "2442",
+          "technical": 10,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6223",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1609",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6477",
+          "technical": 10,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1513",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1519",
+          "technical": 7,
+          "financial": 8,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1608",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1514",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "8996",
+          "technical": 10,
+          "financial": 7,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6869",
+          "technical": 10,
+          "financial": 8,
+          "institutional": 8,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "1503",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "9941",
+          "technical": 8,
+          "financial": 10,
+          "institutional": 8,
+          "news_sentiment": 7,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "3708",
+          "technical": 8,
+          "financial": 9,
+          "institutional": 7,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        },
+        {
+          "symbol": "6806",
+          "technical": 7,
+          "financial": 9,
+          "institutional": 9,
+          "news_sentiment": 8,
+          "volume_momentum": 5
+        }
+      ]
+    },
+    "labels": {
+      "semiconductor_foundry": [
+        "3413",
+        "3587",
+        "3680",
+        "5347",
+        "2303"
+      ],
+      "ic_design": [
+        "3529",
+        "4961",
+        "8016",
+        "3227",
+        "2379"
+      ],
+      "memory_storage": [
+        "3260",
+        "6271",
+        "8112",
+        "1609",
+        "3088"
+      ],
+      "ai_server_thermal": [
+        "2395",
+        "2359",
+        "3701",
+        "7765",
+        "4916"
+      ],
+      "cpo_networking": [
+        "3051",
+        "2374",
+        "2345",
+        "3704",
+        "3380"
+      ],
+      "finance_shipping": [
+        "2634",
+        "2851",
+        "2633",
+        "5876",
+        "2610"
+      ],
+      "etf": [
+        "00676R",
+        "00632R",
+        "00664R",
+        "00679B",
+        "00937B"
+      ],
+      "green_energy_power": [
+        "5490",
+        "4174",
+        "6245",
+        "4541",
+        "7714"
+      ]
+    }
+  }
+]

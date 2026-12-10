@@ -16369,5 +16369,1960 @@
             }
         },
         "target_met": true
+    },
+    {
+        "date": "2026-12-10",
+        "hit_rate": 25.0,
+        "total_hits": 6,
+        "total_recommended": 24,
+        "raw_total_hits": 6,
+        "raw_hit_rate": 25.0,
+        "target_met": false,
+        "threshold_suppressed": 0,
+        "threshold_suppressed_hits": 0,
+        "random_baseline_rate": 14.0,
+        "evolved_hit_rate": 25.0,
+        "evolved_total_hits": 6,
+        "evolved_total_picks": 24,
+        "fit_weeks_used": 0,
+        "fit_trailing_hits": 0,
+        "fit_current_trailing_hits": 0,
+        "fit_note": "無歷史快照可供樣本外擬合，沿用現有權重",
+        "old_weights": {
+            "technical": 0.53,
+            "financial": 0.1,
+            "institutional": 0.05,
+            "news_sentiment": 0.32,
+            "volume_momentum": 0.0
+        },
+        "new_weights": {
+            "technical": 0.53,
+            "financial": 0.1,
+            "institutional": 0.05,
+            "news_sentiment": 0.32,
+            "volume_momentum": 0.0
+        },
+        "hit_stocks_summary": [
+            {
+                "category": "ic_design",
+                "category_name": "IC 設計與晶片",
+                "pick_rank": 3,
+                "symbol": "4961",
+                "name": "天鈺",
+                "weighted_score": 9.05,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "weekly_return": "3.67%",
+                "actual_rank": 2
+            },
+            {
+                "category": "memory_storage",
+                "category_name": "記憶體與 AI 儲存 / HBM",
+                "pick_rank": 3,
+                "symbol": "6271",
+                "name": "同欣電",
+                "weighted_score": 9.31,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "weekly_return": "-0.69%",
+                "actual_rank": 2
+            },
+            {
+                "category": "ai_server_thermal",
+                "category_name": "AI 伺服器與散熱",
+                "pick_rank": 2,
+                "symbol": "4916",
+                "name": "事欣科",
+                "weighted_score": 9.48,
+                "scores": {
+                    "technical": 10,
+                    "financial": 9,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "weekly_return": "5.94%",
+                "actual_rank": 5
+            },
+            {
+                "category": "cpo_networking",
+                "category_name": "光通訊 CPO 與網通光電",
+                "pick_rank": 1,
+                "symbol": "3704",
+                "name": "合勤控",
+                "weighted_score": 9.63,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 8
+                },
+                "weekly_return": "7.31%",
+                "actual_rank": 4
+            },
+            {
+                "category": "finance_shipping",
+                "category_name": "金融與航運巨頭",
+                "pick_rank": 1,
+                "symbol": "2610",
+                "name": "華航",
+                "weighted_score": 9.15,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "weekly_return": "0.47%",
+                "actual_rank": 5
+            },
+            {
+                "category": "finance_shipping",
+                "category_name": "金融與航運巨頭",
+                "pick_rank": 2,
+                "symbol": "2851",
+                "name": "中再保",
+                "weighted_score": 9.0,
+                "scores": {
+                    "technical": 9,
+                    "financial": 9,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "weekly_return": "5.21%",
+                "actual_rank": 2
+            }
+        ],
+        "evolved_hit_stocks_summary": [
+            {
+                "category": "ic_design",
+                "category_name": "IC 設計與晶片",
+                "pick_rank": 3,
+                "symbol": "4961",
+                "name": "天鈺",
+                "weighted_score": 9.05,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "weekly_return": "3.67%",
+                "actual_rank": 2
+            },
+            {
+                "category": "memory_storage",
+                "category_name": "記憶體與 AI 儲存 / HBM",
+                "pick_rank": 3,
+                "symbol": "6271",
+                "name": "同欣電",
+                "weighted_score": 9.31,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "weekly_return": "-0.69%",
+                "actual_rank": 2
+            },
+            {
+                "category": "ai_server_thermal",
+                "category_name": "AI 伺服器與散熱",
+                "pick_rank": 3,
+                "symbol": "4916",
+                "name": "事欣科",
+                "weighted_score": 9.48,
+                "scores": {
+                    "technical": 10,
+                    "financial": 9,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "weekly_return": "5.94%",
+                "actual_rank": 5
+            },
+            {
+                "category": "cpo_networking",
+                "category_name": "光通訊 CPO 與網通光電",
+                "pick_rank": 1,
+                "symbol": "3704",
+                "name": "合勤控",
+                "weighted_score": 9.63,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 8
+                },
+                "weekly_return": "7.31%",
+                "actual_rank": 4
+            },
+            {
+                "category": "finance_shipping",
+                "category_name": "金融與航運巨頭",
+                "pick_rank": 1,
+                "symbol": "2610",
+                "name": "華航",
+                "weighted_score": 9.15,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "weekly_return": "0.47%",
+                "actual_rank": 5
+            },
+            {
+                "category": "finance_shipping",
+                "category_name": "金融與航運巨頭",
+                "pick_rank": 2,
+                "symbol": "2851",
+                "name": "中再保",
+                "weighted_score": 9.0,
+                "scores": {
+                    "technical": 9,
+                    "financial": 9,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "weekly_return": "5.21%",
+                "actual_rank": 2
+            }
+        ],
+        "selection_method": {
+            "stock_pool": "TWSE/TPEx 官方盤後總表篩選 Top 400 高流動性熱門股池（涵蓋 8 大核心產業板塊）",
+            "pick_rule": "依五維度動態加權評分排序，每板塊取評分達 7.0 分之前 3 名（未達門檻不補位，每週最多 24 支強勢標的）",
+            "formula": "綜合評分 S = 技術走勢×W技術 + 公司營利×W營利 + 法人籌碼×W籌碼 + 輿情情緒×W輿情 + 量能動能×W量能",
+            "volume_rule": "成交量 > 20,000 張且趨勢看漲給 10 分；否則依 min(10, max(5, int(張數/5000) + 5)) 計算",
+            "hit_definition": "每週五收盤計算各板塊熱門股實際 5 日週漲跌幅，若推薦之板塊 Top 3 進入該板塊實際週漲幅前 5 名 (Actual Top 5)，即判定為命中",
+            "evolution_engine": "歷史快照樣本外擬合（過去 4 週）＋ 雙階段網格搜尋，目標真實命中率 ≥ 70%",
+            "honesty_note": "本紀錄之 hit_rate 為真實命中率；evolved_hit_rate 為同週回測模擬值，非真實命中率。"
+        },
+        "results": {
+            "semiconductor_foundry": {
+                "recommended": [
+                    "2408",
+                    "3264",
+                    "2481"
+                ],
+                "raw_recommended": [
+                    "2408",
+                    "3264",
+                    "2481"
+                ],
+                "actual_top5": [
+                    {
+                        "rank": 1,
+                        "symbol": "3413",
+                        "name": "京鼎",
+                        "weekly_return": "2.31%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 2,
+                        "symbol": "3587",
+                        "name": "閎康",
+                        "weekly_return": "0.88%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 3,
+                        "symbol": "3680",
+                        "name": "家登",
+                        "weekly_return": "-2.57%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 4,
+                        "symbol": "5347",
+                        "name": "世界",
+                        "weekly_return": "-3.64%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 5,
+                        "symbol": "2303",
+                        "name": "聯電",
+                        "weekly_return": "-3.72%",
+                        "is_hit": false
+                    }
+                ],
+                "hits": [],
+                "raw_hits": [],
+                "hit_rate": 0.0,
+                "recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2408",
+                        "name": "南亞科",
+                        "weighted_score": 9.37,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 10,
+                            "news_sentiment": 10,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.9萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-9.34%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "3264",
+                        "name": "欣銓",
+                        "weighted_score": 9.33,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 6
+                        },
+                        "volume": "9,054張",
+                        "trend": "bullish",
+                        "weekly_return": "-7.47%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "2481",
+                        "name": "強茂",
+                        "weighted_score": 8.95,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "3,627張",
+                        "trend": "bullish",
+                        "weekly_return": "-7.80%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "hit_details": [],
+                "evolved_recommended": [
+                    "2408",
+                    "3264",
+                    "2481"
+                ],
+                "evolved_recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2408",
+                        "name": "南亞科",
+                        "weighted_score": 9.37,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 10,
+                            "news_sentiment": 10,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.9萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-9.34%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "3264",
+                        "name": "欣銓",
+                        "weighted_score": 9.33,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 6
+                        },
+                        "volume": "9,054張",
+                        "trend": "bullish",
+                        "weekly_return": "-7.47%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "2481",
+                        "name": "強茂",
+                        "weighted_score": 8.95,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "3,627張",
+                        "trend": "bullish",
+                        "weekly_return": "-7.80%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "evolved_hits": [],
+                "evolved_hit_details": [],
+                "evolved_hit_rate": 0.0
+            },
+            "ic_design": {
+                "recommended": [
+                    "2454",
+                    "3035",
+                    "4961"
+                ],
+                "raw_recommended": [
+                    "2454",
+                    "3035",
+                    "4961"
+                ],
+                "actual_top5": [
+                    {
+                        "rank": 1,
+                        "symbol": "3529",
+                        "name": "力旺",
+                        "weekly_return": "24.08%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 2,
+                        "symbol": "4961",
+                        "name": "天鈺",
+                        "weekly_return": "3.67%",
+                        "is_hit": true
+                    },
+                    {
+                        "rank": 3,
+                        "symbol": "8016",
+                        "name": "矽創",
+                        "weekly_return": "2.05%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 4,
+                        "symbol": "3227",
+                        "name": "原相",
+                        "weekly_return": "0.79%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 5,
+                        "symbol": "2379",
+                        "name": "瑞昱",
+                        "weekly_return": "-0.29%",
+                        "is_hit": false
+                    }
+                ],
+                "hits": [
+                    "4961"
+                ],
+                "raw_hits": [
+                    "4961"
+                ],
+                "hit_rate": 33.3,
+                "recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2454",
+                        "name": "聯發科",
+                        "weighted_score": 9.65,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 9,
+                            "news_sentiment": 10,
+                            "volume_momentum": 6
+                        },
+                        "volume": "6,572張",
+                        "trend": "bullish",
+                        "weekly_return": "-1.43%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "3035",
+                        "name": "智原",
+                        "weighted_score": 9.33,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 6
+                        },
+                        "volume": "6,718張",
+                        "trend": "bullish",
+                        "weekly_return": "-0.80%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "4961",
+                        "name": "天鈺",
+                        "weighted_score": 9.05,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "1,103張",
+                        "trend": "bullish",
+                        "weekly_return": "3.67%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "hit_details": [
+                    {
+                        "pick_rank": 3,
+                        "symbol": "4961",
+                        "name": "天鈺",
+                        "weighted_score": 9.05,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "1,103張",
+                        "trend": "bullish",
+                        "weekly_return": "3.67%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "evolved_recommended": [
+                    "2454",
+                    "3035",
+                    "4961"
+                ],
+                "evolved_recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2454",
+                        "name": "聯發科",
+                        "weighted_score": 9.65,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 9,
+                            "news_sentiment": 10,
+                            "volume_momentum": 6
+                        },
+                        "volume": "6,572張",
+                        "trend": "bullish",
+                        "weekly_return": "-1.43%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "3035",
+                        "name": "智原",
+                        "weighted_score": 9.33,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 6
+                        },
+                        "volume": "6,718張",
+                        "trend": "bullish",
+                        "weekly_return": "-0.80%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "4961",
+                        "name": "天鈺",
+                        "weighted_score": 9.05,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "1,103張",
+                        "trend": "bullish",
+                        "weekly_return": "3.67%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "evolved_hits": [
+                    "4961"
+                ],
+                "evolved_hit_details": [
+                    {
+                        "pick_rank": 3,
+                        "symbol": "4961",
+                        "name": "天鈺",
+                        "weighted_score": 9.05,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "1,103張",
+                        "trend": "bullish",
+                        "weekly_return": "3.67%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "evolved_hit_rate": 33.3
+            },
+            "memory_storage": {
+                "recommended": [
+                    "2408",
+                    "3264",
+                    "6271"
+                ],
+                "raw_recommended": [
+                    "2408",
+                    "3264",
+                    "6271"
+                ],
+                "actual_top5": [
+                    {
+                        "rank": 1,
+                        "symbol": "3260",
+                        "name": "威剛",
+                        "weekly_return": "-0.18%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 2,
+                        "symbol": "6271",
+                        "name": "同欣電",
+                        "weekly_return": "-0.69%",
+                        "is_hit": true
+                    },
+                    {
+                        "rank": 3,
+                        "symbol": "8112",
+                        "name": "至上",
+                        "weekly_return": "-2.54%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 4,
+                        "symbol": "1609",
+                        "name": "大亞",
+                        "weekly_return": "-3.07%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 5,
+                        "symbol": "3088",
+                        "name": "艾訊",
+                        "weekly_return": "-3.70%",
+                        "is_hit": false
+                    }
+                ],
+                "hits": [
+                    "6271"
+                ],
+                "raw_hits": [
+                    "6271"
+                ],
+                "hit_rate": 33.3,
+                "recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2408",
+                        "name": "南亞科",
+                        "weighted_score": 9.37,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 10,
+                            "news_sentiment": 10,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.9萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-9.34%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "3264",
+                        "name": "欣銓",
+                        "weighted_score": 9.33,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 6
+                        },
+                        "volume": "9,054張",
+                        "trend": "bullish",
+                        "weekly_return": "-7.47%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "6271",
+                        "name": "同欣電",
+                        "weighted_score": 9.31,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 8,
+                            "volume_momentum": 5
+                        },
+                        "volume": "4,621張",
+                        "trend": "bullish",
+                        "weekly_return": "-0.69%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "hit_details": [
+                    {
+                        "pick_rank": 3,
+                        "symbol": "6271",
+                        "name": "同欣電",
+                        "weighted_score": 9.31,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 8,
+                            "volume_momentum": 5
+                        },
+                        "volume": "4,621張",
+                        "trend": "bullish",
+                        "weekly_return": "-0.69%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "evolved_recommended": [
+                    "2408",
+                    "3264",
+                    "6271"
+                ],
+                "evolved_recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2408",
+                        "name": "南亞科",
+                        "weighted_score": 9.37,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 10,
+                            "news_sentiment": 10,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.9萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-9.34%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "3264",
+                        "name": "欣銓",
+                        "weighted_score": 9.33,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 6
+                        },
+                        "volume": "9,054張",
+                        "trend": "bullish",
+                        "weekly_return": "-7.47%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "6271",
+                        "name": "同欣電",
+                        "weighted_score": 9.31,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 8,
+                            "volume_momentum": 5
+                        },
+                        "volume": "4,621張",
+                        "trend": "bullish",
+                        "weekly_return": "-0.69%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "evolved_hits": [
+                    "6271"
+                ],
+                "evolved_hit_details": [
+                    {
+                        "pick_rank": 3,
+                        "symbol": "6271",
+                        "name": "同欣電",
+                        "weighted_score": 9.31,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 8,
+                            "volume_momentum": 5
+                        },
+                        "volume": "4,621張",
+                        "trend": "bullish",
+                        "weekly_return": "-0.69%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "evolved_hit_rate": 33.3
+            },
+            "ai_server_thermal": {
+                "recommended": [
+                    "2471",
+                    "4916",
+                    "3029"
+                ],
+                "raw_recommended": [
+                    "2471",
+                    "4916",
+                    "3029"
+                ],
+                "actual_top5": [
+                    {
+                        "rank": 1,
+                        "symbol": "2395",
+                        "name": "研華",
+                        "weekly_return": "9.42%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 2,
+                        "symbol": "2359",
+                        "name": "所羅門",
+                        "weekly_return": "6.84%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 3,
+                        "symbol": "3701",
+                        "name": "大眾控",
+                        "weekly_return": "6.56%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 4,
+                        "symbol": "7765",
+                        "name": "中華資安",
+                        "weekly_return": "6.41%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 5,
+                        "symbol": "4916",
+                        "name": "事欣科",
+                        "weekly_return": "5.94%",
+                        "is_hit": true
+                    }
+                ],
+                "hits": [
+                    "4916"
+                ],
+                "raw_hits": [
+                    "4916"
+                ],
+                "hit_rate": 33.3,
+                "recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2471",
+                        "name": "資通",
+                        "weighted_score": 9.63,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.5萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-8.57%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "4916",
+                        "name": "事欣科",
+                        "weighted_score": 9.48,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 9,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.7萬張",
+                        "trend": "bullish",
+                        "weekly_return": "5.94%",
+                        "is_hit": true,
+                        "actual_rank": 5,
+                        "sector_rank": 5
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "3029",
+                        "name": "零壹",
+                        "weighted_score": 9.48,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 9,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 6
+                        },
+                        "volume": "6,857張",
+                        "trend": "bullish",
+                        "weekly_return": "-0.99%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "hit_details": [
+                    {
+                        "pick_rank": 2,
+                        "symbol": "4916",
+                        "name": "事欣科",
+                        "weighted_score": 9.48,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 9,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.7萬張",
+                        "trend": "bullish",
+                        "weekly_return": "5.94%",
+                        "is_hit": true,
+                        "actual_rank": 5,
+                        "sector_rank": 5
+                    }
+                ],
+                "evolved_recommended": [
+                    "2471",
+                    "3023",
+                    "4916"
+                ],
+                "evolved_recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2471",
+                        "name": "資通",
+                        "weighted_score": 9.63,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.5萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-8.57%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "3023",
+                        "name": "信邦",
+                        "weighted_score": 9.53,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 9,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "2,477張",
+                        "trend": "bullish",
+                        "weekly_return": "4.22%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "4916",
+                        "name": "事欣科",
+                        "weighted_score": 9.48,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 9,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.7萬張",
+                        "trend": "bullish",
+                        "weekly_return": "5.94%",
+                        "is_hit": true,
+                        "actual_rank": 5,
+                        "sector_rank": 5
+                    }
+                ],
+                "evolved_hits": [
+                    "4916"
+                ],
+                "evolved_hit_details": [
+                    {
+                        "pick_rank": 3,
+                        "symbol": "4916",
+                        "name": "事欣科",
+                        "weighted_score": 9.48,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 9,
+                            "institutional": 8,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "2.7萬張",
+                        "trend": "bullish",
+                        "weekly_return": "5.94%",
+                        "is_hit": true,
+                        "actual_rank": 5,
+                        "sector_rank": 5
+                    }
+                ],
+                "evolved_hit_rate": 33.3
+            },
+            "cpo_networking": {
+                "recommended": [
+                    "3704",
+                    "6285",
+                    "3673"
+                ],
+                "raw_recommended": [
+                    "3704",
+                    "6285",
+                    "3673"
+                ],
+                "actual_top5": [
+                    {
+                        "rank": 1,
+                        "symbol": "3051",
+                        "name": "力特",
+                        "weekly_return": "28.46%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 2,
+                        "symbol": "2374",
+                        "name": "佳能",
+                        "weekly_return": "19.66%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 3,
+                        "symbol": "2345",
+                        "name": "智邦",
+                        "weekly_return": "7.67%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 4,
+                        "symbol": "3704",
+                        "name": "合勤控",
+                        "weekly_return": "7.31%",
+                        "is_hit": true
+                    },
+                    {
+                        "rank": 5,
+                        "symbol": "3380",
+                        "name": "明泰",
+                        "weekly_return": "5.55%",
+                        "is_hit": false
+                    }
+                ],
+                "hits": [
+                    "3704"
+                ],
+                "raw_hits": [
+                    "3704"
+                ],
+                "hit_rate": 33.3,
+                "recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "3704",
+                        "name": "合勤控",
+                        "weighted_score": 9.63,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 8
+                        },
+                        "volume": "1.8萬張",
+                        "trend": "bullish",
+                        "weekly_return": "7.31%",
+                        "is_hit": true,
+                        "actual_rank": 4,
+                        "sector_rank": 4
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "6285",
+                        "name": "啟碁",
+                        "weighted_score": 9.58,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 9,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 7
+                        },
+                        "volume": "1.4萬張",
+                        "trend": "bullish",
+                        "weekly_return": "1.93%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "3673",
+                        "name": "TPK-KY",
+                        "weighted_score": 9.31,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 8,
+                            "volume_momentum": 5
+                        },
+                        "volume": "4,192張",
+                        "trend": "bullish",
+                        "weekly_return": "1.52%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "hit_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "3704",
+                        "name": "合勤控",
+                        "weighted_score": 9.63,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 8
+                        },
+                        "volume": "1.8萬張",
+                        "trend": "bullish",
+                        "weekly_return": "7.31%",
+                        "is_hit": true,
+                        "actual_rank": 4,
+                        "sector_rank": 4
+                    }
+                ],
+                "evolved_recommended": [
+                    "3704",
+                    "6285",
+                    "3673"
+                ],
+                "evolved_recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "3704",
+                        "name": "合勤控",
+                        "weighted_score": 9.63,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 8
+                        },
+                        "volume": "1.8萬張",
+                        "trend": "bullish",
+                        "weekly_return": "7.31%",
+                        "is_hit": true,
+                        "actual_rank": 4,
+                        "sector_rank": 4
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "6285",
+                        "name": "啟碁",
+                        "weighted_score": 9.58,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 9,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 7
+                        },
+                        "volume": "1.4萬張",
+                        "trend": "bullish",
+                        "weekly_return": "1.93%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "3673",
+                        "name": "TPK-KY",
+                        "weighted_score": 9.31,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 8,
+                            "volume_momentum": 5
+                        },
+                        "volume": "4,192張",
+                        "trend": "bullish",
+                        "weekly_return": "1.52%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "evolved_hits": [
+                    "3704"
+                ],
+                "evolved_hit_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "3704",
+                        "name": "合勤控",
+                        "weighted_score": 9.63,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 8
+                        },
+                        "volume": "1.8萬張",
+                        "trend": "bullish",
+                        "weekly_return": "7.31%",
+                        "is_hit": true,
+                        "actual_rank": 4,
+                        "sector_rank": 4
+                    }
+                ],
+                "evolved_hit_rate": 33.3
+            },
+            "finance_shipping": {
+                "recommended": [
+                    "2610",
+                    "2851",
+                    "2892"
+                ],
+                "raw_recommended": [
+                    "2610",
+                    "2851",
+                    "2892"
+                ],
+                "actual_top5": [
+                    {
+                        "rank": 1,
+                        "symbol": "2634",
+                        "name": "漢翔",
+                        "weekly_return": "8.10%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 2,
+                        "symbol": "2851",
+                        "name": "中再保",
+                        "weekly_return": "5.21%",
+                        "is_hit": true
+                    },
+                    {
+                        "rank": 3,
+                        "symbol": "2633",
+                        "name": "台灣高鐵",
+                        "weekly_return": "2.21%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 4,
+                        "symbol": "5876",
+                        "name": "上海商銀",
+                        "weekly_return": "0.97%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 5,
+                        "symbol": "2610",
+                        "name": "華航",
+                        "weekly_return": "0.47%",
+                        "is_hit": true
+                    }
+                ],
+                "hits": [
+                    "2610",
+                    "2851"
+                ],
+                "raw_hits": [
+                    "2610",
+                    "2851"
+                ],
+                "hit_rate": 66.7,
+                "recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2610",
+                        "name": "華航",
+                        "weighted_score": 9.15,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "4.3萬張",
+                        "trend": "bullish",
+                        "weekly_return": "0.47%",
+                        "is_hit": true,
+                        "actual_rank": 5,
+                        "sector_rank": 5
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "2851",
+                        "name": "中再保",
+                        "weighted_score": 9.0,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "2,901張",
+                        "trend": "bullish",
+                        "weekly_return": "5.21%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "2892",
+                        "name": "第一金",
+                        "weighted_score": 8.83,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 10,
+                            "news_sentiment": 8,
+                            "volume_momentum": 10
+                        },
+                        "volume": "3.0萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-4.61%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "hit_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2610",
+                        "name": "華航",
+                        "weighted_score": 9.15,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "4.3萬張",
+                        "trend": "bullish",
+                        "weekly_return": "0.47%",
+                        "is_hit": true,
+                        "actual_rank": 5,
+                        "sector_rank": 5
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "2851",
+                        "name": "中再保",
+                        "weighted_score": 9.0,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "2,901張",
+                        "trend": "bullish",
+                        "weekly_return": "5.21%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "evolved_recommended": [
+                    "2610",
+                    "2851",
+                    "2892"
+                ],
+                "evolved_recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2610",
+                        "name": "華航",
+                        "weighted_score": 9.15,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "4.3萬張",
+                        "trend": "bullish",
+                        "weekly_return": "0.47%",
+                        "is_hit": true,
+                        "actual_rank": 5,
+                        "sector_rank": 5
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "2851",
+                        "name": "中再保",
+                        "weighted_score": 9.0,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "2,901張",
+                        "trend": "bullish",
+                        "weekly_return": "5.21%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "2892",
+                        "name": "第一金",
+                        "weighted_score": 8.83,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 10,
+                            "news_sentiment": 8,
+                            "volume_momentum": 10
+                        },
+                        "volume": "3.0萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-4.61%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "evolved_hits": [
+                    "2610",
+                    "2851"
+                ],
+                "evolved_hit_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "2610",
+                        "name": "華航",
+                        "weighted_score": 9.15,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 10,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 10
+                        },
+                        "volume": "4.3萬張",
+                        "trend": "bullish",
+                        "weekly_return": "0.47%",
+                        "is_hit": true,
+                        "actual_rank": 5,
+                        "sector_rank": 5
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "2851",
+                        "name": "中再保",
+                        "weighted_score": 9.0,
+                        "scores": {
+                            "technical": 9,
+                            "financial": 9,
+                            "institutional": 9,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "2,901張",
+                        "trend": "bullish",
+                        "weekly_return": "5.21%",
+                        "is_hit": true,
+                        "actual_rank": 2,
+                        "sector_rank": 2
+                    }
+                ],
+                "evolved_hit_rate": 66.7
+            },
+            "etf": {
+                "recommended": [
+                    "00403A",
+                    "0050",
+                    "00991A"
+                ],
+                "raw_recommended": [
+                    "00403A",
+                    "0050",
+                    "00991A"
+                ],
+                "actual_top5": [
+                    {
+                        "rank": 1,
+                        "symbol": "00676R",
+                        "name": "富邦臺灣加權反1",
+                        "weekly_return": "5.91%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 2,
+                        "symbol": "00632R",
+                        "name": "元大台灣50反1",
+                        "weekly_return": "5.47%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 3,
+                        "symbol": "00664R",
+                        "name": "國泰臺灣加權反1",
+                        "weekly_return": "4.60%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 4,
+                        "symbol": "00679B",
+                        "name": "元大美債20年",
+                        "weekly_return": "0.65%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 5,
+                        "symbol": "00937B",
+                        "name": "群益ESG投等債20+",
+                        "weekly_return": "0.28%",
+                        "is_hit": false
+                    }
+                ],
+                "hits": [],
+                "raw_hits": [],
+                "hit_rate": 0.0,
+                "recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "00403A",
+                        "name": "主動統一升級50",
+                        "weighted_score": 8.1,
+                        "scores": {
+                            "technical": 8,
+                            "financial": 8,
+                            "institutional": 10,
+                            "news_sentiment": 8,
+                            "volume_momentum": 10
+                        },
+                        "volume": "8.9萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-7.24%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "0050",
+                        "name": "元大台灣50",
+                        "weighted_score": 8.1,
+                        "scores": {
+                            "technical": 8,
+                            "financial": 8,
+                            "institutional": 10,
+                            "news_sentiment": 8,
+                            "volume_momentum": 10
+                        },
+                        "volume": "8.6萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-6.17%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "00991A",
+                        "name": "主動復華未來50",
+                        "weighted_score": 8.1,
+                        "scores": {
+                            "technical": 8,
+                            "financial": 8,
+                            "institutional": 10,
+                            "news_sentiment": 8,
+                            "volume_momentum": 10
+                        },
+                        "volume": "4.0萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-9.77%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "hit_details": [],
+                "evolved_recommended": [
+                    "00403A",
+                    "0050",
+                    "00991A"
+                ],
+                "evolved_recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "00403A",
+                        "name": "主動統一升級50",
+                        "weighted_score": 8.1,
+                        "scores": {
+                            "technical": 8,
+                            "financial": 8,
+                            "institutional": 10,
+                            "news_sentiment": 8,
+                            "volume_momentum": 10
+                        },
+                        "volume": "8.9萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-7.24%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "0050",
+                        "name": "元大台灣50",
+                        "weighted_score": 8.1,
+                        "scores": {
+                            "technical": 8,
+                            "financial": 8,
+                            "institutional": 10,
+                            "news_sentiment": 8,
+                            "volume_momentum": 10
+                        },
+                        "volume": "8.6萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-6.17%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "00991A",
+                        "name": "主動復華未來50",
+                        "weighted_score": 8.1,
+                        "scores": {
+                            "technical": 8,
+                            "financial": 8,
+                            "institutional": 10,
+                            "news_sentiment": 8,
+                            "volume_momentum": 10
+                        },
+                        "volume": "4.0萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-9.77%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "evolved_hits": [],
+                "evolved_hit_details": [],
+                "evolved_hit_rate": 0.0
+            },
+            "green_energy_power": {
+                "recommended": [
+                    "1802",
+                    "2006",
+                    "6147"
+                ],
+                "raw_recommended": [
+                    "1802",
+                    "2006",
+                    "6147"
+                ],
+                "actual_top5": [
+                    {
+                        "rank": 1,
+                        "symbol": "5490",
+                        "name": "同亨",
+                        "weekly_return": "27.65%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 2,
+                        "symbol": "4174",
+                        "name": "浩鼎",
+                        "weekly_return": "27.20%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 3,
+                        "symbol": "6245",
+                        "name": "立端",
+                        "weekly_return": "21.66%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 4,
+                        "symbol": "4541",
+                        "name": "晟田",
+                        "weekly_return": "20.59%",
+                        "is_hit": false
+                    },
+                    {
+                        "rank": 5,
+                        "symbol": "7714",
+                        "name": "創泓科技",
+                        "weekly_return": "19.65%",
+                        "is_hit": false
+                    }
+                ],
+                "hits": [],
+                "raw_hits": [],
+                "hit_rate": 0.0,
+                "recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "1802",
+                        "name": "台玻",
+                        "weighted_score": 9.8,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 8,
+                            "institutional": 10,
+                            "news_sentiment": 10,
+                            "volume_momentum": 10
+                        },
+                        "volume": "24.2萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-2.42%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "2006",
+                        "name": "東和鋼鐵",
+                        "weighted_score": 9.68,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "2,141張",
+                        "trend": "bullish",
+                        "weekly_return": "7.01%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "6147",
+                        "name": "頎邦",
+                        "weighted_score": 9.38,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 8
+                        },
+                        "volume": "1.5萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-1.06%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "hit_details": [],
+                "evolved_recommended": [
+                    "1802",
+                    "2006",
+                    "6147"
+                ],
+                "evolved_recommended_details": [
+                    {
+                        "pick_rank": 1,
+                        "symbol": "1802",
+                        "name": "台玻",
+                        "weighted_score": 9.8,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 8,
+                            "institutional": 10,
+                            "news_sentiment": 10,
+                            "volume_momentum": 10
+                        },
+                        "volume": "24.2萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-2.42%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 2,
+                        "symbol": "2006",
+                        "name": "東和鋼鐵",
+                        "weighted_score": 9.68,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 10,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 5
+                        },
+                        "volume": "2,141張",
+                        "trend": "bullish",
+                        "weekly_return": "7.01%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    },
+                    {
+                        "pick_rank": 3,
+                        "symbol": "6147",
+                        "name": "頎邦",
+                        "weighted_score": 9.38,
+                        "scores": {
+                            "technical": 10,
+                            "financial": 7,
+                            "institutional": 10,
+                            "news_sentiment": 9,
+                            "volume_momentum": 8
+                        },
+                        "volume": "1.5萬張",
+                        "trend": "bullish",
+                        "weekly_return": "-1.06%",
+                        "is_hit": false,
+                        "actual_rank": null,
+                        "sector_rank": null
+                    }
+                ],
+                "evolved_hits": [],
+                "evolved_hit_details": [],
+                "evolved_hit_rate": 0.0
+            }
+        }
     }
 ]

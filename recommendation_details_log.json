@@ -912,5 +912,919 @@
                 "picked": false
             }
         ]
+    },
+    "2026-12-10": {
+        "semiconductor_foundry": [
+            {
+                "symbol": "2408",
+                "rating": 9.4,
+                "scores": {
+                    "technical": 9,
+                    "financial": 9,
+                    "institutional": 10,
+                    "news_sentiment": 10,
+                    "volume_momentum": 10
+                },
+                "volume": "2.9萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "3264",
+                "rating": 9.3,
+                "scores": {
+                    "technical": 10,
+                    "financial": 7,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 6
+                },
+                "volume": "9,054張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "2481",
+                "rating": 9.0,
+                "scores": {
+                    "technical": 9,
+                    "financial": 9,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "3,627張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "6182",
+                "rating": 8.9,
+                "scores": {
+                    "technical": 9,
+                    "financial": 7,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 7
+                },
+                "volume": "1.3萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "5347",
+                "rating": 8.9,
+                "scores": {
+                    "technical": 9,
+                    "financial": 7,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 7
+                },
+                "volume": "1.2萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "6770",
+                "rating": 8.6,
+                "scores": {
+                    "technical": 8,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "volume": "4.5萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2303",
+                "rating": 8.5,
+                "scores": {
+                    "technical": 8,
+                    "financial": 9,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "volume": "5.7萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "3413",
+                "rating": 8.5,
+                "scores": {
+                    "technical": 8,
+                    "financial": 10,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "220張",
+                "trend": "bullish",
+                "picked": false
+            }
+        ],
+        "ic_design": [
+            {
+                "symbol": "2454",
+                "rating": 9.7,
+                "scores": {
+                    "technical": 10,
+                    "financial": 7,
+                    "institutional": 9,
+                    "news_sentiment": 10,
+                    "volume_momentum": 6
+                },
+                "volume": "6,572張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "3035",
+                "rating": 9.3,
+                "scores": {
+                    "technical": 10,
+                    "financial": 7,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 6
+                },
+                "volume": "6,718張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "4961",
+                "rating": 9.1,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "1,103張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "6202",
+                "rating": 8.9,
+                "scores": {
+                    "technical": 9,
+                    "financial": 8,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "447張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "3661",
+                "rating": 8.8,
+                "scores": {
+                    "technical": 9,
+                    "financial": 7,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "3,202張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "3529",
+                "rating": 8.8,
+                "scores": {
+                    "technical": 9,
+                    "financial": 7,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "1,035張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2337",
+                "rating": 8.5,
+                "scores": {
+                    "technical": 8,
+                    "financial": 10,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "volume": "2.8萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "6415",
+                "rating": 8.5,
+                "scores": {
+                    "technical": 9,
+                    "financial": 8,
+                    "institutional": 8,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "volume": "3,335張",
+                "trend": "bullish",
+                "picked": false
+            }
+        ],
+        "memory_storage": [
+            {
+                "symbol": "2408",
+                "rating": 9.4,
+                "scores": {
+                    "technical": 9,
+                    "financial": 9,
+                    "institutional": 10,
+                    "news_sentiment": 10,
+                    "volume_momentum": 10
+                },
+                "volume": "2.9萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "3264",
+                "rating": 9.3,
+                "scores": {
+                    "technical": 10,
+                    "financial": 7,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 6
+                },
+                "volume": "9,054張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "6271",
+                "rating": 9.3,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "volume": "4,621張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "8150",
+                "rating": 9.0,
+                "scores": {
+                    "technical": 9,
+                    "financial": 9,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 6
+                },
+                "volume": "6,189張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2451",
+                "rating": 8.9,
+                "scores": {
+                    "technical": 9,
+                    "financial": 8,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "1,149張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "5351",
+                "rating": 8.8,
+                "scores": {
+                    "technical": 9,
+                    "financial": 7,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 6
+                },
+                "volume": "9,222張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "3260",
+                "rating": 8.8,
+                "scores": {
+                    "technical": 9,
+                    "financial": 7,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "3,167張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2337",
+                "rating": 8.5,
+                "scores": {
+                    "technical": 8,
+                    "financial": 10,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "volume": "2.8萬張",
+                "trend": "bullish",
+                "picked": false
+            }
+        ],
+        "ai_server_thermal": [
+            {
+                "symbol": "2471",
+                "rating": 9.6,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "volume": "2.5萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "4916",
+                "rating": 9.5,
+                "scores": {
+                    "technical": 10,
+                    "financial": 9,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "volume": "2.7萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "3029",
+                "rating": 9.5,
+                "scores": {
+                    "technical": 10,
+                    "financial": 9,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 6
+                },
+                "volume": "6,857張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "3023",
+                "rating": 9.5,
+                "scores": {
+                    "technical": 10,
+                    "financial": 9,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "2,477張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2492",
+                "rating": 9.4,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 8,
+                    "news_sentiment": 10,
+                    "volume_momentum": 8
+                },
+                "volume": "1.9萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "3036",
+                "rating": 9.4,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 8,
+                    "volume_momentum": 6
+                },
+                "volume": "6,760張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2468",
+                "rating": 9.3,
+                "scores": {
+                    "technical": 10,
+                    "financial": 7,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "volume": "4.1萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "6191",
+                "rating": 9.3,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "volume": "2,417張",
+                "trend": "bullish",
+                "picked": false
+            }
+        ],
+        "cpo_networking": [
+            {
+                "symbol": "3704",
+                "rating": 9.6,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 8
+                },
+                "volume": "1.8萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "6285",
+                "rating": 9.6,
+                "scores": {
+                    "technical": 10,
+                    "financial": 9,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 7
+                },
+                "volume": "1.4萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "3673",
+                "rating": 9.3,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "volume": "4,192張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "2393",
+                "rating": 9.3,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "volume": "1,906張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "3481",
+                "rating": 9.2,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "volume": "6.2萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2374",
+                "rating": 9.1,
+                "scores": {
+                    "technical": 10,
+                    "financial": 9,
+                    "institutional": 6,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "2.9萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "4977",
+                "rating": 9.1,
+                "scores": {
+                    "technical": 10,
+                    "financial": 8,
+                    "institutional": 8,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "volume": "3,810張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "3019",
+                "rating": 9.0,
+                "scores": {
+                    "technical": 9,
+                    "financial": 9,
+                    "institutional": 8,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "2,636張",
+                "trend": "bullish",
+                "picked": false
+            }
+        ],
+        "finance_shipping": [
+            {
+                "symbol": "2610",
+                "rating": 9.2,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 10
+                },
+                "volume": "4.3萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "2851",
+                "rating": 9.0,
+                "scores": {
+                    "technical": 9,
+                    "financial": 9,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "2,901張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "2892",
+                "rating": 8.8,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "3.0萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "2886",
+                "rating": 8.8,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 8,
+                    "volume_momentum": 7
+                },
+                "volume": "1.4萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2884",
+                "rating": 8.5,
+                "scores": {
+                    "technical": 8,
+                    "financial": 9,
+                    "institutional": 9,
+                    "news_sentiment": 9,
+                    "volume_momentum": 8
+                },
+                "volume": "1.8萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2646",
+                "rating": 8.5,
+                "scores": {
+                    "technical": 9,
+                    "financial": 8,
+                    "institutional": 8,
+                    "news_sentiment": 8,
+                    "volume_momentum": 6
+                },
+                "volume": "6,062張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2887",
+                "rating": 8.3,
+                "scores": {
+                    "technical": 8,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "3.1萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2634",
+                "rating": 8.3,
+                "scores": {
+                    "technical": 9,
+                    "financial": 9,
+                    "institutional": 7,
+                    "news_sentiment": 7,
+                    "volume_momentum": 7
+                },
+                "volume": "1.1萬張",
+                "trend": "bullish",
+                "picked": false
+            }
+        ],
+        "etf": [
+            {
+                "symbol": "00403A",
+                "rating": 8.1,
+                "scores": {
+                    "technical": 8,
+                    "financial": 8,
+                    "institutional": 10,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "8.9萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "0050",
+                "rating": 8.1,
+                "scores": {
+                    "technical": 8,
+                    "financial": 8,
+                    "institutional": 10,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "8.6萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "00991A",
+                "rating": 8.1,
+                "scores": {
+                    "technical": 8,
+                    "financial": 8,
+                    "institutional": 10,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "4.0萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "00405A",
+                "rating": 8.1,
+                "scores": {
+                    "technical": 8,
+                    "financial": 8,
+                    "institutional": 9,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "2.1萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "00400A",
+                "rating": 8.1,
+                "scores": {
+                    "technical": 8,
+                    "financial": 8,
+                    "institutional": 10,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "2.1萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "00936",
+                "rating": 8.0,
+                "scores": {
+                    "technical": 8,
+                    "financial": 8,
+                    "institutional": 8,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "volume": "285張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "00406A",
+                "rating": 7.8,
+                "scores": {
+                    "technical": 8,
+                    "financial": 8,
+                    "institutional": 5,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "48.8萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "00685L",
+                "rating": 7.8,
+                "scores": {
+                    "technical": 8,
+                    "financial": 8,
+                    "institutional": 5,
+                    "news_sentiment": 8,
+                    "volume_momentum": 10
+                },
+                "volume": "44.4萬張",
+                "trend": "bullish",
+                "picked": false
+            }
+        ],
+        "green_energy_power": [
+            {
+                "symbol": "1802",
+                "rating": 9.8,
+                "scores": {
+                    "technical": 10,
+                    "financial": 8,
+                    "institutional": 10,
+                    "news_sentiment": 10,
+                    "volume_momentum": 10
+                },
+                "volume": "24.2萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "2006",
+                "rating": 9.7,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "2,141張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "6147",
+                "rating": 9.4,
+                "scores": {
+                    "technical": 10,
+                    "financial": 7,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 8
+                },
+                "volume": "1.5萬張",
+                "trend": "bullish",
+                "picked": true
+            },
+            {
+                "symbol": "1409",
+                "rating": 9.4,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 8,
+                    "volume_momentum": 7
+                },
+                "volume": "1.2萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "6505",
+                "rating": 9.3,
+                "scores": {
+                    "technical": 10,
+                    "financial": 10,
+                    "institutional": 9,
+                    "news_sentiment": 8,
+                    "volume_momentum": 6
+                },
+                "volume": "7,238張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "9933",
+                "rating": 9.2,
+                "scores": {
+                    "technical": 10,
+                    "financial": 9,
+                    "institutional": 9,
+                    "news_sentiment": 8,
+                    "volume_momentum": 7
+                },
+                "volume": "1.0萬張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2504",
+                "rating": 9.2,
+                "scores": {
+                    "technical": 9,
+                    "financial": 10,
+                    "institutional": 10,
+                    "news_sentiment": 9,
+                    "volume_momentum": 5
+                },
+                "volume": "1,983張",
+                "trend": "bullish",
+                "picked": false
+            },
+            {
+                "symbol": "2442",
+                "rating": 9.2,
+                "scores": {
+                    "technical": 10,
+                    "financial": 9,
+                    "institutional": 8,
+                    "news_sentiment": 8,
+                    "volume_momentum": 5
+                },
+                "volume": "1,864張",
+                "trend": "bullish",
+                "picked": false
+            }
+        ]
     }
 }
