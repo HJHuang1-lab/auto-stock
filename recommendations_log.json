@@ -524,5 +524,37 @@
             "2006",
             "6147"
         ]
+    },
+    "2026-12-12": {
+        "semiconductor_foundry": [],
+        "ic_design": [],
+        "memory_storage": [
+            "8088"
+        ],
+        "ai_server_thermal": [
+            "6743",
+            "6221",
+            "3285"
+        ],
+        "cpo_networking": [
+            "3564",
+            "3045",
+            "2412"
+        ],
+        "finance_shipping": [
+            "2886",
+            "2633",
+            "2888"
+        ],
+        "etf": [
+            "00632R",
+            "00664R",
+            "00673R"
+        ],
+        "green_energy_power": [
+            "4174",
+            "6425",
+            "1795"
+        ]
     }
 }
