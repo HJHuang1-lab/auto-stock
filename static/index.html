@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="/style.css?v=20261128_v1">
+    <link rel="stylesheet" href="/style.css?v=20261213_planb">
 </head>
 <body>
     <div class="app-container">
@@ -103,17 +103,18 @@
             <div class="dashboard-grid">
                 <!-- 左側：個股列表與精選 Top 3 推薦 -->
                 <section class="left-panel">
-                    <!-- Top 3 精選預測卡片 -->
+                    <!-- 高信心 0–2 支精選推薦卡片 -->
                     <div class="glass-card recommendation-box">
                         <div class="card-header">
                             <div class="card-title">
                                 <i class="fa-solid fa-star neon-glow-text"></i>
-                                <h3>明日 / 一週明日之星 (Top 3 潛力上漲股)</h3>
+                                <h3>明日 / 一週精選 (高信心 0–2 支)</h3>
+                                <span id="regime-status-badge" class="pool-count-badge" style="display:none;"></span>
                             </div>
                             <span class="pulse-dot"></span>
                         </div>
                         <div class="recommendations-container" id="top-recommendations">
-                            <!-- JS 動態插入 Top 3 推薦股票 -->
+                            <!-- JS 動態插入 0–2 支精選推薦股票或空板塊說明 -->
                         </div>
                     </div>
 
@@ -295,33 +296,33 @@
                             <div class="method-step">
                                 <span class="step-badge">1</span>
                                 <div>
-                                    <strong>TWSE / TPEx 免金鑰 Top 400 熱門股漏斗池</strong>
-                                    <p>每日收盤透過證交所與櫃買中心官方公開總表掃描全市場 ~2,200 檔標的，鎖定<strong>成交量與成交值前 400 大高流動性熱門股</strong>，歸入 <strong>8 大核心產業板塊</strong>（自動相容早期 140 股 / 7 板塊歷史紀錄）。</p>
+                                    <strong>TWSE / TPEx Top 400 熱門池 → 正規化板塊 Top 20</strong>
+                                    <p>每日收盤掃描上市櫃 ~2,200 檔標的並排除跨板塊重複收錄，各板塊依<strong>流動性（成交金額）取前 20 名</strong>作為公平評比母體（消除 114 檔稀釋與隨機基準失真）。</p>
                                 </div>
                             </div>
                             <div class="method-step">
                                 <span class="step-badge">2</span>
                                 <div>
-                                    <strong>五維度動態加權評分選股 (每板塊取 Top 3 = 共 24 支)</strong>
-                                    <p>融合官方三大法人買賣超張數、PE/PB/殖利率與價量動能計算總分，每板塊精選前 3 名：</p>
+                                    <strong>Plan B 連續 Z-Score 特徵＋體制濾網 (每板塊 0–2 支)</strong>
+                                    <p>以 30 日歷史計算 5D/10D Sharpe 動能、1D 過熱懲罰、法人連買比與 PE/殖利率百分位（消除整數同分），並依大盤 <strong>TAIEX 20MA / 波動率體制閘門</strong>切換動能或均值回歸，僅嚴選達 7.0 分且居全池前段分位者（週計約 6–12 支，寧缺勿濫）：</p>
                                     <div class="formula-code-box">
                                         S = 技術×W<sub>技</sub> + 營利×W<sub>營</sub> + 籌碼×W<sub>籌</sub> + 輿情×W<sub>輿</sub> + 量能×W<sub>量</sub>
                                     </div>
-                                    <p class="method-subnote">＊僅各板塊 Top 5 領頭羊觸發批次 Gemini 深度新聞研判（省下 94% Token）；量能於「成交量 &gt; 2萬張且看漲」給 10 分，其餘依 <code>min(10, max(5, 張數/5000 + 5))</code> 計分。</p>
+                                    <p class="method-subnote">＊僅各板塊 Top 20 母體領頭羊觸發批次 Gemini 深度新聞研判；所有五維分數皆採跨截面連續 Z-Score 映射 [1.0, 10.0]。</p>
                                 </div>
                             </div>
                             <div class="method-step">
                                 <span class="step-badge">3</span>
                                 <div>
-                                    <strong>週五收盤命中判定標準 (Top 3 對決實際漲幅 Top 5)</strong>
-                                    <p>每週五收盤抓取 Yahoo Finance 5 日 K 線計算實際週漲跌幅。若選出的板塊 <strong>Top 3 推薦股</strong> 進入該板塊當週 <strong>實際週漲幅前 5 名 (Actual Top 5)</strong>，即判定為 <span class="text-success" style="font-weight:700;">「命中 ✅」</span>。</p>
+                                    <strong>雙軌週五前瞻驗收 (T-1w → T 對齊交易日報酬)</strong>
+                                    <p>每週五僅驗證<strong>上週推薦 (T-1w)</strong> 至本週五的對齊交易日實際報酬，嚴禁同日回視。<strong>主標尺 (08:00 Gate)</strong> 維持誠實 Top-5 命中率 ≥ 70%；<strong>並列副指標</strong>追蹤「擊敗板塊中位數＋0.60%成本」與「擊敗板塊前 25% 分位」超額勝率。</p>
                                 </div>
                             </div>
                             <div class="method-step">
                                 <span class="step-badge">4</span>
                                 <div>
-                                    <strong>特徵反饋校準與雙階段 Grid Search 進化</strong>
-                                    <p>系統針對當週強弱勢股進行特徵反饋校準，並以粗粒度 (5%) → 細粒度鄰域 (1%) 網格搜尋演化出達標 (&ge;70%) 之最佳權重。</p>
+                                    <strong>無未來洩漏樣本外精準率演化</strong>
+                                    <p>僅使用過去已完成前瞻驗證的歷史快照進行雙階段 Grid Search，以最大化精準率 (hits/picks，含最低支數下限) 演化下週權重。</p>
                                 </div>
                             </div>
                         </div>
@@ -361,11 +362,12 @@
                             <table class="history-table" style="width: 100%; border-collapse: collapse; text-align: left;">
                                 <thead>
                                     <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-size: 13px;">
-                                        <th style="padding: 12px 8px;">驗收日期</th>
-                                        <th style="padding: 12px 8px; text-align: center;">總命中數 (點擊確認)</th>
-                                        <th style="padding: 12px 8px; text-align: center;">真實命中率</th>
+                                        <th style="padding: 12px 8px;">驗收區間 / 日期</th>
+                                        <th style="padding: 12px 8px; text-align: center;">Top-5 命中數</th>
+                                        <th style="padding: 12px 8px; text-align: center;">真實命中率 (主 Gate)</th>
+                                        <th style="padding: 12px 8px; text-align: center;">雙軌超額勝率 (次指標)</th>
                                         <th style="padding: 12px 8px; text-align: center;">進化後模擬（同週回測）</th>
-                                        <th style="padding: 12px 8px;">採用決策權重（下週起採用） (技術 / 營利 / 籌碼 / 輿情 / 量能)</th>
+                                        <th style="padding: 12px 8px;">採用決策權重（下週起採用）</th>
                                         <th style="padding: 12px 8px; text-align: right;">明細確認</th>
                                     </tr>
                                 </thead>
@@ -476,6 +478,6 @@
         </div>
     </div>
 
-    <script src="/app.js?v=20261128_v1"></script>
+    <script src="/app.js?v=20261213_planb"></script>
 </body>
 </html>

@@ -1,20 +1,19 @@
 import asyncio
-import os
+import datetime
 import json
-import re
-import sys
+import math
+import os
 import random
+import re
+import statistics
+import sys
 
 # Windows 終端機編碼相容處理，防止 cp950 輸出 emoji 時出錯
 if sys.platform == 'win32':
     sys.stdout.reconfigure(encoding='utf-8')
 
-try:
-    from browser_use import Agent
-    from langchain_google_genai import ChatGoogleGenerativeAI
-except ImportError:
-    Agent = None
-    ChatGoogleGenerativeAI = None
+Agent = None
+ChatGoogleGenerativeAI = None
 
 # 7 大專業分類，各分類配置 20 隻精選股票，共計 140 隻指標股
 DEFAULT_CATEGORIES = {
@@ -29,8 +28,6 @@ DEFAULT_CATEGORIES = {
         {"symbol": "3374", "name": "精材"},
         {"symbol": "3532", "name": "台勝科"},
         {"symbol": "3707", "name": "漢磊"},
-        {"symbol": "2344", "name": "華邦電"},
-        {"symbol": "2408", "name": "南亞科"},
         {"symbol": "2449", "name": "京元電子"},
         {"symbol": "3264", "name": "欣銓"},
         {"symbol": "3016", "name": "嘉晶"},
@@ -50,7 +47,6 @@ DEFAULT_CATEGORIES = {
         {"symbol": "6415", "name": "矽力*-KY"},
         {"symbol": "3035", "name": "智原"},
         {"symbol": "3008", "name": "大立光"},
-        {"symbol": "2337", "name": "旺宏"},
         {"symbol": "2388", "name": "威盛"},
         {"symbol": "6237", "name": "驊訊"},
         {"symbol": "4919", "name": "新唐"},
@@ -75,14 +71,10 @@ DEFAULT_CATEGORIES = {
         {"symbol": "8112", "name": "至上"},
         {"symbol": "5351", "name": "鈺創"},
         {"symbol": "3006", "name": "晶豪科"},
-        {"symbol": "6515", "name": "穎崴"},
-        {"symbol": "2449", "name": "京元電子"},
-        {"symbol": "3264", "name": "欣銓"},
         {"symbol": "3037", "name": "欣興"},
         {"symbol": "6271", "name": "同欣電"},
         {"symbol": "2363", "name": "矽統"},
-        {"symbol": "3088", "name": "艾訊"},
-        {"symbol": "1609", "name": "大亞"}
+        {"symbol": "3088", "name": "艾訊"}
     ],
     "ai_server_thermal": [
         {"symbol": "2382", "name": "廣達"},
@@ -232,39 +224,278 @@ def get_realtime_quote(symbol: str) -> dict:
 WEIGHTS_FILE = "optimization_weights.json"
 RECOMMENDATIONS_LOG_FILE = "recommendations_log.json"
 MIN_PICK_RATING = 7.0
+SECTOR_EVAL_TOP_N = 20
+MAX_PICKS_PER_SECTOR = 2
+DEFAULT_TOP_QUANTILE = 0.80
+CHOPPY_TOP_QUANTILE = 0.85
+TX_COST_PCT = 0.60
 RECOMMENDATION_DETAILS_LOG_FILE = "recommendation_details_log.json"
 DYNAMIC_CATEGORIES_FILE = "dynamic_categories.json"
+
+DEFAULT_WEIGHTS = {
+    "technical": 0.35,
+    "financial": 0.25,
+    "institutional": 0.20,
+    "news_sentiment": 0.10,
+    "volume_momentum": 0.10,
+}
+
+CANONICAL_SECTOR_OVERRIDES = {
+    "2344": "memory_storage",
+    "2408": "memory_storage",
+    "2337": "memory_storage",
+    "2449": "semiconductor_foundry",
+    "3264": "semiconductor_foundry",
+    "6515": "semiconductor_foundry",
+    "1609": "green_energy_power",
+}
+
+TW_TZ = datetime.timezone(datetime.timedelta(hours=8))
+
+
+def tw_now() -> datetime.datetime:
+    """回傳台灣時間 (UTC+8) 的 timezone-aware datetime。"""
+    return datetime.datetime.now(TW_TZ)
+
+
+def tw_today_str() -> str:
+    """回傳台灣時間 YYYY-MM-DD 日期字串。"""
+    return tw_now().strftime("%Y-%m-%d")
+
+
+def compute_liquidity_value(symbol: str, stock_item: dict = None, universe_item: dict = None) -> float:
+    """計算個股流動性排序鍵（優先取官方成交金額，無則以收盤價×成交股數換算）。"""
+    for src in (universe_item, stock_item):
+        if isinstance(src, dict):
+            tv = src.get("trade_value")
+            if tv is not None:
+                try:
+                    tv_f = float(tv)
+                    if tv_f > 0:
+                        return tv_f
+                except (TypeError, ValueError):
+                    pass
+    if isinstance(stock_item, dict):
+        vol_raw = stock_item.get("volume_raw") or stock_item.get("volume") or "0"
+        vol_units = parse_volume_to_units(vol_raw)
+        try:
+            price = float(str(stock_item.get("price", 0) or 0).replace(",", ""))
+        except (TypeError, ValueError):
+            price = 0.0
+        if price > 0 and vol_units > 0:
+            return price * vol_units * 1000.0
+        return vol_units
+    return 0.0
+
+
+def deduplicate_categories(categories: dict, overrides: dict = None) -> dict:
+    """排除跨板塊重複收錄，保證每檔股票於全分類池僅出現一次且不遺失標的。"""
+    if not isinstance(categories, dict):
+        return {}
+    ov = overrides if overrides is not None else CANONICAL_SECTOR_OVERRIDES
+    seen = set()
+    result = {cat: [] for cat in categories.keys()}
+    for cat, stocks in categories.items():
+        if not isinstance(stocks, list):
+            continue
+        for st in stocks:
+            sym = st.get("symbol") if isinstance(st, dict) else None
+            if not sym or sym in seen:
+                continue
+            preferred = ov.get(sym)
+            if preferred and preferred in categories:
+                if preferred == cat:
+                    seen.add(sym)
+                    result[cat].append(dict(st))
+            else:
+                continue
+    for cat, stocks in categories.items():
+        if not isinstance(stocks, list):
+            continue
+        for st in stocks:
+            sym = st.get("symbol") if isinstance(st, dict) else None
+            if not sym or sym in seen:
+                continue
+            preferred = ov.get(sym)
+            target_cat = preferred if (preferred and preferred in categories) else cat
+            seen.add(sym)
+            result[target_cat].append(dict(st))
+    return result
+
+
+def normalize_sector_universe(categories: dict, stocks_cache: dict = None, top_n: int = SECTOR_EVAL_TOP_N) -> dict:
+    """將板塊評比母體正規化：排除跨板塊重複，並依流動性取每板塊 Top N（預設 Top 20）。"""
+    deduped = deduplicate_categories(categories)
+    cache_ref = stocks_cache or {}
+    normalized = {}
+    for cat, stocks in deduped.items():
+        sorted_stocks = sorted(
+            stocks,
+            key=lambda st: (
+                -compute_liquidity_value(st["symbol"], cache_ref.get(st["symbol"])),
+                st["symbol"],
+            ),
+        )
+        normalized[cat] = sorted_stocks[:top_n] if top_n and top_n > 0 else sorted_stocks
+    return normalized
+
+
+def _linear_quantile(sorted_vals: list, q: float) -> float:
+    """純 Python 線性內插分位數計算，避免短陣列截斷誤差。"""
+    if not sorted_vals:
+        return 0.0
+    if len(sorted_vals) == 1:
+        return float(sorted_vals[0])
+    pos = max(0.0, min(1.0, q)) * (len(sorted_vals) - 1)
+    lo = int(math.floor(pos))
+    hi = int(math.ceil(pos))
+    if lo == hi:
+        return float(sorted_vals[lo])
+    frac = pos - lo
+    return float(sorted_vals[lo] * (1.0 - frac) + sorted_vals[hi] * frac)
+
+
+def select_strict_picks_by_sector(
+    normalized_cats: dict,
+    cache_data: dict,
+    max_per_sector: int = MAX_PICKS_PER_SECTOR,
+    min_rating: float = MIN_PICK_RATING,
+    top_quantile: float = None,
+) -> tuple[dict, dict, dict]:
+    """於正規化 Top 20 板塊池執行嚴格精選：僅挑選達評分門檻且處於全池 Z-Score 前段分位者，每板塊 0–2 支。"""
+    pool_ratings = []
+    regime_votes = []
+    for stocks in normalized_cats.values():
+        for st in stocks:
+            sym = st["symbol"]
+            item = cache_data.get(sym)
+            if not item or item.get("recommendation_rating") is None:
+                continue
+            try:
+                rating = float(item["recommendation_rating"])
+            except (TypeError, ValueError):
+                continue
+            if math.isnan(rating) or math.isinf(rating):
+                continue
+            pool_ratings.append(rating)
+            if item.get("regime_mode"):
+                regime_votes.append(item["regime_mode"])
+
+    regime_mode = "choppy" if regime_votes and regime_votes.count("choppy") > len(regime_votes) / 2 else "trend"
+    if top_quantile is None:
+        top_quantile = CHOPPY_TOP_QUANTILE if regime_mode == "choppy" else DEFAULT_TOP_QUANTILE
+
+    if pool_ratings:
+        mu = statistics.mean(pool_ratings)
+        sd = max(statistics.pstdev(pool_ratings), 1e-9)
+        q_cutoff = _linear_quantile(sorted(pool_ratings), top_quantile)
+    else:
+        mu, sd, q_cutoff = 5.5, 1.0, min_rating
+
+    picks_by_cat = {}
+    details_by_cat = {}
+    total_picks = 0
+    empty_sectors = []
+
+    for cat, stocks in normalized_cats.items():
+        ranked = []
+        for st in stocks:
+            sym = st["symbol"]
+            if sym not in cache_data:
+                continue
+            item = cache_data[sym]
+            if item.get("recommendation_rating") is None:
+                continue
+            try:
+                rating = float(item["recommendation_rating"])
+            except (TypeError, ValueError):
+                continue
+            if math.isnan(rating) or math.isinf(rating):
+                continue
+            composite_z = round((rating - mu) / sd, 3)
+            radar = item.get("radar", {})
+            trend = item.get("trend", "neutral")
+            vol_display = item.get("volume", "15000張")
+            scores = {
+                "technical": radar.get("technical", 5.5),
+                "financial": radar.get("financial", 5.5),
+                "institutional": radar.get("institutional", 5.5),
+                "news_sentiment": radar.get("news_sentiment", 5.5),
+                "volume_momentum": radar.get("volume_momentum", volume_score_from_display(vol_display, trend)),
+            }
+            liq = compute_liquidity_value(sym, item)
+            ranked.append({
+                "symbol": sym,
+                "rating": rating,
+                "composite_z": composite_z,
+                "scores": scores,
+                "volume": vol_display,
+                "trend": trend,
+                "regime_mode": item.get("regime_mode", regime_mode),
+                "picked": False,
+                "_liq": liq,
+            })
+
+        ranked.sort(key=lambda x: (x["rating"], x["composite_z"], x["_liq"]), reverse=True)
+        chosen = [
+            r for r in ranked
+            if r["rating"] >= min_rating and r["rating"] >= q_cutoff
+        ][:max_per_sector]
+        for r in chosen:
+            r["picked"] = True
+        kept = chosen + [r for r in ranked if not r["picked"]][:5]
+        kept.sort(key=lambda x: (x["rating"], x["composite_z"]), reverse=True)
+        for r in kept:
+            r.pop("_liq", None)
+
+        picks_by_cat[cat] = [r["symbol"] for r in chosen]
+        details_by_cat[cat] = kept
+        total_picks += len(chosen)
+        if not chosen:
+            empty_sectors.append(cat)
+
+    meta_summary = {
+        "regime_mode": regime_mode,
+        "top_quantile": top_quantile,
+        "q_cutoff": round(q_cutoff, 2),
+        "min_rating": min_rating,
+        "pool_mean": round(mu, 2),
+        "pool_std": round(sd, 2),
+        "total_picks": total_picks,
+        "empty_sectors": empty_sectors,
+    }
+    return picks_by_cat, details_by_cat, meta_summary
+
 
 def load_active_categories():
     """
     優先載入由 TWSE/TPEx 熱門股漏斗產出的動態分類池 (約 400 檔)，
-    若尚未生成則平滑回退至預設 140 檔核心指標股。
+    若尚未生成則平滑回退至預設核心指標股。
     """
     try:
         if os.path.exists(DYNAMIC_CATEGORIES_FILE) and os.path.getsize(DYNAMIC_CATEGORIES_FILE) > 0:
             with open(DYNAMIC_CATEGORIES_FILE, "r", encoding="utf-8") as f:
                 cats = json.load(f)
                 if isinstance(cats, dict) and len(cats) > 0:
-                    return cats
+                    return deduplicate_categories(cats)
     except Exception:
         pass
-    return DEFAULT_CATEGORIES
+    return deduplicate_categories(DEFAULT_CATEGORIES)
+
 
 def load_recommendation_weights():
     try:
         with open(WEIGHTS_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+            raw = json.load(f)
+        if isinstance(raw, dict):
+            return {k: float(raw.get(k, DEFAULT_WEIGHTS[k])) for k in DEFAULT_WEIGHTS}
     except Exception:
-        return {
-            "technical": 0.35,
-            "financial": 0.25,
-            "institutional": 0.20,
-            "news_sentiment": 0.10,
-            "volume_momentum": 0.10
-        }
+        pass
+    return dict(DEFAULT_WEIGHTS)
+
 
 def volume_score(volume_units, trend):
-    """量能動能評分：成交量 > 20,000 張且趨勢看漲給 10 分，否則依張數換算（5–10 分）。"""
+    """量能動能評分（舊版/單股同步備援用，5–10 分）。"""
     if volume_units > 20000 and trend == "bullish":
         return 10
     return min(10, max(5, int(volume_units / 5000) + 5))
@@ -285,79 +516,53 @@ def volume_score_from_display(volume_display, trend):
     return volume_score(parse_volume_to_units(volume_display), trend)
 
 
-def compute_weighted_rating(radar_data, volume_units, trend):
+def compute_weighted_rating(radar_data, volume_units, trend, weights=None):
     """
     依據最新優化後的權重，動態加權算出股票的推薦指數。
+    若 radar_data 已含連續化的 volume_momentum，優先沿用之；否則回退 volume_score。
     """
-    w = load_recommendation_weights()
+    w = weights if weights is not None else load_recommendation_weights()
 
-    # 計算量能動能評分
-    vol_score = volume_score(volume_units, trend)
-    
-    tech = radar_data.get("technical", 7)
-    fin = radar_data.get("financial", 7)
-    inst = radar_data.get("institutional", 7)
-    news = radar_data.get("news_sentiment", 7)
-    
+    if "volume_momentum" in radar_data and radar_data["volume_momentum"] is not None:
+        vol_score = float(radar_data["volume_momentum"])
+    else:
+        vol_score = volume_score(volume_units, trend)
+
+    tech = float(radar_data.get("technical", 5.5))
+    fin = float(radar_data.get("financial", 5.5))
+    inst = float(radar_data.get("institutional", 5.5))
+    news = float(radar_data.get("news_sentiment", 5.5))
+
     weighted_score = (
-        w.get("technical", 0.35) * tech +
-        w.get("financial", 0.25) * fin +
-        w.get("institutional", 0.20) * inst +
-        w.get("news_sentiment", 0.10) * news +
-        w.get("volume_momentum", 0.10) * vol_score
+        w.get("technical", DEFAULT_WEIGHTS["technical"]) * tech +
+        w.get("financial", DEFAULT_WEIGHTS["financial"]) * fin +
+        w.get("institutional", DEFAULT_WEIGHTS["institutional"]) * inst +
+        w.get("news_sentiment", DEFAULT_WEIGHTS["news_sentiment"]) * news +
+        w.get("volume_momentum", DEFAULT_WEIGHTS["volume_momentum"]) * vol_score
     )
-    return round(min(10.0, max(1.0, weighted_score)), 1)
+    return round(min(10.0, max(1.0, weighted_score)), 2)
 
-def log_daily_recommendations(cache_data=None, categories=None):
+
+def log_daily_recommendations(cache_data=None, categories=None, trade_date: str = None):
     """
-    將當天各板塊達標推薦（rating >= MIN_PICK_RATING，至多 Top 3）持久化寫入 recommendations_log.json，
-    並將候選明細寫入 recommendation_details_log.json（入選＋未入選前 5 名候選，含五維分數）。
-    未達門檻者不補位，板塊可能少於 3 支甚至為空。
+    將當天各板塊（正規化 Liquidity Top 20 母體）達標精選（0–2 支，Z-Score 前段分位且 rating >= MIN_PICK_RATING）
+    持久化寫入 recommendations_log.json 與 recommendation_details_log.json。
     """
     if cache_data is None:
         cache_data = load_cached_data()
     if categories is None:
         categories = load_active_categories()
 
-    import datetime
-    today = datetime.datetime.now().strftime("%Y-%m-%d")
+    today = trade_date or tw_today_str()
+    eval_universe = normalize_sector_universe(categories, cache_data, top_n=SECTOR_EVAL_TOP_N)
+    daily_recoms, daily_details, meta_summary = select_strict_picks_by_sector(eval_universe, cache_data)
 
-    daily_recoms = {}
-    daily_details = {}
-    for cat, stocks in categories.items():
-        ranked = []
-        for st in stocks:
-            symbol = st["symbol"]
-            if symbol not in cache_data:
-                continue
-            item = cache_data[symbol]
-            rating = float(item.get("recommendation_rating", 0))
-            radar = item.get("radar", {})
-            trend = item.get("trend", "neutral")
-            vol_display = item.get("volume", "15000張")
-            scores = {
-                "technical": radar.get("technical", 7),
-                "financial": radar.get("financial", 7),
-                "institutional": radar.get("institutional", 7),
-                "news_sentiment": radar.get("news_sentiment", 7),
-                "volume_momentum": volume_score_from_display(vol_display, trend),
-            }
-            ranked.append({
-                "symbol": symbol,
-                "rating": rating,
-                "scores": scores,
-                "volume": vol_display,
-                "trend": trend,
-                "picked": False,
-            })
-        ranked.sort(key=lambda x: x["rating"], reverse=True)
-        picks = [r for r in ranked if r["rating"] >= MIN_PICK_RATING][:3]
-        for r in picks:
-            r["picked"] = True
-        kept = picks + [r for r in ranked if not r["picked"]][:5]
-        kept.sort(key=lambda x: x["rating"], reverse=True)
-        daily_recoms[cat] = [r["symbol"] for r in picks]
-        daily_details[cat] = kept
+    top20_syms = {st["symbol"] for stocks in eval_universe.values() for st in stocks}
+    picked_syms = {sym for syms in daily_recoms.values() for sym in syms}
+    for sym, item in cache_data.items():
+        if isinstance(item, dict):
+            item["in_sector_top20"] = sym in top20_syms
+            item["plan_b_picked"] = sym in picked_syms
 
     try:
         try:
@@ -369,7 +574,11 @@ def log_daily_recommendations(cache_data=None, categories=None):
         logs[today] = daily_recoms
         with open(RECOMMENDATIONS_LOG_FILE, "w", encoding="utf-8") as f:
             json.dump(logs, f, ensure_ascii=False, indent=4)
-        print(f"📝 [日誌] 已成功將今日推薦 {today} 存入 recommendations_log.json")
+        print(
+            f"📝 [日誌] 已將今日嚴選 {today} ({meta_summary['total_picks']} 支, "
+            f"體制={meta_summary['regime_mode']}, 門檻={max(MIN_PICK_RATING, meta_summary['q_cutoff']):.2f}) "
+            f"存入 recommendations_log.json"
+        )
     except Exception as e:
         print(f"❌ [日誌] 寫入每日推薦日誌失敗: {e}")
 
@@ -382,9 +591,11 @@ def log_daily_recommendations(cache_data=None, categories=None):
         detail_logs[today] = daily_details
         with open(RECOMMENDATION_DETAILS_LOG_FILE, "w", encoding="utf-8") as f:
             json.dump(detail_logs, f, ensure_ascii=False, indent=4)
-        print(f"📝 [日誌] 已將今日推薦明細（含門檻壓制）存入 {RECOMMENDATION_DETAILS_LOG_FILE}")
+        print(f"📝 [日誌] 已將今日推薦明細（含門檻壓制與體制標籤）存入 {RECOMMENDATION_DETAILS_LOG_FILE}")
     except Exception as e:
         print(f"❌ [日誌] 寫入推薦明細日誌失敗: {e}")
+
+    return daily_recoms, daily_details, meta_summary
 
 def get_initial_mock_data():
     """
@@ -449,7 +660,7 @@ def get_initial_mock_data():
         print(f"⚠️ [初始化快取] 異步抓取最新報價時遭遇異常: {e}，將使用兜底預設參數")
 
     mock_db = {}
-    today_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    today_str = tw_now().strftime("%Y-%m-%d %H:%M")
     
     # 遍歷 7 大分類下的所有 140 隻股票進行生成
     for category, stocks in DEFAULT_CATEGORIES.items():
@@ -649,8 +860,14 @@ async def run_stock_agent_scraping(symbol: str, name: str = "") -> dict:
         print(f"【提醒】未設定 GEMINI_API_KEY，將使用該股最新本機高品質盤後資料...")
         return None
 
-    # 初始化 Gemini
-    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
+    # 初始化 Gemini (延遲載入，避免一般量化流程承受沉重匯入延遲)
+    try:
+        from browser_use import Agent as BrowserUseAgent
+        from langchain_google_genai import ChatGoogleGenerativeAI as GoogleGenAI
+    except ImportError:
+        print("❌ 未安裝 browser-use 或 langchain-google-genai，無法執行瀏覽器即時採集。")
+        return None
+    llm = GoogleGenAI(model="gemini-2.5-flash")
 
     # 精準且高度引導的任務，要求 browser-use 獲取價格、量能、新聞、法說會並轉為 JSON
     task = (
@@ -689,7 +906,7 @@ async def run_stock_agent_scraping(symbol: str, name: str = "") -> dict:
     )
 
     print(f"🕵️‍♂️ AI Agent 開始執行爬取任務... 股票代碼: {symbol}")
-    agent = Agent(task=task, llm=llm)
+    agent = BrowserUseAgent(task=task, llm=llm)
     
     try:
         history = await agent.run()
@@ -1169,7 +1386,7 @@ def analyze_stock_symbol_sync(symbol: str, cache_data: dict = None) -> dict:
         
     # 檢查今天是否已經進行過完整的 AI 分析，若有則跳過 LLM 呼叫並直接復用快取
     ref_cache = cache_data if cache_data is not None else load_cached_data()
-    today_date = datetime.datetime.now().strftime("%Y-%m-%d")
+    today_date = tw_today_str()
     
     if ref_cache and symbol in ref_cache:
         cached_item = ref_cache[symbol]
@@ -1203,7 +1420,7 @@ def analyze_stock_symbol_sync(symbol: str, cache_data: dict = None) -> dict:
             
             # 更新每日歷史價格
             try:
-                today_date_str = datetime.datetime.now().strftime("%Y-%m-%d")
+                today_date_str = tw_today_str()
                 current_price = float(realtime["price"])
                 history_list = cached_item.get("history", [])
                 if not history_list:
@@ -1226,29 +1443,32 @@ def analyze_stock_symbol_sync(symbol: str, cache_data: dict = None) -> dict:
             except Exception as e:
                 print(f"⚠️ [歷史快取] 更新 {symbol} 歷史失敗: {e}")
             
-            # 重新計算評分與雷達走勢 (僅技術走勢與量能動能隨今日即時行情波動)
+            # 重新計算評分與雷達走勢 (以既有各維度分數為基準更新，避免以 overall 自我指涉)
             vol_units = float(realtime.get("volume_units") or 0.0)
-            vol_bonus = 1 if (vol_units > 20000 and realtime["trend"] == "bullish") else 0
-            change_coeff = 1 if realtime["trend"] == "bullish" else (-1 if realtime["trend"] == "bearish" else 0)
-            
+            vol_bonus = 0.5 if (vol_units > 20000 and realtime["trend"] == "bullish") else 0.0
+            change_coeff = 0.5 if realtime["trend"] == "bullish" else (-0.5 if realtime["trend"] == "bearish" else 0.0)
+
             old_radar = cached_item.get("radar", {})
-            tech = min(10, max(5, int(old_radar.get("overall", 7)) + change_coeff + vol_bonus))
-            fin_score = old_radar.get("financial", 7)
-            inst_score = min(10, max(5, int(old_radar.get("overall", 7)) + (1 if vol_units > 30000 else 0)))
-            news_score = min(10, max(5, int(old_radar.get("overall", 7)) + (1 if change_coeff >= 0 else -1)))
-            
+            tech = round(min(10.0, max(1.0, float(old_radar.get("technical", 5.5)) + change_coeff + vol_bonus)), 2)
+            fin_score = round(min(10.0, max(1.0, float(old_radar.get("financial", 5.5)))), 2)
+            inst_score = round(min(10.0, max(1.0, float(old_radar.get("institutional", 5.5)) + (0.3 if vol_units > 30000 else 0.0))), 2)
+            news_score = round(min(10.0, max(1.0, float(old_radar.get("news_sentiment", 5.5)) + (0.3 if change_coeff >= 0 else -0.3))), 2)
+            vol_score = round(min(10.0, max(1.0, float(old_radar.get("volume_momentum", volume_score(vol_units, realtime["trend"]))))), 2)
+
             rating = compute_weighted_rating({
                 "technical": tech,
                 "financial": fin_score,
                 "institutional": inst_score,
-                "news_sentiment": news_score
+                "news_sentiment": news_score,
+                "volume_momentum": vol_score,
             }, vol_units, realtime["trend"])
-            
+
             cached_item["radar"] = {
                 "technical": tech,
                 "financial": fin_score,
                 "institutional": inst_score,
                 "news_sentiment": news_score,
+                "volume_momentum": vol_score,
                 "overall": rating
             }
             cached_item["recommendation_rating"] = rating
@@ -1259,7 +1479,7 @@ def analyze_stock_symbol_sync(symbol: str, cache_data: dict = None) -> dict:
             except Exception:
                 pass
                 
-            today_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+            today_str = tw_now().strftime("%Y-%m-%d %H:%M")
             cached_item["update_time"] = f"{today_str} 盤後分析"
             
             if cache_data is not None:
@@ -1300,29 +1520,26 @@ def analyze_stock_symbol_sync(symbol: str, cache_data: dict = None) -> dict:
         
     # 4. 更新快取數據
     ref_cache = cache_data if cache_data is not None else load_cached_data()
-    today_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    today_str = tw_now().strftime("%Y-%m-%d %H:%M")
     
-    # 決定基礎分數
-    if symbol in ref_cache and "radar" in ref_cache[symbol]:
-        base_score = int(ref_cache[symbol]["radar"].get("overall", 7))
-    else:
-        base_score = round(random.uniform(7.0, 9.0), 1)
-        
-    # 計算雷達評分
-    change_coeff = 1 if realtime["trend"] == "bullish" else (-1 if realtime["trend"] == "bearish" else 0)
+    # 決定基礎分數（以獨立維度預設出發，不再以 overall 自我指涉）
+    old_radar = ref_cache[symbol]["radar"] if (symbol in ref_cache and "radar" in ref_cache[symbol]) else {}
+    change_coeff = 0.5 if realtime["trend"] == "bullish" else (-0.5 if realtime["trend"] == "bearish" else 0.0)
     vol_units = float(realtime.get("volume_units") or 0.0)
-    vol_bonus = 1 if (vol_units > 20000 and realtime["trend"] == "bullish") else 0
-    
-    tech = min(10, max(5, int(base_score) + change_coeff + vol_bonus))
-    fin_score = min(10, max(6, int(base_score) + (1 if (fin_details.get("profit_margins") or 0.0) > 0.1 else 0)))
-    inst_score = min(10, max(5, int(base_score) + (1 if vol_units > 30000 else 0)))
-    news_score = min(10, max(5, int(base_score) + (1 if change_coeff >= 0 else -1)))
-    
+    vol_bonus = 0.5 if (vol_units > 20000 and realtime["trend"] == "bullish") else 0.0
+
+    tech = round(min(10.0, max(1.0, float(old_radar.get("technical", 5.5)) + change_coeff + vol_bonus)), 2)
+    fin_score = round(min(10.0, max(1.0, float(old_radar.get("financial", 6.0)) + (0.5 if (fin_details.get("profit_margins") or 0.0) > 0.1 else 0.0))), 2)
+    inst_score = round(min(10.0, max(1.0, float(old_radar.get("institutional", 5.5)) + (0.4 if vol_units > 30000 else 0.0))), 2)
+    news_score = round(min(10.0, max(1.0, float(old_radar.get("news_sentiment", 5.5)) + (0.3 if change_coeff >= 0 else -0.3))), 2)
+    vol_score = round(min(10.0, max(1.0, float(old_radar.get("volume_momentum", volume_score(vol_units, realtime["trend"]))))), 2)
+
     rating = compute_weighted_rating({
         "technical": tech,
         "financial": fin_score,
         "institutional": inst_score,
-        "news_sentiment": news_score
+        "news_sentiment": news_score,
+        "volume_momentum": vol_score,
     }, vol_units, realtime["trend"])
     
     try:
@@ -1334,7 +1551,7 @@ def analyze_stock_symbol_sync(symbol: str, cache_data: dict = None) -> dict:
     # 建立歷史價格
     history_list = []
     try:
-        today_date_str = datetime.datetime.now().strftime("%Y-%m-%d")
+        today_date_str = tw_today_str()
         current_price = float(realtime["price"])
         history_list = fetch_yfinance_history_list(symbol)
         if history_list:
@@ -1368,6 +1585,7 @@ def analyze_stock_symbol_sync(symbol: str, cache_data: dict = None) -> dict:
             "financial": fin_score,
             "institutional": inst_score,
             "news_sentiment": news_score,
+            "volume_momentum": vol_score,
             "overall": rating
         },
         "financials": desc.get("financials", "暫無獲利數據"),

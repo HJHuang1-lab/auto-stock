@@ -11,7 +11,24 @@ let appState = {
 
 // 靜態 JSON 資料路徑（GitHub Actions 每日自動更新，部署至 Firebase）
 const DATA_BASE = `${window.location.origin}/data`;
-const MIN_PICK_RATING = 7.0;
+let MIN_PICK_RATING = 7.0;
+let MAX_PICKS_PER_SECTOR = 2;
+let EVAL_UNIVERSE_TOP_N = 20;
+let CHOPPY_TOP_QUANTILE = 0.85;
+
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function formatPctOrNa(val) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "N/A";
+    return `${Number(val).toFixed(1)}%`;
+}
 
 // --- 初始化加載 ---
 document.addEventListener("DOMContentLoaded", async () => {
@@ -27,6 +44,10 @@ async function initApp() {
             if (metaRes.ok) {
                 const meta = await metaRes.json();
                 appState.meta = meta;
+                if (meta.min_pick_rating !== undefined) MIN_PICK_RATING = Number(meta.min_pick_rating) || MIN_PICK_RATING;
+                if (meta.max_picks_per_sector !== undefined) MAX_PICKS_PER_SECTOR = Number(meta.max_picks_per_sector) || MAX_PICKS_PER_SECTOR;
+                if (meta.eval_universe_top_n !== undefined) EVAL_UNIVERSE_TOP_N = Number(meta.eval_universe_top_n) || EVAL_UNIVERSE_TOP_N;
+                if (meta.choppy_top_quantile !== undefined) CHOPPY_TOP_QUANTILE = Number(meta.choppy_top_quantile) || CHOPPY_TOP_QUANTILE;
                 // 更新頁面顯示的更新時間
                 const updateDateEl = document.getElementById("update-date");
                 if (updateDateEl) updateDateEl.textContent = meta.last_updated || meta.update_date || "---";
@@ -141,7 +162,9 @@ function switchCategory(categoryKey) {
     // 還原 Header 資訊
     const lastUpdated = appState.meta ? (appState.meta.last_updated || appState.meta.update_date) : "2026-05-28";
     const poolSize = getTotalUniquePoolCount();
-    document.querySelector(".subtitle").innerHTML = `<i class="fa-solid fa-clock"></i> 今日盤後數據分析時間：<span id="update-date">${lastUpdated}</span> | 熱門股漏斗池：<span>${poolSize} 檔</span> | 驅動核心：TWSE/TPEx + AI 漏斗引擎`;
+    const regimeMode = appState.meta?.regime_info?.mode;
+    const regimeLabel = regimeMode === "choppy" ? " | 體制：震盪降權・均值回歸" : (regimeMode === "trend" ? " | 體制：趨勢動能" : "");
+    document.querySelector(".subtitle").innerHTML = `<i class="fa-solid fa-clock"></i> 今日盤後數據分析時間：<span id="update-date">${lastUpdated}</span> | 熱門股漏斗池：<span>${poolSize} 檔</span>${regimeLabel} | 驅動核心：TWSE/TPEx + Plan B 引擎`;
     document.getElementById("btn-add-stock-trigger").style.display = "inline-flex";
 
     // 更新側邊欄 Active 狀態
@@ -223,7 +246,7 @@ function renderStockCards(filterQuery = "") {
     }
 
     if (sourceList.length === 0) {
-        container.innerHTML = `<div class="empty-state" style="grid-column: span 3;">全池 ${totalPool} 檔熱門股中無符合「${filterQuery}」之標的</div>`;
+        container.innerHTML = `<div class="empty-state" style="grid-column: span 3;">全池 ${totalPool} 檔熱門股中無符合「${escapeHtml(filterQuery)}」之標的</div>`;
         return;
     }
 
@@ -276,41 +299,76 @@ function renderStockCards(filterQuery = "") {
     });
 }
 
+function formatScoreVal(val) {
+    if (val === undefined || val === null || Number.isNaN(Number(val))) return "---";
+    const num = Number(val);
+    return Number.isInteger(num) ? String(num) : num.toFixed(2);
+}
+
+function getCategoryEvalTop20(categoryStocks) {
+    const hasTop20Flag = categoryStocks.some(st => appState.stocksData[st.symbol]?.in_sector_top20 !== undefined);
+    if (hasTop20Flag) {
+        return categoryStocks.filter(st => appState.stocksData[st.symbol]?.in_sector_top20);
+    }
+    const sortedByLiq = [...categoryStocks].sort((a, b) => {
+        const da = appState.stocksData[a.symbol] || {};
+        const db = appState.stocksData[b.symbol] || {};
+        const tvA = Number(da.trade_value || 0) || (parseFloat(da.price || 0) * parseVolumeNum(da.volume_raw || da.volume));
+        const tvB = Number(db.trade_value || 0) || (parseFloat(db.price || 0) * parseVolumeNum(db.volume_raw || db.volume));
+        return tvB - tvA;
+    });
+    return sortedByLiq.slice(0, EVAL_UNIVERSE_TOP_N);
+}
+
 function renderTopRecommendations() {
     const container = document.getElementById("top-recommendations");
     container.innerHTML = "";
-    
+
     const categoryStocks = appState.categories[appState.activeCategory] || [];
-    
-    // 獲取該分類中所有股票的詳細資料，並依照評分排序
-    const detailedStocks = categoryStocks
+    const evalTop20 = getCategoryEvalTop20(categoryStocks);
+    const hasPlanBFlags = evalTop20.some(st => appState.stocksData[st.symbol]?.plan_b_picked !== undefined);
+    const regimeMode = appState.meta?.regime_info?.mode ||
+        evalTop20.map(st => appState.stocksData[st.symbol]?.regime_mode).find(Boolean) || "";
+    const topPctNum = Math.round((1 - CHOPPY_TOP_QUANTILE) * 100);
+
+    const regimeBadgeEl = document.getElementById("regime-status-badge");
+    const detailedStocks = evalTop20
         .map(st => {
             const data = appState.stocksData[st.symbol];
-            return {
-                ...st,
-                ...data
-            };
+            return { ...st, ...data };
         })
         .filter(st => st.recommendation_rating !== undefined)
-        .filter(st => st.recommendation_rating >= MIN_PICK_RATING)
-        // 排序：評分由高到低
+        .filter(st => hasPlanBFlags ? Boolean(st.plan_b_picked) : (st.recommendation_rating >= MIN_PICK_RATING))
         .sort((a, b) => b.recommendation_rating - a.recommendation_rating);
 
-    // 取前 3 名（未達門檻者不補位）
-    const top3 = detailedStocks.slice(0, 3);
+    const topPicks = detailedStocks.slice(0, MAX_PICKS_PER_SECTOR);
 
-    if (top3.length === 0) {
-        const msg = detailedStocks.length === 0
-            ? "無分析推薦數據"
-            : `本板塊無評分達 ${MIN_PICK_RATING} 分以上之推薦（門檻過濾，寧缺勿濫）`;
-        container.innerHTML = `<div class="empty-state" style="grid-column: span 3;">${msg}</div>`;
+    if (regimeBadgeEl) {
+        regimeBadgeEl.style.display = "inline-block";
+        const rText = regimeMode === "choppy" ? "震盪降權" : (regimeMode === "trend" ? "趨勢動能" : `Top ${EVAL_UNIVERSE_TOP_N} 嚴選`);
+        regimeBadgeEl.textContent = `${rText} · 本板塊 ${topPicks.length}/${MAX_PICKS_PER_SECTOR} 支`;
+    }
+
+    if (topPicks.length === 0) {
+        const hasAnyData = evalTop20.some(st => appState.stocksData[st.symbol]?.recommendation_rating !== undefined);
+        const title = !hasAnyData ? "尚無本板塊分析推薦數據" : "本板塊本週從缺（0 支推薦）";
+        const desc = !hasAnyData
+            ? "請等待下次盤後排程更新後顯示精選標的。"
+            : `經 Plan B 連續 Z-Score 前段分位 ＋ ${MIN_PICK_RATING.toFixed(1)} 分門檻${regimeMode === "choppy" ? `（當前 TAIEX 體制為震盪降權，收緊至前 ${topPctNum}%）` : ""}過濾後，本板塊暫無達標標的，維持「寧缺勿濫」原則。`;
+        container.innerHTML = `
+            <div class="empty-sector-card">
+                <i class="fa-solid fa-shield-halved text-neon" style="font-size: 20px;"></i>
+                <div class="empty-sector-title">${escapeHtml(title)}</div>
+                <div class="empty-sector-desc">${escapeHtml(desc)}</div>
+            </div>
+        `;
         return;
     }
 
-    top3.forEach((st, index) => {
-        const isUp = !st.change.includes("-");
+    topPicks.forEach((st, index) => {
+        const isUp = !String(st.change || "").includes("-");
         const changeClass = isUp ? "text-up" : "text-down";
-        const medalColor = index === 0 ? "var(--neon-gold)" : (index === 1 ? "#e2e8f0" : "#cd7f32");
+        const medalColor = index === 0 ? "var(--neon-gold)" : "#e2e8f0";
 
         const div = document.createElement("div");
         div.className = `recom-card ${st.symbol === appState.activeStockSymbol ? 'active' : ''}`;
@@ -320,17 +378,17 @@ function renderTopRecommendations() {
             </div>
             <div class="recom-top">
                 <div>
-                    <div class="recom-name">${st.name}</div>
-                    <div class="recom-code">${st.symbol}</div>
+                    <div class="recom-name">${escapeHtml(st.name)}</div>
+                    <div class="recom-code">${escapeHtml(st.symbol)}</div>
                 </div>
                 <div class="recom-rating">
                     <i class="fa-solid fa-brain"></i>
-                    <span>${st.recommendation_rating}</span>
+                    <span>${formatScoreVal(st.recommendation_rating)}</span>
                 </div>
             </div>
             <div class="recom-price-info">
-                <span class="recom-price">${st.price}</span>
-                <span class="recom-change ${changeClass}">${st.change_percent}</span>
+                <span class="recom-price">${escapeHtml(st.price)}</span>
+                <span class="recom-change ${changeClass}">${escapeHtml(st.change_percent)}</span>
             </div>
         `;
 
@@ -338,13 +396,11 @@ function renderTopRecommendations() {
         container.appendChild(div);
     });
 
-    if (top3.length > 0 && top3.length < 3) {
-        const note = document.createElement("div");
-        note.className = "threshold-note";
-        note.style.cssText = "grid-column: span 3; text-align: center; font-size: 12.5px; color: var(--text-muted); padding: 6px 0;";
-        note.textContent = `本板塊僅 ${top3.length} 支達信心門檻 ${MIN_PICK_RATING} 分`;
-        container.appendChild(note);
-    }
+    const note = document.createElement("div");
+    note.className = "threshold-note";
+    note.style.cssText = "grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--text-muted); padding: 4px 0 0 0;";
+    note.textContent = `正規化 Top ${EVAL_UNIVERSE_TOP_N} 母體嚴選 ${topPicks.length} 支（每板塊上限 ${MAX_PICKS_PER_SECTOR} 支，需達 Z-Score 前段分位與 ≥${MIN_PICK_RATING} 分）`;
+    container.appendChild(note);
 }
 
 function selectDefaultStock() {
@@ -398,7 +454,7 @@ function selectStock(symbol) {
     changeEl.textContent = `${data.change} (${data.change_percent})`;
     changeEl.className = `change ${isUp ? 'text-up' : 'text-down'}`;
 
-    document.getElementById("detail-recommendation-rating").textContent = data.recommendation_rating;
+    document.getElementById("detail-recommendation-rating").textContent = formatScoreVal(data.recommendation_rating);
     
     // 填寫成交量、成交筆數與官方三大法人買賣超
     document.getElementById("detail-stock-volume").textContent = data.volume || "-- 張";
@@ -417,10 +473,10 @@ function selectStock(symbol) {
     }
     
     // 填寫多維度評分
-    document.getElementById("score-technical").textContent = data.radar.technical;
-    document.getElementById("score-financial").textContent = data.radar.financial;
-    document.getElementById("score-institutional").textContent = data.radar.institutional;
-    document.getElementById("score-news").textContent = data.radar.news_sentiment;
+    document.getElementById("score-technical").textContent = formatScoreVal(data.radar.technical);
+    document.getElementById("score-financial").textContent = formatScoreVal(data.radar.financial);
+    document.getElementById("score-institutional").textContent = formatScoreVal(data.radar.institutional);
+    document.getElementById("score-news").textContent = formatScoreVal(data.radar.news_sentiment);
 
     // 填寫深度分析文字
     document.getElementById("detail-financials").textContent = data.financials;
@@ -814,7 +870,12 @@ function setupEventListeners() {
             const latest = latestHist && latestHist.length > 0 ? latestHist[latestHist.length - 1] : null;
             
             if (latest) {
-                appendTerminalLog(`✅ [週驗收] 最新一週實際命中率: ${(latest.raw_hit_rate ?? latest.hit_rate)?.toFixed(1)}% (命中 ${latest.raw_total_hits ?? latest.total_hits}/${latest.total_recommended} 支)`, "success");
+                const lr = latest.raw_hit_rate ?? latest.hit_rate;
+                appendTerminalLog(`✅ [週驗收] 主指標真實 Top-5 命中率: ${formatPctOrNa(lr)} (命中 ${latest.raw_total_hits ?? latest.total_hits}/${latest.total_recommended} 支)`, "success");
+                if (latest.dual_track_metrics) {
+                    const dt = latest.dual_track_metrics;
+                    appendTerminalLog(`📊 [雙軌超額指標] >板塊中位數+成本: ${formatPctOrNa(dt.beat_median_plus_cost_rate)} (${dt.beat_median_plus_cost_hits}/${dt.total_recommended}) | 前25%分位: ${formatPctOrNa(dt.beat_top25_rate)} (${dt.beat_top25_hits}/${dt.total_recommended})`, "system");
+                }
                 const w = latest.new_weights || latest.old_weights || {};
                 if (w.technical !== undefined) {
                     appendTerminalLog(`🎯 [AI 自我進化] 目前最優權重: 技術 ${(w.technical*100).toFixed(0)}%, 營利 ${(w.financial*100).toFixed(0)}%, 籌碼 ${(w.institutional*100).toFixed(0)}%, 輿情 ${(w.news_sentiment*100).toFixed(0)}%, 量能 ${(w.volume_momentum*100).toFixed(0)}%`, "success");
@@ -1097,11 +1158,12 @@ function normalizeWeeklyRecord(item) {
         }
 
         let recDetails = rawCat.recommended_details;
+        const hasStoredDetails = Array.isArray(recDetails);
         const storedSyms = (recDetails || []).map(d => d.symbol);
-        const matchesReal = realRecommended.length === storedSyms.length &&
+        const matchesReal = hasStoredDetails && realRecommended.length === storedSyms.length &&
             realRecommended.every(s => storedSyms.includes(s));
-        if (!recDetails || recDetails.length === 0 || !matchesReal) {
-            // 以真實推薦重建明細（舊紀錄的 stored 明細可能是進化重排結果，不可直接用）
+        if (!hasStoredDetails || !matchesReal) {
+            // 僅於無 stored 明細或舊紀錄明細與真實推薦不符時重建（空板塊 [] 不觸發 fallback）
             recDetails = deriveDetails(realRecommended);
             usedFallback = true;
         }
@@ -1128,12 +1190,12 @@ function normalizeWeeklyRecord(item) {
             total_count: recDetails.length
         });
 
-        // 進化模擬明細：新格式取 evolved_recommended_details；舊格式取 stored 明細（當時就是進化重排結果）
+        // 進化模擬明細：有陣列時直接採用（含 Plan B 空板塊 []），僅在舊格式缺失時回推
         let evDetails = rawCat.evolved_recommended_details;
-        if (!evDetails || evDetails.length === 0) {
+        if (!Array.isArray(evDetails)) {
             if (matchesReal && recDetails) {
                 evDetails = recDetails;
-            } else if (rawCat.recommended_details && rawCat.recommended_details.length > 0) {
+            } else if (Array.isArray(rawCat.recommended_details)) {
                 evDetails = rawCat.recommended_details;
             } else {
                 evDetails = deriveDetails(rawCat.evolved_recommended || []);
@@ -1184,12 +1246,19 @@ function normalizeWeeklyRecord(item) {
     };
 }
 
+function dualTrackOf(item) {
+    if (item && item.dual_track_metrics && typeof item.dual_track_metrics === "object") {
+        return item.dual_track_metrics;
+    }
+    return null;
+}
+
 function renderVerificationHistory() {
     const tbody = document.getElementById("verification-history-rows");
     tbody.innerHTML = "";
     
     if (!appState.verificationHistory || appState.verificationHistory.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px; font-size: 14px;">尚無收盤驗收歷史紀錄。將於每週五 15:07 收盤後自動產出與演化優化！</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 40px; font-size: 14px;">尚無收盤驗收歷史紀錄。將於每週五 15:07 收盤後自動產出與演化優化！</td></tr>`;
         return;
     }
     
@@ -1204,19 +1273,46 @@ function renderVerificationHistory() {
         const realHits = realHitsOf(item);
         const simRate = evolvedRateOf(item);
         const simHits = evolvedHitsOf(item);
-        tr.title = `點擊查看 ${item.date} 命中的 ${realHits} 隻股票清單與選股評分依據`;
+        const dt = dualTrackOf(item);
+        const noPicks = Boolean(item.no_picks) || Number(item.total_recommended || 0) === 0 || realRate === null || realRate === undefined;
+        tr.title = `點擊查看 ${item.date} 命中的 ${realHits} 隻股票清單與雙軌明細`;
 
-        // 評估命中率等級 (配合用戶 >= 70% 命中率硬性規定)
+        // 評估命中率等級 (配合用戶 >= 70% 命中率硬性規定；0 支從缺週標註為空窗從缺)
         let badgeClass = "danger";
         let targetMetText = "未達標";
-        if (realRate >= 70) {
+        if (noPicks) {
+            badgeClass = "warning";
+            targetMetText = "空窗從缺";
+        } else if (realRate >= 70) {
             badgeClass = "success";
             targetMetText = "已達標";
         } else if (realRate >= 50) {
             badgeClass = "warning";
             targetMetText = "整理中";
         }
-        
+
+        const safeDate = escapeHtml(item.date);
+        const safeRecDate = escapeHtml(item.recommendation_date);
+        const periodHtml = item.recommendation_date
+            ? `<div>${safeDate} <span class="text-neon" style="font-size: 11px;">前瞻驗收</span></div><div style="font-size:11px; color:var(--text-muted); font-weight:400;">薦股 ${safeRecDate} → ${safeDate}</div>`
+            : `${safeDate} <span class="text-neon" style="font-size: 11px; margin-left: 4px;">收盤驗收</span>`;
+
+        const dualHtml = dt
+            ? (dt.no_picks
+                ? `<span style="font-size: 11.5px; color: var(--text-muted);">N/A（0 支推薦）</span>`
+                : `<div class="dual-track-stack" title="往返交易成本 ${dt.transaction_cost_pct ?? 0.6}%；平均淨超額 ${Number(dt.avg_net_excess_return_pct || 0).toFixed(2)}%">
+                       <span class="dual-track-pill">&gt;中位數+成本 ${formatPctOrNa(dt.beat_median_plus_cost_rate)} (${dt.beat_median_plus_cost_hits ?? 0}/${dt.total_recommended ?? item.total_recommended})</span>
+                       <span class="dual-track-pill">前25%分位 ${formatPctOrNa(dt.beat_top25_rate)} (${dt.beat_top25_hits ?? 0}/${dt.total_recommended ?? item.total_recommended})</span>
+                   </div>`)
+            : `<span style="font-size: 11.5px; color: var(--text-muted);">---（舊制僅 Top-5）</span>`;
+
+        const realBadgeHtml = noPicks
+            ? `<span class="hit-rate-badge warning">N/A (0 支)</span>`
+            : `<span class="hit-rate-badge ${badgeClass}">${realRate.toFixed(1)}% (${targetMetText})</span>`;
+        const simTextHtml = (simRate === null || simRate === undefined)
+            ? `模擬 N/A（0 支）`
+            : `模擬 ${Number(simRate).toFixed(1)}%（${simHits} 支）`;
+
         // 拼接權重演化鏈（顯示 new_weights：下週起採用的權重）
         const w = item.new_weights || item.old_weights;
         const wStr = `
@@ -1229,20 +1325,22 @@ function renderVerificationHistory() {
         
         tr.innerHTML = `
             <td style="padding: 16px 8px; font-weight: 600; white-space: nowrap;">
-                ${item.date}
-                <span class="text-neon" style="font-size: 11px; margin-left: 4px;">收盤驗收</span>
+                ${periodHtml}
             </td>
             <td style="padding: 16px 8px; text-align: center;">
-                <button type="button" class="hit-count-trigger" aria-label="查看 ${item.date} 命中股票清單">
+                <button type="button" class="hit-count-trigger" aria-label="查看 ${safeDate} 命中股票清單">
                     <i class="fa-solid fa-bullseye"></i>
                     <span>${realHits} / ${item.total_recommended} 支</span>
                 </button>
             </td>
             <td style="padding: 16px 8px; text-align: center; white-space: nowrap;">
-                <span class="hit-rate-badge ${badgeClass}">${realRate.toFixed(1)}% (${targetMetText})</span>
+                ${realBadgeHtml}
+            </td>
+            <td style="padding: 16px 8px; text-align: center;">
+                ${dualHtml}
             </td>
             <td style="padding: 16px 8px; text-align: center; white-space: nowrap;" title="以新權重對本週資料重排的模擬值，非真實命中率">
-                <span style="font-size: 12.5px; color: var(--text-muted);">模擬 ${simRate.toFixed(1)}%（${simHits} 支）</span>
+                <span style="font-size: 12.5px; color: var(--text-muted);">${simTextHtml}</span>
             </td>
             <td style="padding: 16px 8px; line-height: 2;">${wStr}</td>
             <td style="padding: 16px 8px; text-align: right;">
@@ -1282,48 +1380,58 @@ function openWeeklyHitModal(item) {
         ? `（涵蓋 ${uniqueSymbols.size} 檔不重複個股，其中 ${hitList.length - uniqueSymbols.size} 檔跨雙板塊同時命中）`
         : `（共 ${uniqueSymbols.size} 檔個股命中當週板塊漲幅前 5 名）`;
 
-    titleEl.innerHTML = `<i class="fa-solid fa-bullseye neon-glow-text"></i> ${item.date} 週驗收命中確認報告 — 命中 ${realHits} / ${item.total_recommended} 支`;
+    titleEl.innerHTML = `<i class="fa-solid fa-bullseye neon-glow-text"></i> ${escapeHtml(item.date)} 週驗收命中確認報告 — 命中 ${realHits} / ${item.total_recommended} 支`;
 
-    const badgeClass = realRate >= 70 ? "text-success" : (realRate >= 50 ? "text-warning" : "text-up");
+    const noPicksModal = Boolean(item.no_picks) || Number(item.total_recommended || 0) === 0 || realRate === null || realRate === undefined;
+    const badgeClass = noPicksModal ? "text-warning" : (realRate >= 70 ? "text-success" : (realRate >= 50 ? "text-warning" : "text-up"));
     const formulaText = `S = ${(w.technical*100).toFixed(0)}%×技術 + ${(w.financial*100).toFixed(0)}%×營利 + ${(w.institutional*100).toFixed(0)}%×籌碼 + ${(w.news_sentiment*100).toFixed(0)}%×輿情 + ${(w.volume_momentum*100).toFixed(0)}%×量能`;
     const newFormulaText = `S = ${(newWeights.technical*100).toFixed(0)}%×技術 + ${(newWeights.financial*100).toFixed(0)}%×營利 + ${(newWeights.institutional*100).toFixed(0)}%×籌碼 + ${(newWeights.news_sentiment*100).toFixed(0)}%×輿情 + ${(newWeights.volume_momentum*100).toFixed(0)}%×量能`;
     const evolvedLines = parsed.evolvedSectors
         .filter(sec => sec.recommended_details && sec.recommended_details.length > 0)
         .map(sec => {
-            const picks = sec.recommended_details.map(d => `${d.symbol}${d.is_hit ? " ✅" : ""}`).join("、");
-            return `${sec.name}：${picks}（命中 ${sec.hit_count}/${sec.total_count}）`;
+            const picks = sec.recommended_details.map(d => `${escapeHtml(d.symbol)}${d.is_hit ? " ✅" : ""}`).join("、");
+            return `${escapeHtml(sec.name)}：${picks}（命中 ${sec.hit_count}/${sec.total_count}）`;
         }).join("<br>");
 
+    const dt = dualTrackOf(item);
+    const periodLabel = item.recommendation_date ? `${escapeHtml(item.recommendation_date)} → ${escapeHtml(item.date)}` : escapeHtml(item.date);
+    const dualKpiHtml = dt
+        ? `<div class="weekly-kpi-card">
+               <span class="kpi-label">副指標：超額勝率（中位數+${dt.transaction_cost_pct ?? 0.6}% / 前25%）</span>
+               <span class="kpi-value text-neon" style="font-size: 14.5px; margin-top: 3px;">${dt.no_picks ? "N/A（0 支推薦）" : `${formatPctOrNa(dt.beat_median_plus_cost_rate)} (${dt.beat_median_plus_cost_hits}/${dt.total_recommended}) ｜ ${formatPctOrNa(dt.beat_top25_rate)} (${dt.beat_top25_hits}/${dt.total_recommended})`}</span>
+           </div>`
+        : `<div class="weekly-kpi-card">
+               <span class="kpi-label">副指標：超額勝率</span>
+               <span class="kpi-value" style="font-size: 14px; color: var(--text-muted); margin-top: 3px;">舊制紀錄無此欄位</span>
+           </div>`;
+
     bodyEl.innerHTML = `
-        <!-- 1. 頂部 KPI 摘要卡 -->
+        <!-- 1. 頂部 KPI 摘要卡（雙軌指標並列） -->
         <div class="weekly-kpi-strip">
             <div class="weekly-kpi-card">
-                <span class="kpi-label">週驗收結算日</span>
-                <span class="kpi-value">${item.date}</span>
+                <span class="kpi-label">週驗收區間</span>
+                <span class="kpi-value" style="font-size: 15px; margin-top: 3px;">${periodLabel}</span>
             </div>
             <div class="weekly-kpi-card">
-                <span class="kpi-label">板塊推薦總命中數</span>
+                <span class="kpi-label">主指標：Top-5 命中數</span>
                 <span class="kpi-value text-neon">${realHits} / ${item.total_recommended} 支</span>
             </div>
             <div class="weekly-kpi-card">
-                <span class="kpi-label">當週總推薦命中率</span>
-                <span class="kpi-value ${badgeClass}">${realRate.toFixed(1)}% ${realRate >= 70 ? '✅' : ''}</span>
+                <span class="kpi-label">主指標：真實命中率 (≥70% Gate)</span>
+                <span class="kpi-value ${badgeClass}">${noPicksModal ? "N/A (0 支)" : `${realRate.toFixed(1)}% ${realRate >= 70 ? '✅' : ''}`}</span>
             </div>
-            <div class="weekly-kpi-card">
-                <span class="kpi-label">選股池規模與門檻</span>
-                <span class="kpi-value" style="font-size: 14.5px; margin-top: 3px;">${item.total_recommended >= 24 ? 'Top 400 選 ' + item.total_recommended : '140 選 ' + item.total_recommended} ➔ 漲幅 Top 5</span>
-            </div>
+            ${dualKpiHtml}
             <div class="weekly-kpi-card">
                 <span class="kpi-label">進化後模擬（同週回測）</span>
-                <span class="kpi-value" style="font-size: 14.5px; margin-top: 3px;">${simRate.toFixed(1)}%（${simHits}/${simPicks} 支，非真實）</span>
+                <span class="kpi-value" style="font-size: 14.5px; margin-top: 3px;">${formatPctOrNa(simRate)}（${simHits}/${simPicks} 支，非真實）</span>
             </div>
         </div>
 
         <details class="weekly-sim-block" style="margin: 4px 0 12px 0; padding: 12px 16px; border: 1px dashed var(--border-color); border-radius: 10px;">
-            <summary style="cursor: pointer; font-size: 13.5px; color: var(--text-secondary);">進化後模擬（同週回測）推薦與命中清單：${simRate.toFixed(1)}%（${simHits}/${simPicks} 支，非真實命中率）</summary>
+            <summary style="cursor: pointer; font-size: 13.5px; color: var(--text-secondary);">進化後模擬（同週回測）推薦與命中清單：${formatPctOrNa(simRate)}（${simHits}/${simPicks} 支，非真實命中率）</summary>
             <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 8px; line-height: 1.9;">${evolvedLines || "無模擬推薦"}</div>
-            ${item.fit_note ? `<div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.7;">${item.fit_note}</div>` : ""}
-            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.7;">擬合週數：${item.fit_weeks_used ?? "---"}；門檻壓制：${item.threshold_suppressed ?? "---"} 支（其中 ${item.threshold_suppressed_hits ?? 0} 支進當週 Top 5）；隨機基準：${item.random_baseline_rate !== undefined ? item.random_baseline_rate + "%" : "---"}</div>
+            ${item.fit_note ? `<div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.7;">${escapeHtml(item.fit_note)}</div>` : ""}
+            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.7;">擬合週數：${item.fit_weeks_used ?? "---"}；門檻壓制：${item.threshold_suppressed ?? "---"} 支（其中 ${item.threshold_suppressed_hits ?? 0} 支進當週 Top 5）；隨機基準：${item.random_baseline_rate !== null && item.random_baseline_rate !== undefined ? item.random_baseline_rate + "%" : "---"}</div>
         </details>
 
         <!-- 2. 當週選股加權公式橫幅 -->
@@ -1332,7 +1440,7 @@ function openWeeklyHitModal(item) {
                 <strong style="color: var(--text-primary);"><i class="fa-solid fa-calculator text-warning"></i> 本週 AI 選股加權評分式：</strong>
                 <span class="formula-expr">${formulaText}</span>
             </div>
-            <span style="font-size: 12px; color: var(--text-secondary);">每板塊取評分達 ${MIN_PICK_RATING} 分之前 3 名</span>
+            <span style="font-size: 12px; color: var(--text-secondary);">${item.universe_mode === "normalized_top20_dedup" ? `正規化 Top ${EVAL_UNIVERSE_TOP_N} 母體每板塊嚴選 0–${MAX_PICKS_PER_SECTOR} 支 (≥${MIN_PICK_RATING} 分 + Z-Score 前段)` : `每板塊取評分達 ${MIN_PICK_RATING} 分之前 3 名`}</span>
             <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">新權重（下週起採用）：${newFormulaText}</div>
             ${parsed.usedFallback ? `<div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">舊格式紀錄：部分分數為即時快取反推，僅供參考</div>` : ""}
         </div>
@@ -1392,27 +1500,27 @@ function openWeeklyHitModal(item) {
             <div class="inspector-math-grid">
                 <div class="math-term-box">
                     <span class="term-name">① 技術走勢</span>
-                    <span class="term-calc">${sc.technical} 分 × ${(w.technical*100).toFixed(0)}%</span>
+                    <span class="term-calc">${formatScoreVal(sc.technical)} 分 × ${(w.technical*100).toFixed(0)}%</span>
                     <span class="term-val">+${tVal}</span>
                 </div>
                 <div class="math-term-box">
                     <span class="term-name">② 公司營利</span>
-                    <span class="term-calc">${sc.financial} 分 × ${(w.financial*100).toFixed(0)}%</span>
+                    <span class="term-calc">${formatScoreVal(sc.financial)} 分 × ${(w.financial*100).toFixed(0)}%</span>
                     <span class="term-val">+${fVal}</span>
                 </div>
                 <div class="math-term-box">
                     <span class="term-name">③ 法人籌碼</span>
-                    <span class="term-calc">${sc.institutional} 分 × ${(w.institutional*100).toFixed(0)}%</span>
+                    <span class="term-calc">${formatScoreVal(sc.institutional)} 分 × ${(w.institutional*100).toFixed(0)}%</span>
                     <span class="term-val">+${iVal}</span>
                 </div>
                 <div class="math-term-box">
                     <span class="term-name">④ 輿情情緒</span>
-                    <span class="term-calc">${sc.news_sentiment} 分 × ${(w.news_sentiment*100).toFixed(0)}%</span>
+                    <span class="term-calc">${formatScoreVal(sc.news_sentiment)} 分 × ${(w.news_sentiment*100).toFixed(0)}%</span>
                     <span class="term-val">+${nVal}</span>
                 </div>
                 <div class="math-term-box">
                     <span class="term-name">⑤ 量能動能 (${stockDetail.volume || '---'})</span>
-                    <span class="term-calc">${sc.volume_momentum} 分 × ${(w.volume_momentum*100).toFixed(0)}%</span>
+                    <span class="term-calc">${formatScoreVal(sc.volume_momentum)} 分 × ${(w.volume_momentum*100).toFixed(0)}%</span>
                     <span class="term-val">+${vVal}</span>
                 </div>
                 <div class="math-term-box total">
@@ -1479,31 +1587,35 @@ function openWeeklyHitModal(item) {
             const secRate = ((sec.hit_count / Math.max(1, sec.total_count)) * 100).toFixed(0);
             const secBadgeCls = sec.hit_count >= 2 ? "success" : (sec.hit_count === 1 ? "warning" : "danger");
 
-            const picksHtml = picksToShow.map((p, idx) => {
-                const sc = p.scores || {};
-                const retSign = p.weekly_return && !p.weekly_return.startsWith("-") && !p.weekly_return.startsWith("+") && p.weekly_return !== "---" ? "+" : "";
-                const retCls = p.weekly_return && p.weekly_return.startsWith("-") ? "text-down" : "text-up";
-                return `
-                    <div class="pick-item-row ${p.is_hit ? 'is-hit' : ''}" data-pick-idx="${idx}">
-                        <div>
-                            <div style="font-weight: 700; color: var(--text-primary);">
-                                <span style="color: var(--neon-gold); margin-right: 4px;">NO.${p.pick_rank}</span>
-                                ${p.name} <span style="color: var(--text-muted); font-size: 11px;">(${p.symbol})</span>
+            const picksHtml = picksToShow.length === 0
+                ? `<div class="empty-sector-modal-note">本板塊本週從缺（0 支推薦，未達門檻不硬湊）</div>`
+                : picksToShow.map((p, idx) => {
+                    const sc = p.scores || {};
+                    const retSign = p.weekly_return && !p.weekly_return.startsWith("-") && !p.weekly_return.startsWith("+") && p.weekly_return !== "---" ? "+" : "";
+                    const retCls = p.weekly_return && p.weekly_return.startsWith("-") ? "text-down" : "text-up";
+                    const excessTag = p.beat_median_plus_cost ? `<span class="mini-hit-tag" style="background:rgba(0,242,254,0.12); color:var(--neon-cyan);">勝中位數+成本</span>` : "";
+                    return `
+                        <div class="pick-item-row ${p.is_hit ? 'is-hit' : ''}" data-pick-idx="${idx}">
+                            <div>
+                                <div style="font-weight: 700; color: var(--text-primary);">
+                                    <span style="color: var(--neon-gold); margin-right: 4px;">NO.${p.pick_rank}</span>
+                                    ${p.name} <span style="color: var(--text-muted); font-size: 11px;">(${p.symbol})</span>
+                                </div>
+                                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+                                    加權 <strong style="color: var(--neon-cyan);">${Number(p.weighted_score).toFixed(2)}</strong> 分
+                                    ｜技${formatScoreVal(sc.technical)} 營${formatScoreVal(sc.financial)} 籌${formatScoreVal(sc.institutional)} 輿${formatScoreVal(sc.news_sentiment)} 量${formatScoreVal(sc.volume_momentum)}
+                                </div>
                             </div>
-                            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
-                                加權 <strong style="color: var(--neon-cyan);">${Number(p.weighted_score).toFixed(2)}</strong> 分
-                                ｜技${sc.technical ?? '-'} 營${sc.financial ?? '-'} 籌${sc.institutional ?? '-'} 輿${sc.news_sentiment ?? '-'} 量${sc.volume_momentum ?? '-'}
+                            <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 3px;">
+                                ${p.is_hit
+                                    ? `<span class="mini-hit-tag">✅ 命中 #${p.actual_rank}</span>`
+                                    : `<span class="mini-miss-tag">未進前 5</span>`}
+                                ${excessTag}
+                                <span class="${retCls}" style="font-size: 11.5px; font-weight: 700;">${p.weekly_return !== '---' ? retSign + p.weekly_return : '---'}</span>
                             </div>
                         </div>
-                        <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 3px;">
-                            ${p.is_hit
-                                ? `<span class="mini-hit-tag">✅ 命中 #${p.actual_rank}</span>`
-                                : `<span class="mini-miss-tag">未進前 5</span>`}
-                            <span class="${retCls}" style="font-size: 11.5px; font-weight: 700;">${p.weekly_return !== '---' ? retSign + p.weekly_return : '---'}</span>
-                        </div>
-                    </div>
-                `;
-            }).join("");
+                    `;
+                }).join("");
 
             const top5Html = sec.actual_top5.map(t => {
                 const retSign = t.weekly_return && !t.weekly_return.startsWith("-") && !t.weekly_return.startsWith("+") ? "+" : "";
@@ -1523,16 +1635,20 @@ function openWeeklyHitModal(item) {
                 `;
             }).join("");
 
+            const secRateText = sec.total_count > 0 ? `命中 ${sec.hit_count} / ${sec.total_count} (${secRate}%)` : `本週從缺 (0 支)`;
+            const rawSec = (item.results && item.results[sec.category]) ? item.results[sec.category] : {};
+            const medNote = (rawSec.sector_median_return !== undefined && rawSec.sector_median_return !== null) ? ` <span style="font-size:11px; color:var(--text-muted); font-weight:500;">(中位數 ${rawSec.sector_median_return >= 0 ? '+' : ''}${Number(rawSec.sector_median_return).toFixed(2)}%)</span>` : "";
+
             card.innerHTML = `
                 <div class="sector-verify-header">
-                    <h5><i class="fa-solid ${sec.icon} text-neon"></i> ${sec.name}</h5>
-                    <span class="hit-rate-badge ${secBadgeCls}" style="font-size: 11.5px; padding: 3px 10px;">
-                        命中 ${sec.hit_count} / ${sec.total_count} (${secRate}%)
+                    <h5><i class="fa-solid ${sec.icon} text-neon"></i> ${sec.name}${medNote}</h5>
+                    <span class="hit-rate-badge ${sec.total_count > 0 ? secBadgeCls : 'warning'}" style="font-size: 11.5px; padding: 3px 10px;">
+                        ${secRateText}
                     </span>
                 </div>
                 <div class="sector-columns">
                     <div>
-                        <div class="sector-col-title"><i class="fa-solid fa-robot text-neon"></i> AI 加權選出 Top 3（點擊可驗算）</div>
+                        <div class="sector-col-title"><i class="fa-solid fa-robot text-neon"></i> AI 嚴選標的（點擊可驗算）</div>
                         ${picksHtml}
                     </div>
                     <div>
@@ -1600,7 +1716,12 @@ async function simulateEvolutionTerminalProgress(result, isSuccess = true) {
     if (isSuccess && result) {
         appendTerminalLog(`✅ 成功撈取並計算全市場當週股票週漲幅排名！`, "success");
         await sleep(1000);
-        appendTerminalLog(`📊 [週驗收] 本週實際推薦命中率結算: ${(result.raw_hit_rate ?? result.hit_rate).toFixed(1)}% (命中 ${result.raw_total_hits ?? result.total_hits}/${result.total_recommended} 支實際週漲幅前 5 名飆股)`);
+        const rr = result.raw_hit_rate ?? result.hit_rate;
+        appendTerminalLog(`📊 [週驗收] 主指標真實命中率結算: ${formatPctOrNa(rr)} (命中 ${result.raw_total_hits ?? result.total_hits}/${result.total_recommended} 支實際週漲幅前 5 名飆股)`);
+        if (result.dual_track_metrics) {
+            const dt = result.dual_track_metrics;
+            appendTerminalLog(`📊 [雙軌副指標] 擊敗板塊中位數+成本: ${formatPctOrNa(dt.beat_median_plus_cost_rate)} (${dt.beat_median_plus_cost_hits}/${dt.total_recommended}) | 板塊前25%: ${formatPctOrNa(dt.beat_top25_rate)} (${dt.beat_top25_hits}/${dt.total_recommended})`, "system");
+        }
         await sleep(1200);
         appendTerminalLog(`🧠 [AI 自我進化] 啟動權重離樣本擬合（trailing 快照重排驗證，不使用本週答案）...`);
         await sleep(1500);

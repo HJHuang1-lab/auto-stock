@@ -46,70 +46,80 @@ META_DEST = os.path.join(DATA_DIR, "meta.json")
 MARKET_TRENDS_DEST = os.path.join(DATA_DIR, "market_trends.json")
 
 
-def run_analysis():
-    """執行 TWSE/TPEx 免金鑰 Top 400 熱門股三層漏斗盤後分析"""
-    print("📊 [data_exporter] 啟動免金鑰 TWSE/TPEx 熱門股三層漏斗分析引擎...")
-    
-    try:
-        from stock_agent import (
-            DEFAULT_CATEGORIES,
-            load_cached_data,
-            save_cached_data,
-            compute_weighted_rating,
-            fetch_yahoo_rss_news,
-            call_gemini_api,
-            load_env_file,
-            log_daily_recommendations,
-        )
-        from market_funnel import run_top_hot_funnel_pipeline
-        
-        # 確保環境變數已載入
-        load_env_file()
-        
-        cache = load_cached_data()
-        print(f"✅ [data_exporter] 已載入 {len(cache)} 支既有股票快取資料。")
-        
-        pool_size_env = os.environ.get("HOT_POOL_SIZE", "400").strip()
-        target_pool_size = int(pool_size_env) if pool_size_env.isdigit() else 400
-        
-        dynamic_categories, cache = run_top_hot_funnel_pipeline(
-            default_categories=DEFAULT_CATEGORIES,
-            cache=cache,
-            compute_weighted_rating_fn=compute_weighted_rating,
-            fetch_rss_fn=fetch_yahoo_rss_news,
-            call_gemini_fn=call_gemini_api,
-            target_pool_size=target_pool_size,
-        )
-        
-        # 儲存更新後的快取與當日各板塊 Top 3 推薦日誌（供週五收盤總驗收使用）
+def run_analysis(taiex_history=None, defer_logging: bool = False):
+    """執行 TWSE/TPEx 免金鑰 Top 400 熱門股三層漏斗盤後分析 (Plan B 連續特徵 + 體制閘門)"""
+    print("📊 [data_exporter] 啟動免金鑰 TWSE/TPEx 熱門股三層漏斗分析引擎 (Plan B)...")
+
+    from stock_agent import (
+        DEFAULT_CATEGORIES,
+        SECTOR_EVAL_TOP_N,
+        load_cached_data,
+        save_cached_data,
+        compute_weighted_rating,
+        fetch_yahoo_rss_news,
+        call_gemini_api,
+        load_env_file,
+        load_recommendation_weights,
+        log_daily_recommendations,
+        normalize_sector_universe,
+        tw_today_str,
+    )
+    import market_funnel
+    from weekly_evaluator import save_pending_feature_snapshot
+
+    load_env_file()
+
+    cache = load_cached_data()
+    print(f"✅ [data_exporter] 已載入 {len(cache)} 支既有股票快取資料。")
+
+    pool_size_env = os.environ.get("HOT_POOL_SIZE", "400").strip()
+    target_pool_size = int(pool_size_env) if pool_size_env.isdigit() else 400
+    active_weights = load_recommendation_weights()
+
+    dynamic_categories, cache = market_funnel.run_top_hot_funnel_pipeline(
+        default_categories=DEFAULT_CATEGORIES,
+        cache=cache,
+        compute_weighted_rating_fn=compute_weighted_rating,
+        fetch_rss_fn=fetch_yahoo_rss_news,
+        call_gemini_fn=call_gemini_api,
+        target_pool_size=target_pool_size,
+        taiex_history=taiex_history,
+        weights=active_weights,
+    )
+
+    trade_date = getattr(market_funnel, "LAST_UNIVERSE_TRADE_DATE", None) or tw_today_str()
+    today_tw = tw_today_str()
+    is_trading_day = (trade_date == today_tw)
+
+    save_cached_data(cache)
+    if not is_trading_day:
+        print(f"⚠️ [data_exporter] 官方最新交易日為 {trade_date} ≠ 今日 {today_tw}（休市/假日/尚未開盤），略過推薦日誌與待驗證快照寫入。")
+    elif not defer_logging:
+        log_daily_recommendations(cache, dynamic_categories, trade_date=trade_date)
         save_cached_data(cache)
-        log_daily_recommendations(cache, dynamic_categories)
-        print("💾 [data_exporter] Top 400 熱門股行情、三大法人籌碼與每日推薦日誌已寫入本地資料庫。")
-        
-        return dynamic_categories, cache
-        
-    except Exception as e:
-        print(f"❌ [data_exporter] 分析執行錯誤: {e}")
-        # 嘗試直接讀取快取檔案
-        if os.path.exists(STOCK_CACHE_SRC):
-            with open(STOCK_CACHE_SRC, "r", encoding="utf-8") as f:
-                cache = json.load(f)
-            print(f"📦 [data_exporter] 已回退使用本地快取 ({len(cache)} 支股票)。")
-            return None, cache
-        return None, {}
+        regime_info = getattr(market_funnel, "LAST_REGIME_INFO", {}) or {}
+        eval_universe = normalize_sector_universe(dynamic_categories, cache, top_n=SECTOR_EVAL_TOP_N)
+        save_pending_feature_snapshot(
+            eval_universe,
+            cache,
+            active_weights,
+            trade_date,
+            regime_mode=regime_info.get("mode", "trend"),
+        )
+        print("💾 [data_exporter] Top 400 熱門股行情、三大法人籌碼、嚴選推薦與待驗證特徵快照已寫入。")
+    else:
+        print("⏳ [data_exporter] 週五模式：先完成最新收盤價與特徵計算，待週驗收權重進化後再寫入今日推薦日誌。")
+
+    return dynamic_categories, cache
 
 
-def run_weekly_evaluation():
+def run_weekly_evaluation(today_str: str = None):
     """執行週五的每週驗收與 AI 自我進化（僅在週五呼叫）"""
     print("🔄 [data_exporter] 執行每週驗收與 AI 自我進化...")
-    try:
-        from weekly_evaluator import run_weekly_verification_and_optimize
-        result = run_weekly_verification_and_optimize()
-        print(f"✅ [data_exporter] 週驗收完成！命中率: {result.get('hit_rate', 'N/A')}%")
-        return result
-    except Exception as e:
-        print(f"❌ [data_exporter] 週驗收執行錯誤: {e}")
-        return None
+    from weekly_evaluator import run_weekly_verification_and_optimize
+    result = run_weekly_verification_and_optimize(today_str=today_str)
+    print(f"✅ [data_exporter] 週驗收完成！狀態: {result.get('status')} | 主指標命中率: {result.get('hit_rate', 'N/A')}%")
+    return result
 
 
 def export_categories(categories):
@@ -145,15 +155,9 @@ def copy_json_files():
                 with open(dest, "w", encoding="utf-8") as f:
                     json.dump([], f)
             elif "optimization_weights" in name:
-                default_weights = {
-                    "technical": 0.30,
-                    "financial": 0.25,
-                    "institutional": 0.20,
-                    "news_sentiment": 0.15,
-                    "volume_momentum": 0.10
-                }
+                from stock_agent import DEFAULT_WEIGHTS
                 with open(dest, "w", encoding="utf-8") as f:
-                    json.dump(default_weights, f, ensure_ascii=False, indent=2)
+                    json.dump(dict(DEFAULT_WEIGHTS), f, ensure_ascii=False, indent=2)
 
 
 def scrape_wtx_night():
@@ -238,7 +242,9 @@ def get_market_trends():
     
     for key, symbol in symbols_map.items():
         try:
-            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1mo&interval=1d"
+            # taiex 取 2mo 確保穩定覆蓋 >= 20 個交易日供 20MA / 波動率體制閘門使用
+            rng = "2mo" if key == "taiex" else "1mo"
+            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={rng}&interval=1d"
             r = requests.get(url, headers=headers, timeout=5)
             if r.status_code == 200:
                 res = r.json()['chart']['result']
@@ -259,9 +265,12 @@ def get_market_trends():
                     for t, c in zip(timestamp, close):
                         if c is not None and not (isinstance(c, float) and (math.isnan(c) or math.isinf(c))):
                             # 統一以 UTC+8 台灣時間轉換日期簡寫 MM-DD
-                            dt = datetime.datetime.utcfromtimestamp(t) + datetime.timedelta(hours=8)
+                            dt = datetime.datetime.fromtimestamp(t, datetime.timezone.utc) + datetime.timedelta(hours=8)
                             valid_labels.append(dt.strftime("%m-%d"))
                             valid_history.append(round(float(c), precision))
+                    if key == "taiex" and len(valid_history) > 30:
+                        valid_history = valid_history[-30:]
+                        valid_labels = valid_labels[-30:]
                     
                     if valid_history:
                         price = valid_history[-1]
@@ -322,27 +331,44 @@ def get_market_trends():
     return trends_data
 
 
-def write_meta(categories=None):
-    """寫入 meta.json，包含最後更新時間與熱門股池規模等元數據（供前端顯示）"""
-    now_utc = datetime.datetime.utcnow()
-    # 轉換為台灣時間（UTC+8）
+def write_meta(categories=None, regime_info=None):
+    """寫入 meta.json，包含最後更新時間、策略常數、體制閘門與熱門股池規模等元數據（供前端讀取，單一來源）"""
+    from stock_agent import (
+        CHOPPY_TOP_QUANTILE,
+        DEFAULT_TOP_QUANTILE,
+        MAX_PICKS_PER_SECTOR,
+        MIN_PICK_RATING,
+        SECTOR_EVAL_TOP_N,
+        TX_COST_PCT,
+    )
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
     now_tw = now_utc + datetime.timedelta(hours=8)
     unique_syms = set()
     if categories:
         for st_list in categories.values():
             for st in st_list:
                 unique_syms.add(st["symbol"])
-    
+
     meta = {
         "last_updated": now_tw.strftime("%Y-%m-%d %H:%M"),
         "last_updated_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "update_date": now_tw.strftime("%Y-%m-%d"),
+        "trade_date": (regime_info or {}).get("trade_date") or now_tw.strftime("%Y-%m-%d"),
         "pool_size": len(unique_syms) if unique_syms else 400,
         "sector_count": len(categories) if categories else 8,
-        "data_source": "TWSE/TPEx 官方公開總表 + AI 三層漏斗引擎",
+        "eval_universe_top_n": SECTOR_EVAL_TOP_N,
+        "min_pick_rating": MIN_PICK_RATING,
+        "max_picks_per_sector": MAX_PICKS_PER_SECTOR,
+        "default_top_quantile": DEFAULT_TOP_QUANTILE,
+        "choppy_top_quantile": CHOPPY_TOP_QUANTILE,
+        "tx_cost_pct": TX_COST_PCT,
+        "strategy_version": "plan_b_v1",
+        "dual_track_metrics_enabled": True,
+        "regime_info": regime_info or {},
+        "data_source": "TWSE/TPEx 官方公開總表 + Plan B 連續因子與體制漏斗引擎",
         "next_update": "下一個工作日 15:07"
     }
-    
+
     with open(META_DEST, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
     print(f"✅ [data_exporter] 已寫入 meta.json (更新時間: {now_tw.strftime('%Y-%m-%d %H:%M')} 台灣時間)")
@@ -356,7 +382,8 @@ def export_obsidian_report(categories, cache, trends):
     print("\n📝 [data_exporter] 開始導出 Obsidian 每日分析筆記...")
     
     # 1. 取得日期與時間資訊 (台灣時間)
-    now_tw = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
+    from stock_agent import tw_now
+    now_tw = tw_now()
     today_str = now_tw.strftime("%Y-%m-%d")
     time_str = now_tw.strftime("%Y-%m-%d %H:%M")
     
@@ -555,53 +582,69 @@ def export_obsidian_report(categories, cache, trends):
 
 
 def main():
-    now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)  # 台灣時間
+    from stock_agent import log_daily_recommendations, tw_now, tw_today_str
+    import market_funnel
+
+    now = tw_now()
     weekday = now.weekday()  # 0=周一, 4=週五
     is_friday = (weekday == 4) or (os.environ.get("FORCE_WEEKLY") == "true")
-    
+
     print("=" * 60)
     print(f"🚀 [data_exporter] 開始執行 | 台灣時間: {now.strftime('%Y-%m-%d %H:%M')} {'(週五)' if is_friday else ''}")
     print("=" * 60)
-    
-    # 1. 執行盤後分析
-    categories, cache = run_analysis()
-    
-    # 2. 若是週五，額外執行週驗收
-    if is_friday:
-        print("\n📅 [data_exporter] 今天是週五，啟動每週驗收...")
-        run_weekly_evaluation()
-        try:
-            from stock_agent import load_cached_data
-            cache = load_cached_data()
-        except Exception:
-            pass
-    
-    # 3. 輸出分類資料
-    export_categories(categories)
-    
-    # 4. 複製所有 JSON 到 static/data/
-    copy_json_files()
-    
-    # 4.5 抓取並輸出市場指數趨勢
+
+    # 1. 先抓取全球與台股大盤趨勢，提供 TAIEX 20MA / 波動率體制閘門使用
     trends = None
+    taiex_history = None
     try:
         trends = get_market_trends()
         if trends:
             with open(MARKET_TRENDS_DEST, "w", encoding="utf-8") as f:
                 json.dump(trends, f, ensure_ascii=False, indent=2)
             print("✅ [data_exporter] 已輸出 market_trends.json")
+            taiex_history = (trends.get("taiex") or {}).get("history")
     except Exception as e:
         print(f"❌ [data_exporter] 輸出 market_trends.json 錯誤: {e}")
-    
-    # 5. 寫入元數據
-    write_meta(categories)
-    
-    # 6. 導出為 Obsidian 筆記
+
+    # 2. 執行盤後分析 (Fail Loud：失敗直接中止不寫過期資料；週五先更新價量特徵，待週驗收進化權重後再寫推薦日誌)
+    categories, cache = run_analysis(taiex_history=taiex_history, defer_logging=is_friday)
+    trade_date = getattr(market_funnel, "LAST_UNIVERSE_TRADE_DATE", None) or tw_today_str()
+    today_tw = tw_today_str()
+    is_trading_day = (trade_date == today_tw)
+
+    # 3. 若是週五（或手動強制週驗收且為有效交易日），先完成上週驗收與權重演化，再以新權重寫入今日推薦日誌
+    if is_friday:
+        if is_trading_day or os.environ.get("FORCE_WEEKLY") == "true":
+            print("\n📅 [data_exporter] 啟動每週前瞻驗收與權重進化...")
+            run_weekly_evaluation(today_str=trade_date)
+            from stock_agent import load_cached_data, save_cached_data
+            cache = load_cached_data()
+            if is_trading_day:
+                log_daily_recommendations(cache, categories, trade_date=trade_date)
+                save_cached_data(cache)
+        else:
+            print(f"⚠️ [data_exporter] 今日 {today_tw} 非交易日（官方資料停在 {trade_date}），略過週五驗收與推薦寫入。")
+
+    # 4. 輸出分類資料
+    export_categories(categories)
+
+    # 5. 複製所有 JSON 到 static/data/
+    copy_json_files()
+
+    # 6. 寫入元數據（含體制閘門狀態）
+    try:
+        import market_funnel
+        regime_info = getattr(market_funnel, "LAST_REGIME_INFO", None)
+    except Exception:
+        regime_info = None
+    write_meta(categories, regime_info=regime_info)
+
+    # 7. 導出為 Obsidian 筆記
     try:
         export_obsidian_report(categories, cache, trends)
     except Exception as e:
         print(f"❌ [data_exporter] 導出 Obsidian 筆記錯誤: {e}")
-    
+
     print("\n" + "=" * 60)
     print("🎉 [data_exporter] 所有資料已成功輸出到 static/data/，準備部署至 Firebase！")
     print("=" * 60)
