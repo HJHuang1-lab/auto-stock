@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-22 00:48",
-  "last_updated_utc": "2026-12-21T16:48:31Z",
+  "last_updated": "2026-12-22 22:56",
+  "last_updated_utc": "2026-12-22T14:56:07Z",
   "update_date": "2026-12-22",
-  "trade_date": "2026-12-18",
+  "trade_date": "2026-12-21",
   "pool_size": 400,
   "sector_count": 8,
   "eval_universe_top_n": 20,
@@ -16,29 +16,29 @@
   "regime_info": {
     "mode": "choppy",
     "above_ma20": false,
-    "ma20": 38970.0,
-    "last_close": 38437.38,
-    "trend_dist_pct": -1.37,
-    "ann_vol_10d_pct": 44.15,
+    "ma20": 39032.69,
+    "last_close": 38667.49,
+    "trend_dist_pct": -0.94,
+    "ann_vol_10d_pct": 41.31,
     "momentum_weight": 0.15,
     "reversion_weight": 0.85,
     "confidence_scale": 0.88,
     "top_quantile": 0.85,
-    "reason": "TAIEX 跌破 20MA (-1.37%) 且高波動 (44.1%) → 防禦降權＋均值回歸",
+    "reason": "TAIEX 跌破 20MA (-0.94%) 且高波動 (41.3%) → 防禦降權＋均值回歸",
     "source": "live_taiex",
     "pick_summary": {
       "regime_mode": "choppy",
       "top_quantile": 0.85,
-      "q_cutoff": 7.06,
+      "q_cutoff": 7.25,
       "min_rating": 7.0,
-      "pool_mean": 6.01,
-      "pool_std": 1.18,
-      "total_picks": 13,
+      "pool_mean": 5.85,
+      "pool_std": 1.37,
+      "total_picks": 12,
       "empty_sectors": [
         "ic_design"
       ]
     },
-    "trade_date": "2026-12-18"
+    "trade_date": "2026-12-21"
   },
   "data_source": "TWSE/TPEx 官方公開總表 + Plan B 連續因子與體制漏斗引擎",
   "next_update": "下一個工作日 15:07"
