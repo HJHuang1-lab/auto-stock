@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-25 22:41",
-  "last_updated_utc": "2026-12-25T14:41:41Z",
-  "update_date": "2026-12-25",
+  "last_updated": "2026-12-29 01:40",
+  "last_updated_utc": "2026-12-28T17:40:23Z",
+  "update_date": "2026-12-29",
   "trade_date": "2026-12-24",
   "pool_size": 400,
   "sector_count": 8,
@@ -29,12 +29,14 @@
     "pick_summary": {
       "regime_mode": "choppy",
       "top_quantile": 0.85,
-      "q_cutoff": 6.89,
+      "q_cutoff": 6.79,
       "min_rating": 7.0,
       "pool_mean": 5.66,
       "pool_std": 1.12,
-      "total_picks": 15,
-      "empty_sectors": []
+      "total_picks": 13,
+      "empty_sectors": [
+        "ic_design"
+      ]
     },
     "trade_date": "2026-12-24"
   },
