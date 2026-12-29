@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-29 01:40",
-  "last_updated_utc": "2026-12-28T17:40:23Z",
+  "last_updated": "2026-12-29 23:43",
+  "last_updated_utc": "2026-12-29T15:43:57Z",
   "update_date": "2026-12-29",
-  "trade_date": "2026-12-24",
+  "trade_date": "2026-12-28",
   "pool_size": 400,
   "sector_count": 8,
   "eval_universe_top_n": 20,
@@ -14,31 +14,29 @@
   "strategy_version": "plan_b_v1",
   "dual_track_metrics_enabled": true,
   "regime_info": {
-    "mode": "choppy",
-    "above_ma20": false,
-    "ma20": 38930.89,
-    "last_close": 38040.02,
-    "trend_dist_pct": -2.29,
-    "ann_vol_10d_pct": 45.88,
-    "momentum_weight": 0.15,
-    "reversion_weight": 0.85,
-    "confidence_scale": 0.88,
-    "top_quantile": 0.85,
-    "reason": "TAIEX 跌破 20MA (-2.29%) 且高波動 (45.9%) → 防禦降權＋均值回歸",
+    "mode": "trend",
+    "above_ma20": true,
+    "ma20": 38741.75,
+    "last_close": 38774.44,
+    "trend_dist_pct": 0.08,
+    "ann_vol_10d_pct": 38.48,
+    "momentum_weight": 1.0,
+    "reversion_weight": 0.0,
+    "confidence_scale": 1.0,
+    "top_quantile": 0.8,
+    "reason": "TAIEX 站上 20MA (+0.08%) 且短期波動無急升 (38.5%) → 趨勢動能模式",
     "source": "live_taiex",
     "pick_summary": {
-      "regime_mode": "choppy",
-      "top_quantile": 0.85,
-      "q_cutoff": 6.79,
+      "regime_mode": "trend",
+      "top_quantile": 0.8,
+      "q_cutoff": 6.98,
       "min_rating": 7.0,
-      "pool_mean": 5.66,
-      "pool_std": 1.12,
-      "total_picks": 13,
-      "empty_sectors": [
-        "ic_design"
-      ]
+      "pool_mean": 5.81,
+      "pool_std": 1.37,
+      "total_picks": 16,
+      "empty_sectors": []
     },
-    "trade_date": "2026-12-24"
+    "trade_date": "2026-12-28"
   },
   "data_source": "TWSE/TPEx 官方公開總表 + Plan B 連續因子與體制漏斗引擎",
   "next_update": "下一個工作日 15:07"
