@@ -5,6 +5,10 @@
       "name": "台積電"
     },
     {
+      "symbol": "6488",
+      "name": "環球晶"
+    },
+    {
       "symbol": "3711",
       "name": "日月光投控"
     },
@@ -13,96 +17,72 @@
       "name": "聯電"
     },
     {
-      "symbol": "2449",
-      "name": "京元電子"
-    },
-    {
-      "symbol": "7769",
-      "name": "鴻勁"
-    },
-    {
-      "symbol": "6770",
-      "name": "力積電"
-    },
-    {
-      "symbol": "6257",
-      "name": "矽格"
-    },
-    {
-      "symbol": "6515",
-      "name": "穎崴"
-    },
-    {
-      "symbol": "2481",
-      "name": "強茂"
-    },
-    {
-      "symbol": "3532",
-      "name": "台勝科"
-    },
-    {
-      "symbol": "8028",
-      "name": "昇陽半導體"
-    },
-    {
-      "symbol": "2441",
-      "name": "超豐"
-    },
-    {
-      "symbol": "3016",
-      "name": "嘉晶"
-    },
-    {
-      "symbol": "3583",
-      "name": "辛耘"
-    },
-    {
-      "symbol": "4968",
-      "name": "立積"
-    },
-    {
-      "symbol": "3413",
-      "name": "京鼎"
-    },
-    {
-      "symbol": "2340",
-      "name": "台亞"
-    },
-    {
-      "symbol": "3131",
-      "name": "弘塑"
-    },
-    {
-      "symbol": "3264",
-      "name": "欣銓"
+      "symbol": "6182",
+      "name": "合晶"
     },
     {
       "symbol": "3374",
       "name": "精材"
     },
     {
-      "symbol": "3587",
-      "name": "閎康"
+      "symbol": "2449",
+      "name": "京元電子"
     },
     {
-      "symbol": "3680",
-      "name": "家登"
-    },
-    {
-      "symbol": "3707",
-      "name": "漢磊"
+      "symbol": "6770",
+      "name": "力積電"
     },
     {
       "symbol": "5347",
       "name": "世界"
     },
     {
-      "symbol": "6182",
-      "name": "合晶"
+      "symbol": "6515",
+      "name": "穎崴"
     },
     {
-      "symbol": "6488",
-      "name": "環球晶"
+      "symbol": "3680",
+      "name": "家登"
+    },
+    {
+      "symbol": "3016",
+      "name": "嘉晶"
+    },
+    {
+      "symbol": "6257",
+      "name": "矽格"
+    },
+    {
+      "symbol": "3264",
+      "name": "欣銓"
+    },
+    {
+      "symbol": "3532",
+      "name": "台勝科"
+    },
+    {
+      "symbol": "2481",
+      "name": "強茂"
+    },
+    {
+      "symbol": "3131",
+      "name": "弘塑"
+    },
+    {
+      "symbol": "3707",
+      "name": "漢磊"
+    },
+    {
+      "symbol": "3583",
+      "name": "辛耘"
+    },
+    {
+      "symbol": "3413",
+      "name": "京鼎"
+    },
+    {
+      "symbol": "3587",
+      "name": "閎康"
     }
   ],
   "ic_design": [
@@ -111,12 +91,20 @@
       "name": "聯發科"
     },
     {
-      "symbol": "3661",
-      "name": "世芯-KY"
+      "symbol": "3105",
+      "name": "穩懋"
     },
     {
       "symbol": "3443",
       "name": "創意"
+    },
+    {
+      "symbol": "3661",
+      "name": "世芯-KY"
+    },
+    {
+      "symbol": "3529",
+      "name": "力旺"
     },
     {
       "symbol": "2379",
@@ -127,20 +115,16 @@
       "name": "大立光"
     },
     {
+      "symbol": "5274",
+      "name": "信驊"
+    },
+    {
       "symbol": "6526",
       "name": "達發"
     },
     {
       "symbol": "4919",
       "name": "新唐"
-    },
-    {
-      "symbol": "3035",
-      "name": "智原"
-    },
-    {
-      "symbol": "6531",
-      "name": "愛普*"
     },
     {
       "symbol": "3034",
@@ -151,12 +135,20 @@
       "name": "晶心科"
     },
     {
-      "symbol": "6415",
-      "name": "矽力*-KY"
+      "symbol": "3035",
+      "name": "智原"
+    },
+    {
+      "symbol": "3227",
+      "name": "原相"
     },
     {
       "symbol": "2458",
       "name": "義隆"
+    },
+    {
+      "symbol": "6415",
+      "name": "矽力*-KY"
     },
     {
       "symbol": "2388",
@@ -171,6 +163,10 @@
       "name": "矽創"
     },
     {
+      "symbol": "6104",
+      "name": "創惟"
+    },
+    {
       "symbol": "6202",
       "name": "盛群"
     },
@@ -179,27 +175,15 @@
       "name": "敦泰"
     },
     {
-      "symbol": "3105",
-      "name": "穩懋"
-    },
-    {
-      "symbol": "3227",
-      "name": "原相"
-    },
-    {
-      "symbol": "3529",
-      "name": "力旺"
-    },
-    {
-      "symbol": "6104",
-      "name": "創惟"
-    },
-    {
       "symbol": "6237",
       "name": "驊訊"
     }
   ],
   "memory_storage": [
+    {
+      "symbol": "3189",
+      "name": "景碩"
+    },
     {
       "symbol": "3037",
       "name": "欣興"
@@ -209,8 +193,8 @@
       "name": "南亞科"
     },
     {
-      "symbol": "3189",
-      "name": "景碩"
+      "symbol": "8299",
+      "name": "群聯"
     },
     {
       "symbol": "8046",
@@ -221,6 +205,10 @@
       "name": "華邦電"
     },
     {
+      "symbol": "3260",
+      "name": "威剛"
+    },
+    {
       "symbol": "2451",
       "name": "創見"
     },
@@ -229,12 +217,16 @@
       "name": "旺宏"
     },
     {
-      "symbol": "6239",
-      "name": "力成"
-    },
-    {
       "symbol": "3006",
       "name": "晶豪科"
+    },
+    {
+      "symbol": "5289",
+      "name": "宜鼎"
+    },
+    {
+      "symbol": "6239",
+      "name": "力成"
     },
     {
       "symbol": "6271",
@@ -245,6 +237,10 @@
       "name": "南茂"
     },
     {
+      "symbol": "5351",
+      "name": "鈺創"
+    },
+    {
       "symbol": "8112",
       "name": "至上"
     },
@@ -253,28 +249,12 @@
       "name": "十銓"
     },
     {
-      "symbol": "2363",
-      "name": "矽統"
-    },
-    {
       "symbol": "3088",
       "name": "艾訊"
     },
     {
-      "symbol": "3260",
-      "name": "威剛"
-    },
-    {
-      "symbol": "5289",
-      "name": "宜鼎"
-    },
-    {
-      "symbol": "5351",
-      "name": "鈺創"
-    },
-    {
-      "symbol": "8299",
-      "name": "群聯"
+      "symbol": "2363",
+      "name": "矽統"
     }
   ],
   "ai_server_thermal": [
@@ -283,384 +263,308 @@
       "name": "盟立"
     },
     {
+      "symbol": "6213",
+      "name": "聯茂"
+    },
+    {
       "symbol": "2383",
       "name": "台光電"
-    },
-    {
-      "symbol": "3017",
-      "name": "奇鋐"
-    },
-    {
-      "symbol": "3653",
-      "name": "健策"
     },
     {
       "symbol": "7765",
       "name": "中華資安"
     },
     {
-      "symbol": "6213",
-      "name": "聯茂"
-    },
-    {
-      "symbol": "3036",
-      "name": "文曄"
-    },
-    {
-      "symbol": "2359",
-      "name": "所羅門"
-    },
-    {
-      "symbol": "2327",
-      "name": "國巨*"
-    },
-    {
       "symbol": "2313",
       "name": "華通"
     },
     {
-      "symbol": "3702",
-      "name": "大聯大"
-    },
-    {
-      "symbol": "2368",
-      "name": "金像電"
-    },
-    {
-      "symbol": "6669",
-      "name": "緯穎"
-    },
-    {
-      "symbol": "2382",
-      "name": "廣達"
-    },
-    {
-      "symbol": "2059",
-      "name": "川湖"
-    },
-    {
-      "symbol": "2301",
-      "name": "光寶科"
-    },
-    {
-      "symbol": "2376",
-      "name": "技嘉"
+      "symbol": "3017",
+      "name": "奇鋐"
     },
     {
       "symbol": "4958",
       "name": "臻鼎-KY"
     },
     {
+      "symbol": "3653",
+      "name": "健策"
+    },
+    {
+      "symbol": "2327",
+      "name": "國巨*"
+    },
+    {
       "symbol": "2317",
       "name": "鴻海"
     },
     {
-      "symbol": "2395",
-      "name": "研華"
+      "symbol": "2368",
+      "name": "金像電"
     },
     {
-      "symbol": "3231",
-      "name": "緯創"
+      "symbol": "2301",
+      "name": "光寶科"
     },
     {
-      "symbol": "3715",
-      "name": "定穎投控"
-    },
-    {
-      "symbol": "3665",
-      "name": "貿聯-KY"
-    },
-    {
-      "symbol": "2316",
-      "name": "楠梓電"
-    },
-    {
-      "symbol": "2492",
-      "name": "華新科"
-    },
-    {
-      "symbol": "6805",
-      "name": "富世達"
-    },
-    {
-      "symbol": "4916",
-      "name": "事欣科"
+      "symbol": "6669",
+      "name": "緯穎"
     },
     {
       "symbol": "3026",
       "name": "禾伸堂"
     },
     {
-      "symbol": "3533",
-      "name": "嘉澤"
+      "symbol": "3324",
+      "name": "雙鴻"
     },
     {
-      "symbol": "3044",
-      "name": "健鼎"
+      "symbol": "2395",
+      "name": "研華"
     },
     {
-      "symbol": "2404",
-      "name": "漢唐"
+      "symbol": "3665",
+      "name": "貿聯-KY"
+    },
+    {
+      "symbol": "3036",
+      "name": "文曄"
+    },
+    {
+      "symbol": "2492",
+      "name": "華新科"
+    },
+    {
+      "symbol": "3231",
+      "name": "緯創"
+    },
+    {
+      "symbol": "2382",
+      "name": "廣達"
+    },
+    {
+      "symbol": "2359",
+      "name": "所羅門"
     },
     {
       "symbol": "4938",
       "name": "和碩"
     },
     {
-      "symbol": "2357",
-      "name": "華碩"
+      "symbol": "2471",
+      "name": "資通"
     },
     {
-      "symbol": "2377",
-      "name": "微星"
+      "symbol": "3715",
+      "name": "定穎投控"
     },
     {
-      "symbol": "2360",
-      "name": "致茂"
-    },
-    {
-      "symbol": "3029",
-      "name": "零壹"
+      "symbol": "2376",
+      "name": "技嘉"
     },
     {
       "symbol": "3023",
       "name": "信邦"
     },
     {
-      "symbol": "2355",
-      "name": "敬鵬"
+      "symbol": "3702",
+      "name": "大聯大"
     },
     {
-      "symbol": "6139",
-      "name": "亞翔"
+      "symbol": "2357",
+      "name": "華碩"
     },
     {
-      "symbol": "3706",
-      "name": "神達"
+      "symbol": "3044",
+      "name": "健鼎"
     },
     {
-      "symbol": "2468",
-      "name": "華經"
-    },
-    {
-      "symbol": "6672",
-      "name": "騰輝電子-KY"
-    },
-    {
-      "symbol": "6166",
-      "name": "凌華"
-    },
-    {
-      "symbol": "2471",
-      "name": "資通"
-    },
-    {
-      "symbol": "5434",
-      "name": "崇越"
-    },
-    {
-      "symbol": "2347",
-      "name": "聯強"
-    },
-    {
-      "symbol": "2474",
-      "name": "可成"
-    },
-    {
-      "symbol": "3005",
-      "name": "神基"
-    },
-    {
-      "symbol": "6108",
-      "name": "競國"
-    },
-    {
-      "symbol": "6214",
-      "name": "精誠"
+      "symbol": "2316",
+      "name": "楠梓電"
     },
     {
       "symbol": "8021",
       "name": "尖點"
     },
     {
-      "symbol": "4915",
-      "name": "致伸"
-    },
-    {
-      "symbol": "2356",
-      "name": "英業達"
-    },
-    {
-      "symbol": "2385",
-      "name": "群光"
-    },
-    {
-      "symbol": "2365",
-      "name": "昆盈"
-    },
-    {
-      "symbol": "6215",
-      "name": "和椿"
-    },
-    {
-      "symbol": "3605",
-      "name": "宏致"
-    },
-    {
-      "symbol": "8039",
-      "name": "台虹"
-    },
-    {
-      "symbol": "7823",
-      "name": "奧義賽博-KY創"
-    },
-    {
-      "symbol": "6196",
-      "name": "帆宣"
-    },
-    {
-      "symbol": "3022",
-      "name": "威強電"
-    },
-    {
-      "symbol": "2367",
-      "name": "燿華"
-    },
-    {
-      "symbol": "3090",
-      "name": "日電貿"
+      "symbol": "3029",
+      "name": "零壹"
     },
     {
       "symbol": "2353",
       "name": "宏碁"
     },
     {
-      "symbol": "2324",
-      "name": "仁寶"
+      "symbol": "6672",
+      "name": "騰輝電子-KY"
     },
     {
-      "symbol": "8070",
-      "name": "長華*"
+      "symbol": "2377",
+      "name": "微星"
     },
     {
-      "symbol": "2465",
-      "name": "麗臺"
+      "symbol": "2468",
+      "name": "華經"
     },
     {
-      "symbol": "3042",
-      "name": "晶技"
+      "symbol": "6166",
+      "name": "凌華"
     },
     {
-      "symbol": "6183",
-      "name": "關貿"
+      "symbol": "2347",
+      "name": "聯強"
+    },
+    {
+      "symbol": "5434",
+      "name": "崇越"
+    },
+    {
+      "symbol": "2355",
+      "name": "敬鵬"
+    },
+    {
+      "symbol": "2474",
+      "name": "可成"
+    },
+    {
+      "symbol": "4916",
+      "name": "事欣科"
+    },
+    {
+      "symbol": "3022",
+      "name": "威強電"
+    },
+    {
+      "symbol": "3533",
+      "name": "嘉澤"
+    },
+    {
+      "symbol": "3005",
+      "name": "神基"
+    },
+    {
+      "symbol": "3706",
+      "name": "神達"
     },
     {
       "symbol": "6902",
       "name": "GOGOLOOK"
     },
     {
-      "symbol": "2352",
-      "name": "佳世達"
+      "symbol": "2324",
+      "name": "仁寶"
     },
     {
-      "symbol": "6206",
-      "name": "飛捷"
+      "symbol": "8039",
+      "name": "台虹"
     },
     {
-      "symbol": "2328",
-      "name": "廣宇"
-    },
-    {
-      "symbol": "5469",
-      "name": "瀚宇博"
-    },
-    {
-      "symbol": "6191",
-      "name": "精成科"
-    },
-    {
-      "symbol": "3305",
-      "name": "昇貿"
-    },
-    {
-      "symbol": "2453",
-      "name": "凌群"
-    },
-    {
-      "symbol": "6834",
-      "name": "天二科技"
-    },
-    {
-      "symbol": "6112",
-      "name": "邁達特"
-    },
-    {
-      "symbol": "6614",
-      "name": "資拓宏宇"
-    },
-    {
-      "symbol": "2397",
-      "name": "友通"
-    },
-    {
-      "symbol": "6269",
-      "name": "台郡"
-    },
-    {
-      "symbol": "3701",
-      "name": "大眾控"
+      "symbol": "2385",
+      "name": "群光"
     },
     {
       "symbol": "2312",
       "name": "金寶"
     },
     {
-      "symbol": "2413",
-      "name": "環科"
+      "symbol": "4915",
+      "name": "致伸"
     },
     {
-      "symbol": "2484",
-      "name": "希華"
+      "symbol": "2367",
+      "name": "燿華"
+    },
+    {
+      "symbol": "2356",
+      "name": "英業達"
+    },
+    {
+      "symbol": "3605",
+      "name": "宏致"
+    },
+    {
+      "symbol": "6215",
+      "name": "和椿"
+    },
+    {
+      "symbol": "3090",
+      "name": "日電貿"
+    },
+    {
+      "symbol": "6191",
+      "name": "精成科"
+    },
+    {
+      "symbol": "6183",
+      "name": "關貿"
+    },
+    {
+      "symbol": "2465",
+      "name": "麗臺"
+    },
+    {
+      "symbol": "3305",
+      "name": "昇貿"
+    },
+    {
+      "symbol": "6108",
+      "name": "競國"
+    },
+    {
+      "symbol": "6834",
+      "name": "天二科技"
+    },
+    {
+      "symbol": "6614",
+      "name": "資拓宏宇"
+    },
+    {
+      "symbol": "2352",
+      "name": "佳世達"
+    },
+    {
+      "symbol": "8070",
+      "name": "長華*"
+    },
+    {
+      "symbol": "5469",
+      "name": "瀚宇博"
+    },
+    {
+      "symbol": "3701",
+      "name": "大眾控"
+    },
+    {
+      "symbol": "2365",
+      "name": "昆盈"
+    },
+    {
+      "symbol": "6112",
+      "name": "邁達特"
     },
     {
       "symbol": "4927",
       "name": "泰鼎-KY"
     },
     {
-      "symbol": "6282",
-      "name": "康舒"
+      "symbol": "2328",
+      "name": "廣宇"
     },
     {
-      "symbol": "5203",
-      "name": "訊連"
+      "symbol": "2484",
+      "name": "希華"
+    },
+    {
+      "symbol": "6282",
+      "name": "康舒"
     },
     {
       "symbol": "2354",
       "name": "鴻準"
     },
     {
-      "symbol": "5258",
-      "name": "虹堡"
-    },
-    {
       "symbol": "2421",
       "name": "建準"
-    },
-    {
-      "symbol": "3209",
-      "name": "全科"
-    },
-    {
-      "symbol": "3048",
-      "name": "益登"
-    },
-    {
-      "symbol": "2305",
-      "name": "全友"
-    },
-    {
-      "symbol": "4989",
-      "name": "榮科"
     },
     {
       "symbol": "2405",
@@ -671,202 +575,194 @@
       "name": "映泰"
     },
     {
-      "symbol": "3324",
-      "name": "雙鴻"
-    },
-    {
       "symbol": "6230",
-      "name": "超眾"
+      "name": "尼得科超眾"
     }
   ],
   "cpo_networking": [
     {
-      "symbol": "5388",
-      "name": "中磊"
-    },
-    {
       "symbol": "2345",
       "name": "智邦"
+    },
+    {
+      "symbol": "4979",
+      "name": "華星光"
     },
     {
       "symbol": "6285",
       "name": "啟碁"
     },
     {
+      "symbol": "3081",
+      "name": "聯亞"
+    },
+    {
+      "symbol": "5388",
+      "name": "中磊"
+    },
+    {
       "symbol": "6416",
       "name": "瑞祺電通"
-    },
-    {
-      "symbol": "2374",
-      "name": "佳能"
-    },
-    {
-      "symbol": "3406",
-      "name": "玉晶光"
-    },
-    {
-      "symbol": "3596",
-      "name": "智易"
-    },
-    {
-      "symbol": "2412",
-      "name": "中華電"
-    },
-    {
-      "symbol": "4904",
-      "name": "遠傳"
-    },
-    {
-      "symbol": "2455",
-      "name": "全新"
     },
     {
       "symbol": "6442",
       "name": "光聖"
     },
     {
-      "symbol": "3481",
-      "name": "群創"
+      "symbol": "2374",
+      "name": "佳能"
+    },
+    {
+      "symbol": "2455",
+      "name": "全新"
+    },
+    {
+      "symbol": "2412",
+      "name": "中華電"
+    },
+    {
+      "symbol": "3596",
+      "name": "智易"
+    },
+    {
+      "symbol": "3406",
+      "name": "玉晶光"
+    },
+    {
+      "symbol": "3363",
+      "name": "上詮"
     },
     {
       "symbol": "3704",
       "name": "合勤控"
     },
     {
-      "symbol": "2466",
-      "name": "冠西電"
+      "symbol": "3163",
+      "name": "波若威"
     },
     {
-      "symbol": "3045",
-      "name": "台灣大"
+      "symbol": "3481",
+      "name": "群創"
+    },
+    {
+      "symbol": "4904",
+      "name": "遠傳"
     },
     {
       "symbol": "2409",
       "name": "友達"
     },
     {
+      "symbol": "3045",
+      "name": "台灣大"
+    },
+    {
       "symbol": "6278",
       "name": "台表科"
     },
     {
-      "symbol": "3019",
-      "name": "亞光"
+      "symbol": "4991",
+      "name": "環宇-KY"
+    },
+    {
+      "symbol": "2466",
+      "name": "冠西電"
     },
     {
       "symbol": "3450",
       "name": "聯鈞"
     },
     {
-      "symbol": "4906",
-      "name": "正文"
-    },
-    {
-      "symbol": "6426",
-      "name": "統新"
-    },
-    {
-      "symbol": "3149",
-      "name": "正達"
-    },
-    {
-      "symbol": "2485",
-      "name": "兆赫"
-    },
-    {
       "symbol": "4977",
       "name": "眾達-KY"
     },
     {
-      "symbol": "3380",
-      "name": "明泰"
+      "symbol": "3558",
+      "name": "神準"
     },
     {
-      "symbol": "6706",
-      "name": "惠特"
+      "symbol": "3234",
+      "name": "光環"
     },
     {
-      "symbol": "2426",
-      "name": "鼎元"
-    },
-    {
-      "symbol": "2486",
-      "name": "一詮"
-    },
-    {
-      "symbol": "3051",
-      "name": "力特"
-    },
-    {
-      "symbol": "6176",
-      "name": "瑞儀"
-    },
-    {
-      "symbol": "6116",
-      "name": "彩晶"
-    },
-    {
-      "symbol": "2332",
-      "name": "友訊"
-    },
-    {
-      "symbol": "6456",
-      "name": "GIS-KY"
-    },
-    {
-      "symbol": "6209",
-      "name": "今國光"
-    },
-    {
-      "symbol": "2393",
-      "name": "億光"
-    },
-    {
-      "symbol": "3673",
-      "name": "TPK-KY"
+      "symbol": "4908",
+      "name": "前鼎"
     },
     {
       "symbol": "3311",
       "name": "閎暉"
     },
     {
-      "symbol": "2498",
-      "name": "宏達電"
+      "symbol": "3019",
+      "name": "亞光"
+    },
+    {
+      "symbol": "6176",
+      "name": "瑞儀"
+    },
+    {
+      "symbol": "2426",
+      "name": "鼎元"
+    },
+    {
+      "symbol": "2393",
+      "name": "億光"
+    },
+    {
+      "symbol": "2485",
+      "name": "兆赫"
+    },
+    {
+      "symbol": "3051",
+      "name": "力特"
+    },
+    {
+      "symbol": "4906",
+      "name": "正文"
+    },
+    {
+      "symbol": "3149",
+      "name": "正達"
+    },
+    {
+      "symbol": "3673",
+      "name": "TPK-KY"
+    },
+    {
+      "symbol": "6116",
+      "name": "彩晶"
+    },
+    {
+      "symbol": "6456",
+      "name": "GIS-KY"
+    },
+    {
+      "symbol": "2332",
+      "name": "友訊"
     },
     {
       "symbol": "2489",
       "name": "瑞軒"
     },
     {
-      "symbol": "2419",
-      "name": "仲琦"
+      "symbol": "6209",
+      "name": "今國光"
     },
     {
-      "symbol": "2323",
-      "name": "中環"
-    },
-    {
-      "symbol": "6152",
-      "name": "百一"
-    },
-    {
-      "symbol": "3059",
-      "name": "華晶科"
-    },
-    {
-      "symbol": "4960",
-      "name": "誠美材"
+      "symbol": "3380",
+      "name": "明泰"
     },
     {
       "symbol": "3576",
       "name": "聯合再生"
     },
     {
-      "symbol": "2349",
-      "name": "錸德"
+      "symbol": "6152",
+      "name": "百一"
     },
     {
-      "symbol": "6142",
-      "name": "友勁"
+      "symbol": "2323",
+      "name": "中環"
     }
   ],
   "finance_shipping": [
@@ -875,44 +771,32 @@
       "name": "中信金"
     },
     {
-      "symbol": "2881",
-      "name": "富邦金"
-    },
-    {
-      "symbol": "2882",
-      "name": "國泰金"
-    },
-    {
       "symbol": "2886",
       "name": "兆豐金"
-    },
-    {
-      "symbol": "2887",
-      "name": "台新新光金"
     },
     {
       "symbol": "2880",
       "name": "華南金"
     },
     {
-      "symbol": "2618",
-      "name": "長榮航"
-    },
-    {
       "symbol": "2603",
       "name": "長榮"
     },
     {
-      "symbol": "2634",
-      "name": "漢翔"
+      "symbol": "2881",
+      "name": "富邦金"
+    },
+    {
+      "symbol": "2887",
+      "name": "台新新光金"
+    },
+    {
+      "symbol": "2882",
+      "name": "國泰金"
     },
     {
       "symbol": "2890",
       "name": "永豐金"
-    },
-    {
-      "symbol": "2884",
-      "name": "玉山金"
     },
     {
       "symbol": "2883",
@@ -923,40 +807,48 @@
       "name": "元大金"
     },
     {
+      "symbol": "2618",
+      "name": "長榮航"
+    },
+    {
       "symbol": "2609",
       "name": "陽明"
+    },
+    {
+      "symbol": "2884",
+      "name": "玉山金"
     },
     {
       "symbol": "2892",
       "name": "第一金"
     },
     {
-      "symbol": "2851",
-      "name": "中再保"
-    },
-    {
-      "symbol": "2610",
-      "name": "華航"
-    },
-    {
-      "symbol": "2645",
-      "name": "長榮航太"
-    },
-    {
       "symbol": "2615",
       "name": "萬海"
-    },
-    {
-      "symbol": "2801",
-      "name": "彰銀"
     },
     {
       "symbol": "6753",
       "name": "龍德造船"
     },
     {
-      "symbol": "2845",
-      "name": "遠東銀"
+      "symbol": "2634",
+      "name": "漢翔"
+    },
+    {
+      "symbol": "2801",
+      "name": "彰銀"
+    },
+    {
+      "symbol": "2610",
+      "name": "華航"
+    },
+    {
+      "symbol": "2851",
+      "name": "中再保"
+    },
+    {
+      "symbol": "5880",
+      "name": "合庫金"
     },
     {
       "symbol": "2834",
@@ -967,64 +859,40 @@
       "name": "上海商銀"
     },
     {
-      "symbol": "5880",
-      "name": "合庫金"
+      "symbol": "2845",
+      "name": "遠東銀"
     },
     {
       "symbol": "2606",
       "name": "裕民"
     },
     {
-      "symbol": "2850",
-      "name": "新產"
-    },
-    {
       "symbol": "2637",
       "name": "慧洋-KY"
-    },
-    {
-      "symbol": "2633",
-      "name": "台灣高鐵"
-    },
-    {
-      "symbol": "2605",
-      "name": "新興"
     },
     {
       "symbol": "2812",
       "name": "台中銀"
     },
     {
-      "symbol": "2607",
-      "name": "榮運"
+      "symbol": "2605",
+      "name": "新興"
     },
     {
-      "symbol": "2208",
-      "name": "台船"
+      "symbol": "2633",
+      "name": "台灣高鐵"
     },
     {
       "symbol": "2646",
       "name": "星宇航空"
     },
     {
-      "symbol": "6005",
-      "name": "群益證"
-    },
-    {
-      "symbol": "2897",
-      "name": "王道銀行"
-    },
-    {
       "symbol": "2889",
       "name": "國票金"
     },
     {
-      "symbol": "2849",
-      "name": "安泰銀"
-    },
-    {
-      "symbol": "2838",
-      "name": "聯邦銀"
+      "symbol": "2897",
+      "name": "王道銀行"
     },
     {
       "symbol": "2888",
@@ -1033,20 +901,20 @@
   ],
   "etf": [
     {
-      "symbol": "0050",
-      "name": "元大台灣50"
-    },
-    {
       "symbol": "00631L",
       "name": "元大台灣50正2"
     },
     {
-      "symbol": "00406A",
-      "name": "主動中信台灣收益"
+      "symbol": "0050",
+      "name": "元大台灣50"
     },
     {
       "symbol": "00632R",
       "name": "元大台灣50反1"
+    },
+    {
+      "symbol": "00406A",
+      "name": "主動中信台灣收益"
     },
     {
       "symbol": "00981A",
@@ -1057,68 +925,76 @@
       "name": "群益臺灣加權正2"
     },
     {
-      "symbol": "0056",
-      "name": "元大高股息"
-    },
-    {
       "symbol": "00919",
       "name": "群益台灣精選高息"
-    },
-    {
-      "symbol": "00878",
-      "name": "國泰永續高股息"
     },
     {
       "symbol": "009816",
       "name": "凱基台灣TOP50"
     },
     {
-      "symbol": "006208",
-      "name": "富邦台50"
+      "symbol": "0056",
+      "name": "元大高股息"
     },
     {
-      "symbol": "00929",
-      "name": "復華台灣科技優息"
-    },
-    {
-      "symbol": "00403A",
-      "name": "主動統一升級50"
-    },
-    {
-      "symbol": "0052",
-      "name": "富邦科技"
-    },
-    {
-      "symbol": "00918",
-      "name": "大華優利高填息30"
-    },
-    {
-      "symbol": "00927",
-      "name": "群益半導體收益"
-    },
-    {
-      "symbol": "00992A",
-      "name": "主動群益科技創新"
+      "symbol": "00878",
+      "name": "國泰永續高股息"
     },
     {
       "symbol": "00991A",
       "name": "主動復華未來50"
     },
     {
+      "symbol": "0052",
+      "name": "富邦科技"
+    },
+    {
+      "symbol": "00764B",
+      "name": "群益25年美債"
+    },
+    {
+      "symbol": "00992A",
+      "name": "主動群益科技創新"
+    },
+    {
+      "symbol": "006208",
+      "name": "富邦台50"
+    },
+    {
+      "symbol": "00403A",
+      "name": "主動統一升級50"
+    },
+    {
+      "symbol": "00929",
+      "name": "復華台灣科技優息"
+    },
+    {
+      "symbol": "00918",
+      "name": "大華優利高填息30"
+    },
+    {
+      "symbol": "00937B",
+      "name": "群益ESG投等債20+"
+    },
+    {
+      "symbol": "00927",
+      "name": "群益半導體收益"
+    },
+    {
       "symbol": "00881",
       "name": "國泰台灣科技龍頭"
     },
     {
-      "symbol": "00662",
-      "name": "富邦NASDAQ"
+      "symbol": "009828",
+      "name": "中信台日韓PCB"
     },
     {
-      "symbol": "00891",
-      "name": "中信關鍵半導體"
+      "symbol": "00418A",
+      "name": "主動復華台灣新星"
     },
     {
-      "symbol": "00713",
-      "name": "元大台灣高息低波"
+      "symbol": "00982A",
+      "name": "主動群益台灣強棒"
     },
     {
       "symbol": "00953B",
@@ -1129,64 +1005,52 @@
       "name": "主動國泰動能高息"
     },
     {
-      "symbol": "00982A",
-      "name": "主動群益台灣強棒"
+      "symbol": "00713",
+      "name": "元大台灣高息低波"
     },
     {
       "symbol": "00988A",
       "name": "主動統一全球創新"
     },
     {
-      "symbol": "009828",
-      "name": "中信台日韓PCB"
-    },
-    {
-      "symbol": "00990A",
-      "name": "主動元大AI新經濟"
+      "symbol": "00940",
+      "name": "元大台灣價值高息"
     },
     {
       "symbol": "00405A",
       "name": "主動富邦台灣龍耀"
     },
     {
-      "symbol": "00922",
-      "name": "國泰台灣領袖50"
-    },
-    {
-      "symbol": "00712",
-      "name": "復華富時不動產"
-    },
-    {
       "symbol": "00676R",
       "name": "富邦臺灣加權反1"
     },
     {
-      "symbol": "00692",
-      "name": "富邦公司治理"
+      "symbol": "00984D",
+      "name": "主動聯博全球非投"
     },
     {
       "symbol": "00407A",
       "name": "主動凱基台灣"
     },
     {
-      "symbol": "00418A",
-      "name": "主動復華台灣新星"
+      "symbol": "00415A",
+      "name": "主動群益核心50"
+    },
+    {
+      "symbol": "00922",
+      "name": "國泰台灣領袖50"
+    },
+    {
+      "symbol": "00692",
+      "name": "富邦公司治理"
     },
     {
       "symbol": "00664R",
       "name": "國泰臺灣加權反1"
     },
     {
-      "symbol": "00940",
-      "name": "元大台灣價值高息"
-    },
-    {
       "symbol": "00915",
       "name": "凱基優選高股息30"
-    },
-    {
-      "symbol": "00850",
-      "name": "元大臺灣ESG永續"
     },
     {
       "symbol": "00939",
@@ -1195,6 +1059,10 @@
     {
       "symbol": "00900",
       "name": "富邦特選高股息30"
+    },
+    {
+      "symbol": "00850",
+      "name": "元大臺灣ESG永續"
     },
     {
       "symbol": "00686R",
@@ -1215,392 +1083,524 @@
   ],
   "green_energy_power": [
     {
-      "symbol": "2308",
-      "name": "台達電"
-    },
-    {
       "symbol": "1303",
       "name": "南亞"
+    },
+    {
+      "symbol": "2308",
+      "name": "台達電"
     },
     {
       "symbol": "2049",
       "name": "上銀"
     },
     {
-      "symbol": "6446",
-      "name": "藥華藥"
+      "symbol": "6245",
+      "name": "立端"
     },
     {
       "symbol": "1802",
       "name": "台玻"
     },
     {
-      "symbol": "4540",
-      "name": "全球傳動"
-    },
-    {
-      "symbol": "8996",
-      "name": "高力"
+      "symbol": "5483",
+      "name": "中美晶"
     },
     {
       "symbol": "4576",
       "name": "大銀微系統"
     },
     {
-      "symbol": "1795",
-      "name": "美時"
+      "symbol": "6274",
+      "name": "台燿"
     },
     {
-      "symbol": "7750",
-      "name": "新代"
-    },
-    {
-      "symbol": "3167",
-      "name": "大量"
-    },
-    {
-      "symbol": "1597",
-      "name": "直得"
-    },
-    {
-      "symbol": "6505",
-      "name": "台塑化"
-    },
-    {
-      "symbol": "1402",
-      "name": "遠東新"
-    },
-    {
-      "symbol": "2548",
-      "name": "華固"
-    },
-    {
-      "symbol": "2105",
-      "name": "正新"
-    },
-    {
-      "symbol": "6919",
-      "name": "康霈*"
-    },
-    {
-      "symbol": "6472",
-      "name": "保瑞"
-    },
-    {
-      "symbol": "8926",
-      "name": "台汽電"
-    },
-    {
-      "symbol": "1560",
-      "name": "中砂"
-    },
-    {
-      "symbol": "8033",
-      "name": "雷虎"
+      "symbol": "4540",
+      "name": "全球傳動"
     },
     {
       "symbol": "1519",
       "name": "華城"
     },
     {
-      "symbol": "1216",
-      "name": "統一"
+      "symbol": "6446",
+      "name": "藥華藥"
     },
     {
-      "symbol": "2254",
-      "name": "巨鎧精密-創"
+      "symbol": "6223",
+      "name": "旺矽"
     },
     {
-      "symbol": "1301",
-      "name": "台塑"
+      "symbol": "8996",
+      "name": "高力"
+    },
+    {
+      "symbol": "8358",
+      "name": "金居"
+    },
+    {
+      "symbol": "8099",
+      "name": "大世科"
+    },
+    {
+      "symbol": "7750",
+      "name": "新代"
+    },
+    {
+      "symbol": "5490",
+      "name": "同亨"
+    },
+    {
+      "symbol": "6811",
+      "name": "宏碁資訊"
+    },
+    {
+      "symbol": "6263",
+      "name": "普萊德"
+    },
+    {
+      "symbol": "1815",
+      "name": "富喬"
+    },
+    {
+      "symbol": "6690",
+      "name": "安碁資訊"
+    },
+    {
+      "symbol": "3167",
+      "name": "大量"
+    },
+    {
+      "symbol": "6199",
+      "name": "天品"
+    },
+    {
+      "symbol": "3147",
+      "name": "大綜"
+    },
+    {
+      "symbol": "8050",
+      "name": "廣積"
     },
     {
       "symbol": "1326",
       "name": "台化"
     },
     {
-      "symbol": "4763",
-      "name": "材料*-KY"
-    },
-    {
-      "symbol": "2912",
-      "name": "統一超"
-    },
-    {
-      "symbol": "1101",
-      "name": "台泥"
-    },
-    {
-      "symbol": "4526",
-      "name": "東台"
-    },
-    {
-      "symbol": "6890",
-      "name": "來億-KY"
-    },
-    {
-      "symbol": "2027",
-      "name": "大成鋼"
-    },
-    {
-      "symbol": "2542",
-      "name": "興富發"
-    },
-    {
-      "symbol": "6949",
-      "name": "沛爾*-創"
-    },
-    {
-      "symbol": "5871",
-      "name": "中租-KY"
-    },
-    {
-      "symbol": "9933",
-      "name": "中鼎"
-    },
-    {
-      "symbol": "8374",
-      "name": "羅昇"
-    },
-    {
-      "symbol": "2211",
-      "name": "長榮鋼"
-    },
-    {
       "symbol": "1536",
       "name": "和大"
     },
     {
-      "symbol": "2002",
-      "name": "中鋼"
+      "symbol": "4931",
+      "name": "新盛力"
     },
     {
-      "symbol": "2006",
-      "name": "東和鋼鐵"
+      "symbol": "6505",
+      "name": "台塑化"
     },
     {
-      "symbol": "1605",
-      "name": "華新"
+      "symbol": "8069",
+      "name": "元太"
     },
     {
-      "symbol": "1229",
-      "name": "聯華"
+      "symbol": "1597",
+      "name": "直得"
     },
     {
-      "symbol": "4590",
-      "name": "富田-創"
+      "symbol": "6907",
+      "name": "雅特力-KY"
     },
     {
-      "symbol": "9939",
-      "name": "宏全"
+      "symbol": "7714",
+      "name": "創泓科技"
     },
     {
-      "symbol": "1504",
-      "name": "東元"
+      "symbol": "1301",
+      "name": "台塑"
     },
     {
-      "symbol": "9904",
-      "name": "寶成"
+      "symbol": "4953",
+      "name": "緯致"
     },
     {
-      "symbol": "2233",
-      "name": "宇隆"
+      "symbol": "1795",
+      "name": "美時"
     },
     {
-      "symbol": "4566",
-      "name": "時碩工業"
+      "symbol": "6146",
+      "name": "耕興"
     },
     {
-      "symbol": "9958",
-      "name": "世紀鋼"
+      "symbol": "6173",
+      "name": "信昌電"
     },
     {
-      "symbol": "1102",
-      "name": "亞泥"
-    },
-    {
-      "symbol": "2371",
-      "name": "大同"
+      "symbol": "6147",
+      "name": "頎邦"
     },
     {
       "symbol": "1513",
       "name": "中興電"
     },
     {
-      "symbol": "9945",
-      "name": "潤泰新"
+      "symbol": "3691",
+      "name": "碩禾"
     },
     {
-      "symbol": "2033",
-      "name": "佳大"
+      "symbol": "6231",
+      "name": "系微"
     },
     {
-      "symbol": "1319",
-      "name": "東陽"
+      "symbol": "6148",
+      "name": "驊宏資"
     },
     {
-      "symbol": "2903",
-      "name": "遠百"
+      "symbol": "1402",
+      "name": "遠東新"
+    },
+    {
+      "symbol": "6870",
+      "name": "騰雲*"
+    },
+    {
+      "symbol": "6221",
+      "name": "晉泰"
+    },
+    {
+      "symbol": "8234",
+      "name": "新漢"
+    },
+    {
+      "symbol": "5353",
+      "name": "台林"
+    },
+    {
+      "symbol": "3211",
+      "name": "順達"
+    },
+    {
+      "symbol": "4147",
+      "name": "中裕"
+    },
+    {
+      "symbol": "1216",
+      "name": "統一"
+    },
+    {
+      "symbol": "6140",
+      "name": "訊達"
+    },
+    {
+      "symbol": "6163",
+      "name": "華電網"
+    },
+    {
+      "symbol": "8926",
+      "name": "台汽電"
+    },
+    {
+      "symbol": "2254",
+      "name": "巨鎧精密-創"
+    },
+    {
+      "symbol": "8374",
+      "name": "羅昇"
+    },
+    {
+      "symbol": "2912",
+      "name": "統一超"
+    },
+    {
+      "symbol": "5475",
+      "name": "德宏"
+    },
+    {
+      "symbol": "8033",
+      "name": "雷虎"
     },
     {
       "symbol": "1503",
       "name": "士電"
     },
     {
-      "symbol": "9910",
-      "name": "豐泰"
+      "symbol": "6919",
+      "name": "康霈*"
     },
     {
-      "symbol": "2015",
-      "name": "豐興"
+      "symbol": "6548",
+      "name": "長科*"
+    },
+    {
+      "symbol": "7767",
+      "name": "仁大資訊"
+    },
+    {
+      "symbol": "6697",
+      "name": "東捷資訊"
+    },
+    {
+      "symbol": "6925",
+      "name": "意藍"
+    },
+    {
+      "symbol": "3441",
+      "name": "聯一光"
+    },
+    {
+      "symbol": "2105",
+      "name": "正新"
+    },
+    {
+      "symbol": "1605",
+      "name": "華新"
+    },
+    {
+      "symbol": "9939",
+      "name": "宏全"
+    },
+    {
+      "symbol": "5871",
+      "name": "中租-KY"
     },
     {
       "symbol": "8422",
       "name": "可寧衛*"
     },
     {
-      "symbol": "1717",
-      "name": "長興"
+      "symbol": "2027",
+      "name": "大成鋼"
     },
     {
-      "symbol": "2501",
-      "name": "國建"
+      "symbol": "3564",
+      "name": "其陽"
     },
     {
-      "symbol": "1722",
-      "name": "台肥"
+      "symbol": "8932",
+      "name": "智通*"
     },
     {
-      "symbol": "1409",
-      "name": "新纖"
+      "symbol": "6949",
+      "name": "沛爾*-創"
     },
     {
-      "symbol": "6550",
-      "name": "北極星藥業-KY"
+      "symbol": "2221",
+      "name": "大甲"
     },
     {
-      "symbol": "1709",
-      "name": "和益"
+      "symbol": "2548",
+      "name": "華固"
     },
     {
-      "symbol": "4106",
-      "name": "雃博"
+      "symbol": "1101",
+      "name": "台泥"
+    },
+    {
+      "symbol": "4739",
+      "name": "康普"
+    },
+    {
+      "symbol": "2033",
+      "name": "佳大"
+    },
+    {
+      "symbol": "6470",
+      "name": "宇智"
+    },
+    {
+      "symbol": "1102",
+      "name": "亞泥"
+    },
+    {
+      "symbol": "9933",
+      "name": "中鼎"
+    },
+    {
+      "symbol": "4903",
+      "name": "聯光通"
+    },
+    {
+      "symbol": "4526",
+      "name": "東台"
+    },
+    {
+      "symbol": "2371",
+      "name": "大同"
+    },
+    {
+      "symbol": "1504",
+      "name": "東元"
+    },
+    {
+      "symbol": "2002",
+      "name": "中鋼"
+    },
+    {
+      "symbol": "1785",
+      "name": "光洋科"
+    },
+    {
+      "symbol": "9910",
+      "name": "豐泰"
+    },
+    {
+      "symbol": "9945",
+      "name": "潤泰新"
+    },
+    {
+      "symbol": "3685",
+      "name": "元創精密"
+    },
+    {
+      "symbol": "1569",
+      "name": "濱川"
+    },
+    {
+      "symbol": "5904",
+      "name": "寶雅*"
     },
     {
       "symbol": "4562",
       "name": "穎漢"
     },
     {
-      "symbol": "1314",
-      "name": "中石化"
+      "symbol": "2542",
+      "name": "興富發"
     },
     {
-      "symbol": "1711",
-      "name": "永光"
+      "symbol": "8431",
+      "name": "匯鑽科"
     },
     {
-      "symbol": "2504",
-      "name": "國產"
+      "symbol": "1229",
+      "name": "聯華"
     },
     {
-      "symbol": "1325",
-      "name": "恆大"
+      "symbol": "6188",
+      "name": "廣明"
     },
     {
-      "symbol": "6443",
-      "name": "元晶"
+      "symbol": "9904",
+      "name": "寶成"
     },
     {
-      "symbol": "9941",
-      "name": "裕融"
-    },
-    {
-      "symbol": "1809",
-      "name": "中釉"
-    },
-    {
-      "symbol": "9935",
-      "name": "慶豐富"
-    },
-    {
-      "symbol": "4155",
-      "name": "訊映"
-    },
-    {
-      "symbol": "1528",
-      "name": "恩德"
-    },
-    {
-      "symbol": "9105",
-      "name": "泰金寶-DR"
+      "symbol": "5314",
+      "name": "世紀*"
     },
     {
       "symbol": "1514",
       "name": "亞力"
     },
     {
-      "symbol": "1312",
-      "name": "國喬"
+      "symbol": "4744",
+      "name": "皇將"
     },
     {
-      "symbol": "9103",
-      "name": "美德醫療-DR"
+      "symbol": "4763",
+      "name": "材料*-KY"
     },
     {
-      "symbol": "1416",
-      "name": "廣豐"
+      "symbol": "3594",
+      "name": "磐儀"
     },
     {
-      "symbol": "1714",
-      "name": "和桐"
+      "symbol": "8071",
+      "name": "能率網通"
     },
     {
-      "symbol": "1609",
-      "name": "大亞"
+      "symbol": "6443",
+      "name": "元晶"
     },
     {
-      "symbol": "1710",
-      "name": "東聯"
+      "symbol": "6244",
+      "name": "茂迪"
     },
     {
-      "symbol": "3708",
-      "name": "上緯控股"
+      "symbol": "1709",
+      "name": "和益"
     },
     {
-      "symbol": "2905",
-      "name": "三商"
+      "symbol": "9105",
+      "name": "泰金寶-DR"
     },
     {
-      "symbol": "2515",
-      "name": "中工"
+      "symbol": "3379",
+      "name": "彬台"
     },
     {
-      "symbol": "1718",
-      "name": "中纖"
+      "symbol": "7777",
+      "name": "能率亞洲"
+    },
+    {
+      "symbol": "6179",
+      "name": "亞通"
+    },
+    {
+      "symbol": "2903",
+      "name": "遠百"
+    },
+    {
+      "symbol": "9958",
+      "name": "世紀鋼"
+    },
+    {
+      "symbol": "4533",
+      "name": "協易機"
+    },
+    {
+      "symbol": "1314",
+      "name": "中石化"
+    },
+    {
+      "symbol": "5381",
+      "name": "光譜"
+    },
+    {
+      "symbol": "1409",
+      "name": "新纖"
     },
     {
       "symbol": "4108",
       "name": "懷特"
     },
     {
+      "symbol": "9941",
+      "name": "裕融"
+    },
+    {
+      "symbol": "5202",
+      "name": "力新"
+    },
+    {
       "symbol": "6901",
       "name": "鑽石投資"
+    },
+    {
+      "symbol": "1609",
+      "name": "大亞"
+    },
+    {
+      "symbol": "9934",
+      "name": "成霖"
+    },
+    {
+      "symbol": "2515",
+      "name": "中工"
     },
     {
       "symbol": "1608",
       "name": "華榮"
     },
     {
-      "symbol": "1304",
-      "name": "台聚"
-    },
-    {
-      "symbol": "8488",
-      "name": "吉源-KY"
-    },
-    {
       "symbol": "6869",
       "name": "雲豹能源"
+    },
+    {
+      "symbol": "1718",
+      "name": "中纖"
+    },
+    {
+      "symbol": "3708",
+      "name": "上緯控股"
     },
     {
       "symbol": "6477",
