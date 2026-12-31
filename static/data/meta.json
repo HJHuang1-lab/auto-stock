@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-30 23:00",
-  "last_updated_utc": "2026-12-30T15:00:00Z",
-  "update_date": "2026-12-30",
-  "trade_date": "2026-12-29",
+  "last_updated": "2026-12-31 23:13",
+  "last_updated_utc": "2026-12-31T15:13:46Z",
+  "update_date": "2026-12-31",
+  "trade_date": "2026-12-30",
   "pool_size": 400,
   "sector_count": 8,
   "eval_universe_top_n": 20,
@@ -16,29 +16,27 @@
   "regime_info": {
     "mode": "trend",
     "above_ma20": true,
-    "ma20": 38618.54,
-    "last_close": 39075.91,
-    "trend_dist_pct": 1.18,
-    "ann_vol_10d_pct": 35.07,
+    "ma20": 38497.7,
+    "last_close": 38835.27,
+    "trend_dist_pct": 0.88,
+    "ann_vol_10d_pct": 34.94,
     "momentum_weight": 1.0,
     "reversion_weight": 0.0,
     "confidence_scale": 1.0,
     "top_quantile": 0.8,
-    "reason": "TAIEX 站上 20MA (+1.18%) 且短期波動無急升 (35.1%) → 趨勢動能模式",
+    "reason": "TAIEX 站上 20MA (+0.88%) 且短期波動無急升 (34.9%) → 趨勢動能模式",
     "source": "live_taiex",
     "pick_summary": {
       "regime_mode": "trend",
       "top_quantile": 0.8,
-      "q_cutoff": 6.5,
+      "q_cutoff": 6.93,
       "min_rating": 7.0,
-      "pool_mean": 5.5,
-      "pool_std": 1.34,
-      "total_picks": 13,
-      "empty_sectors": [
-        "etf"
-      ]
+      "pool_mean": 5.9,
+      "pool_std": 1.27,
+      "total_picks": 16,
+      "empty_sectors": []
     },
-    "trade_date": "2026-12-29"
+    "trade_date": "2026-12-30"
   },
   "data_source": "TWSE/TPEx 官方公開總表 + Plan B 連續因子與體制漏斗引擎",
   "next_update": "下一個工作日 15:07"
