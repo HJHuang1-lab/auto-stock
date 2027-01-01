@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-31 23:13",
-  "last_updated_utc": "2026-12-31T15:13:46Z",
-  "update_date": "2026-12-31",
-  "trade_date": "2026-12-30",
+  "last_updated": "2027-01-01 23:45",
+  "last_updated_utc": "2027-01-01T15:45:39Z",
+  "update_date": "2027-01-01",
+  "trade_date": "2026-12-31",
   "pool_size": 400,
   "sector_count": 8,
   "eval_universe_top_n": 20,
@@ -29,14 +29,14 @@
     "pick_summary": {
       "regime_mode": "trend",
       "top_quantile": 0.8,
-      "q_cutoff": 6.93,
+      "q_cutoff": 6.69,
       "min_rating": 7.0,
-      "pool_mean": 5.9,
-      "pool_std": 1.27,
-      "total_picks": 16,
+      "pool_mean": 5.55,
+      "pool_std": 1.48,
+      "total_picks": 15,
       "empty_sectors": []
     },
-    "trade_date": "2026-12-30"
+    "trade_date": "2026-12-31"
   },
   "data_source": "TWSE/TPEx 官方公開總表 + Plan B 連續因子與體制漏斗引擎",
   "next_update": "下一個工作日 15:07"
